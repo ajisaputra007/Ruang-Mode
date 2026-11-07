@@ -49,6 +49,9 @@ class StoreController extends Controller
      */
     public function show(Product $product)
     {
+        // Produk nonaktif tidak boleh diakses publik (404)
+        abort_unless($product->is_active, 404);
+
         // Load relasi kategori
         $product->load('category');
         // Cari 4 produk lain dengan kategori yang sama (produk terkait)

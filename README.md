@@ -31,10 +31,11 @@
 
 | Fitur | Deskripsi |
 |-------|-----------|
+| **Beranda Publik** | Landing page di `/` yang dapat diakses **tanpa login**: hero, statistik toko, kategori, produk unggulan, produk terbaru, dan panduan cara belanja |
 | **Registrasi** | Daftar akun (nama, email, password + konfirmasi, no. HP, alamat). Otomatis login & diarahkan ke toko |
 | **Login & Remember Me** | Login dengan email & password. Redirect otomatis: admin → dashboard, customer → toko |
 | **Logout** | Keluar dengan aman (session di-invalidate & token di-regenerate) |
-| **Katalog Produk** | Grid semua produk aktif, **pencarian nama**, **filter kategori**, pagination 12 produk/halaman, urut terbaru |
+| **Katalog Produk** | Dapat dilihat **tanpa login**. Grid semua produk aktif, **pencarian nama**, **filter kategori**, pagination 12 produk/halaman, urut terbaru |
 | **Produk Unggulan** | Menampilkan 4 produk featured (`is_featured`) di beranda toko |
 | **Detail Produk** | Gambar, harga normal & harga diskon (dicoret), stok, SKU, bahan, **pilih ukuran & warna**, atur jumlah, produk terkait (4 dari kategori sama) |
 | **Keranjang Belanja** | Berbasis **session**, tombol +/− quantity, hapus item, subtotal real-time, **badge jumlah item** di navbar |
@@ -181,11 +182,13 @@ Aplikasi menyimulasikan konfirmasi pembayaran otomatis untuk metode online:
 ### Flow Pelanggan
 
 ```
-Landing (/) ─┬─ belum login ──▶ Login / Register
-             └─ sudah login ──▶ Toko (/store) atau Dashboard (/dashboard untuk admin)
+Beranda Publik (/) ──▶ Katalog (/store) ──▶ Detail Produk   [tanpa login]
+        │
+        ├─ sudah punya akun ──▶ Login / Register ──▶ Toko (/store)
+        └─ sudah login ───────▶ Customer → Toko (/store) · Admin → Dashboard (/dashboard)
 
-BERBELANJA
-──────────
+BERBELANJA (butuh akun saat menambahkan ke keranjang / checkout)
+────────────────────────────────────────────────────────────────
 Katalog Produk  ──▶  Detail Produk  ──▶  Keranjang  ──▶  Checkout  ──▶  Pesanan Dibuat
  • cari produk        • pilih ukuran      • +/− qty        • alamat        • nomor ORD-xxxx
  • filter kategori    • pilih warna       • hapus item     • catatan       • referensi VA/TRX
@@ -285,28 +288,30 @@ Dokumentasi alur bisnis dalam bentuk **UML Activity Diagram** tersedia pada file
 
 ## 🧭 Struktur Route
 
-### 🔓 Guest
+### 🔓 Publik (tanpa login)
 
 | Method | URI | Action |
 |--------|-----|--------|
+| GET | `/` | `HomeController@index` — beranda publik (kategori, produk unggulan & terbaru) |
+| GET | `/store` | `StoreController@index` — katalog produk |
+| GET | `/store/product/{product}` | `StoreController@show` — detail produk |
 | GET | `/login` | `Auth\LoginController@showLoginForm` |
 | POST | `/login` | `Auth\LoginController@login` |
 | GET | `/register` | `Auth\RegisterController@showRegistrationForm` |
 | POST | `/register` | `Auth\RegisterController@register` |
+
+> Beranda & katalog bisa dijelajahi tanpa akun. Registrasi/login baru diwajibkan saat menambahkan produk ke keranjang atau checkout.
 
 ### 🔐 Auth (semua user login)
 
 | Method | URI | Action |
 |--------|-----|--------|
 | POST | `/logout` | `Auth\LoginController@logout` |
-| GET | `/` | Redirect otomatis: admin → `/dashboard`, customer → `/store` |
 
-### 👤 Toko / Customer (prefix `/store`, middleware `auth`)
+### 👤 Toko / Customer — transaksi (prefix `/store`, middleware `auth`)
 
 | Method | URI | Action |
 |--------|-----|--------|
-| GET | `/store` | `StoreController@index` — katalog produk |
-| GET | `/store/product/{product}` | `StoreController@show` — detail produk |
 | POST | `/store/cart/add/{product}` | `StoreController@addToCart` |
 | GET | `/store/cart` | `StoreController@cart` |
 | POST | `/store/cart/update` | `StoreController@updateCart` |
@@ -448,6 +453,7 @@ Ruang-Mode/
 │   │   │   ├── CategoryController.php
 │   │   │   ├── CustomerController.php
 │   │   │   ├── DashboardController.php
+│   │   │   ├── HomeController.php
 │   │   │   ├── OrderController.php
 │   │   │   ├── ProductController.php
 │   │   │   ├── ReportController.php
@@ -470,10 +476,12 @@ Ruang-Mode/
 │   ├── customers/     (index, create, edit)
 │   ├── layouts/       (app = admin, store = toko)
 │   ├── orders/        (index, show, create)
+│   ├── partials/      (product-card = kartu produk reusable)
 │   ├── products/      (index, show, create, edit)
 │   ├── reports/       (index)
 │   ├── store/         (index, show, cart, checkout, orders, order-show, profile)
 │   ├── dashboard.blade.php
+│   ├── home.blade.php (beranda publik)
 │   └── welcome.blade.php
 └── routes/
     └── web.php

@@ -21,7 +21,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 {{-- === LOGO === --}}
-                <a href="{{ route('store.index') }}" class="text-xl font-bold text-gray-800 flex items-center gap-2 group">
+                <a href="{{ route('home') }}" class="text-xl font-bold text-gray-800 flex items-center gap-2 group">
                     <span class="bg-gradient-to-br from-pink-500 to-purple-600 text-white w-9 h-9 rounded-xl flex items-center justify-center text-lg group-hover:shadow-lg group-hover:shadow-pink-200 transition-all duration-300">&#9827;</span>
                     <span class="hidden sm:inline">FashionStore</span>
                 </a>
@@ -29,13 +29,14 @@
                 {{-- === NAVIGASI DESKTOP === --}}
                 <div class="hidden md:flex items-center gap-1">
                     {{-- Beranda --}}
-                    <a href="{{ route('store.index') }}" class="relative px-4 py-2 text-sm font-medium {{ request()->routeIs('store.index') ? 'text-pink-600' : 'text-gray-600 hover:text-pink-500' }} transition-colors duration-200">
+                    <a href="{{ route('home') }}" class="relative px-4 py-2 text-sm font-medium {{ request()->routeIs('store.index') ? 'text-pink-600' : 'text-gray-600 hover:text-pink-500' }} transition-colors duration-200">
                         Beranda
                         @if(request()->routeIs('store.index'))
                             {{-- Indikator halaman aktif (garis bawah) --}}
                             <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full"></span>
                         @endif
                     </a>
+                    @auth
                     {{-- Pesanan Saya --}}
                     <a href="{{ route('store.orders') }}" class="relative px-4 py-2 text-sm font-medium {{ request()->routeIs('store.orders*') ? 'text-pink-600' : 'text-gray-600 hover:text-pink-500' }} transition-colors duration-200">
                         Pesanan
@@ -74,18 +75,28 @@
                             <span class="hidden lg:inline">Keluar</span>
                         </button>
                     </form>
+                    @else
+                        {{-- Pengunjung yang belum login: hanya tampilkan tombol masuk/daftar --}}
+                        <div class="w-px h-6 bg-gray-200 mx-2"></div>
+                        <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-pink-500 transition-colors duration-200">Masuk</a>
+                        <a href="{{ route('register') }}" class="ml-1 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl shadow-md hover:from-pink-600 hover:to-purple-700 hover:shadow-lg hover:shadow-pink-200 transition-all duration-300">Daftar</a>
+                    @endauth
                 </div>
 
                 {{-- === NAVIGASI MOBILE === --}}
                 <div class="flex md:hidden items-center gap-2">
-                    {{-- Icon keranjang mobile --}}
-                    <a href="{{ route('store.cart') }}" class="relative p-2.5">
-                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
-                        @php $cartQtyMobile = collect(session('cart', []))->sum('quantity'); @endphp
-                        @if($cartQtyMobile > 0)
-                            <span class="absolute -top-1 -right-1 bg-gradient-to-br from-pink-500 to-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-md shadow-pink-200">{{ $cartQtyMobile }}</span>
-                        @endif
-                    </a>
+                    @auth
+                        {{-- Icon keranjang mobile --}}
+                        <a href="{{ route('store.cart') }}" class="relative p-2.5">
+                            <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+                            @php $cartQtyMobile = collect(session('cart', []))->sum('quantity'); @endphp
+                            @if($cartQtyMobile > 0)
+                                <span class="absolute -top-1 -right-1 bg-gradient-to-br from-pink-500 to-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-md shadow-pink-200">{{ $cartQtyMobile }}</span>
+                            @endif
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="px-3 py-2 text-sm font-semibold text-gray-600 hover:text-pink-500">Masuk</a>
+                    @endauth
                     {{-- Tombol hamburger menu --}}
                     <button id="mobileMenuBtn" class="p-2.5 rounded-xl text-gray-700 hover:text-pink-500 hover:bg-pink-50 transition-all duration-200">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -96,27 +107,39 @@
             {{-- === MOBILE MENU (Dropdown) === --}}
             <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 overflow-hidden transition-all duration-300">
                 <div class="py-3 space-y-1">
-                    <a href="{{ route('store.index') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.index') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
+                    <a href="{{ route('home') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.index') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                         Beranda
                     </a>
-                    <a href="{{ route('store.orders') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.orders*') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-                        Pesanan Saya
-                    </a>
-                    <a href="{{ route('store.profile') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.profile') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                        {{ auth()->user()->name }}
-                    </a>
-                    <hr class="my-2 border-gray-100">
-                    {{-- Logout di mobile menu --}}
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="flex items-center gap-3 w-full text-left px-4 py-3 text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl transition-all duration-200">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                            Keluar
-                        </button>
-                    </form>
+                    @auth
+                        <a href="{{ route('store.orders') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.orders*') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                            Pesanan Saya
+                        </a>
+                        <a href="{{ route('store.profile') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.profile') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            {{ auth()->user()->name }}
+                        </a>
+                        <hr class="my-2 border-gray-100">
+                        {{-- Logout di mobile menu --}}
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="flex items-center gap-3 w-full text-left px-4 py-3 text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl transition-all duration-200">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                                Keluar
+                            </button>
+                        </form>
+                    @else
+                        {{-- Menu pengunjung --}}
+                        <hr class="my-2 border-gray-100">
+                        <a href="{{ route('login') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-700 hover:text-pink-500 hover:bg-pink-50 transition-all duration-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                            Masuk
+                        </a>
+                        <a href="{{ route('register') }}" class="flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl shadow-md hover:from-pink-600 hover:to-purple-700 transition-all duration-200">
+                            Daftar Gratis
+                        </a>
+                    @endauth
                 </div>
             </div>
         </div>
@@ -182,10 +205,15 @@
                 <div>
                     <h4 class="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Menu</h4>
                     <ul class="space-y-3 text-sm">
-                        <li><a href="{{ route('store.index') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Beranda</a></li>
-                        <li><a href="{{ route('store.orders') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Pesanan</a></li>
-                        <li><a href="{{ route('store.cart') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Keranjang</a></li>
-                        <li><a href="{{ route('store.profile') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Profil</a></li>
+                        <li><a href="{{ route('home') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Beranda</a></li>
+                        @auth
+                            <li><a href="{{ route('store.orders') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Pesanan</a></li>
+                            <li><a href="{{ route('store.cart') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Keranjang</a></li>
+                            <li><a href="{{ route('store.profile') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Profil</a></li>
+                        @else
+                            <li><a href="{{ route('login') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Masuk</a></li>
+                            <li><a href="{{ route('register') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Daftar Gratis</a></li>
+                        @endauth
                     </ul>
                 </div>
 

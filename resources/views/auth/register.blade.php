@@ -24,18 +24,21 @@
         @csrf
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
-            <input type="text" name="name" value="{{ old('name') }}" required
+            <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
         </div>
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-            <input type="email" name="email" value="{{ old('email') }}" required
+            <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
         </div>
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label>
-            <input type="text" name="phone" value="{{ old('phone') }}"
+            <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" inputmode="numeric"
+                pattern="[0-9]{1,14}" maxlength="14" autocomplete="tel"
+                title="No. telepon hanya boleh berisi angka, maksimal 14 digit"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+            <p class="mt-1 text-xs text-gray-500">Hanya angka, maksimal 14 digit.</p>
         </div>
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
@@ -44,12 +47,13 @@
         </div>
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input type="password" name="password" required
+            <input type="password" name="password" required minlength="6" autocomplete="new-password"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+            <p class="mt-1 text-xs text-gray-500">Minimal 6 karakter, kombinasi huruf dan angka.</p>
         </div>
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Konfirmasi Password</label>
-            <input type="password" name="password_confirmation" required
+            <input type="password" name="password_confirmation" required minlength="6" autocomplete="new-password"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
         </div>
         <button type="submit" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition">
@@ -63,4 +67,11 @@
         </p>
     </div>
 </div>
+
+<script>
+    // Pastikan input no. telepon hanya berisi angka dan maksimal 14 digit
+    document.getElementById('phone')?.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 14);
+    });
+</script>
 @endsection

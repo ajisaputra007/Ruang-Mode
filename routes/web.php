@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReportController;
@@ -22,18 +23,18 @@ Route::middleware('guest')->group(function () {
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
-// Public landing - redirect based on auth
-Route::get('/', function () {
-    if (auth()->check()) {
-        return auth()->user()->isAdmin() ? redirect()->route('dashboard') : redirect()->route('store.index');
-    }
-    return redirect()->route('login');
-});
+// ==================== PUBLIC STOREFRONT ====================
+// Beranda & katalog dapat dilihat pengunjung tanpa registrasi
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// ==================== CUSTOMER STORE ====================
-Route::middleware('auth')->prefix('store')->name('store.')->group(function () {
+Route::prefix('store')->name('store.')->group(function () {
     Route::get('/', [StoreController::class, 'index'])->name('index');
     Route::get('/product/{product}', [StoreController::class, 'show'])->name('show');
+});
+
+// ==================== CUSTOMER STORE (AUTH) ====================
+// Transaksi & data pribadi tetap membutuhkan akun
+Route::middleware('auth')->prefix('store')->name('store.')->group(function () {
     Route::post('/cart/add/{product}', [StoreController::class, 'addToCart'])->name('add-cart');
     Route::get('/cart', [StoreController::class, 'cart'])->name('cart');
     Route::post('/cart/update', [StoreController::class, 'updateCart'])->name('update-cart');

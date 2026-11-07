@@ -78,6 +78,7 @@
 
             {{-- === FORM TAMBAH KE KERANJANG (hanya tampil jika stok > 0) === --}}
             @if($product->stock > 0)
+            @auth
             <form method="POST" action="{{ route('store.add-cart', $product) }}" id="addToCartForm">
                 @csrf
 
@@ -145,6 +146,32 @@
                     <span id="btnText">Tambah ke Keranjang</span>
                 </button>
             </form>
+            @else
+                {{-- Pengunjung yang belum login: arahkan untuk masuk/daftar sebelum membeli --}}
+                <div class="rounded-2xl border border-pink-100 bg-gradient-to-br from-pink-50 to-purple-50 p-6">
+                    <div class="flex items-start gap-4">
+                        <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white text-pink-500 shadow-sm">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="font-bold text-gray-800">Ingin membeli produk ini?</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-gray-600">
+                                Masuk atau daftar gratis untuk menambahkan produk ke keranjang dan melanjutkan checkout.
+                            </p>
+                            <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+                                <a href="{{ route('login') }}" class="rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-6 py-2.5 text-center text-sm font-semibold text-white shadow-md transition-all duration-300 hover:from-pink-600 hover:to-pink-700">
+                                    Masuk
+                                </a>
+                                <a href="{{ route('register') }}" class="rounded-xl border-2 border-pink-200 bg-white px-6 py-2.5 text-center text-sm font-semibold text-pink-600 transition-all duration-300 hover:border-pink-300 hover:bg-pink-50">
+                                    Daftar Gratis
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endauth
             @else
                 {{-- Jika stok habis, tampilkan pesan peringatan --}}
                 <div class="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
@@ -252,6 +279,8 @@ function changeQty(delta) {
 // Fungsi: Validasi form sebelum submit (pastikan ukuran/warna sudah dipilih kalau ada)
 function checkForm() {
     const btn = document.getElementById('addToCartBtn');
+    // Pengunjung yang belum login tidak memiliki form, jadi hentikan pengecekan
+    if (!btn) return;
     const needsSize = {{ !empty($sizes) ? 'true' : 'false' }};
     const needsColor = {{ !empty($colors) ? 'true' : 'false' }};
     const sizeOk = !needsSize || document.getElementById('selectedSize').value !== '';

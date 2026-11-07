@@ -36,8 +36,16 @@
             {{-- Tombol CTA (Call to Action) --}}
             <div class="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="#products" class="bg-white text-pink-600 px-8 py-3.5 rounded-full font-semibold hover:bg-pink-50 hover:shadow-lg hover:shadow-white/25 transition-all duration-300">Belanja Sekarang</a>
-                <a href="{{ route('store.orders') }}" class="border-2 border-white/40 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300">Lihat Pesanan</a>
+                @auth
+                    <a href="{{ route('store.orders') }}" class="border-2 border-white/40 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300">Lihat Pesanan</a>
+                @else
+                    <a href="{{ route('register') }}" class="border-2 border-white/40 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300">Daftar Gratis</a>
+                @endauth
             </div>
+
+            @guest
+                <p class="mt-5 text-sm text-pink-100">Tidak perlu daftar untuk melihat katalog — akun dibutuhkan saat checkout.</p>
+            @endguest
         </div>
     </div>
 </div>
@@ -64,48 +72,7 @@
     {{-- Grid produk: 1 kolom di HP, 2 di tablet, 4 di desktop --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         @foreach($featured as $product)
-        {{-- CARD PRODUK: efek hover shadow & border pink --}}
-        <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-pink-100">
-            {{-- Gambar dengan efek zoom saat hover --}}
-            <div class="relative overflow-hidden">
-                <a href="{{ route('store.show', $product) }}">
-                    <img src="{{ $product->image }}" alt="{{ $product->name }}" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
-                </a>
-                {{-- Badge SALE jika produk sedang diskon --}}
-                @if($product->is_on_sale)
-                    <span class="absolute top-3 left-3 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">SALE</span>
-                @endif
-                {{-- Overlay gelap saat hover --}}
-                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
-                {{-- Tombol "lihat detail" yang muncul saat hover (icon mata) --}}
-                <a href="{{ route('store.show', $product) }}" class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-pink-500 p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 shadow-lg hover:bg-pink-500 hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                </a>
-            </div>
-            {{-- Informasi produk: kategori, nama, harga, tombol keranjang --}}
-            <div class="p-5">
-                <p class="text-xs text-pink-500 font-semibold mb-1 uppercase tracking-wider">{{ $product->category->name ?? 'General' }}</p>
-                <a href="{{ route('store.show', $product) }}" class="text-gray-800 font-semibold hover:text-pink-500 transition line-clamp-1">{{ $product->name }}</a>
-                
-                {{-- Harga: tampilkan sale_price jika diskon, dengan harga asli dicoret --}}
-                <div class="mt-3 flex items-baseline gap-2">
-                    @if($product->is_on_sale)
-                        <span class="text-pink-500 font-bold text-lg">Rp {{ number_format($product->sale_price, 0, ',', '.') }}</span>
-                        <span class="text-gray-400 text-sm line-through">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
-                    @else
-                        <span class="text-gray-800 font-bold text-lg">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
-                    @endif
-                </div>
-
-                {{-- Form tambah ke keranjang (langsung 1 klik, quantity = 1) --}}
-                {{-- @csrf = token keamanan Laravel untuk mencegah CSRF attack --}}
-                <form method="POST" action="{{ route('store.add-cart', $product) }}" class="mt-4">
-                    @csrf
-                    <input type="hidden" name="quantity" value="1">
-                    <button type="submit" class="w-full bg-gradient-to-r from-pink-500 to-pink-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:from-pink-600 hover:to-pink-700 transition-all duration-300 shadow-md hover:shadow-pink-200">+ Tambah ke Keranjang</button>
-                </form>
-            </div>
-        </div>
+            @include('partials.product-card', ['product' => $product, 'showBuy' => true])
         @endforeach
     </div>
 </div>
@@ -176,37 +143,7 @@
         {{-- Grid produk (sama seperti featured) --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($products as $product)
-            <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-pink-100">
-                <div class="relative overflow-hidden">
-                    <a href="{{ route('store.show', $product) }}">
-                        <img src="{{ $product->image }}" alt="{{ $product->name }}" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
-                    </a>
-                    @if($product->is_on_sale)
-                        <span class="absolute top-3 left-3 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">SALE</span>
-                    @endif
-                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
-                    <a href="{{ route('store.show', $product) }}" class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-pink-500 p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 shadow-lg hover:bg-pink-500 hover:text-white">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                    </a>
-                </div>
-                <div class="p-5">
-                    <p class="text-xs text-pink-500 font-semibold mb-1 uppercase tracking-wider">{{ $product->category->name ?? 'General' }}</p>
-                    <a href="{{ route('store.show', $product) }}" class="text-gray-800 font-semibold hover:text-pink-500 transition line-clamp-1">{{ $product->name }}</a>
-                    <div class="mt-3 flex items-baseline gap-2">
-                        @if($product->is_on_sale)
-                            <span class="text-pink-500 font-bold text-lg">Rp {{ number_format($product->sale_price, 0, ',', '.') }}</span>
-                            <span class="text-gray-400 text-sm line-through">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
-                        @else
-                            <span class="text-gray-800 font-bold text-lg">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
-                        @endif
-                    </div>
-                    <form method="POST" action="{{ route('store.add-cart', $product) }}" class="mt-4">
-                        @csrf
-                        <input type="hidden" name="quantity" value="1">
-                        <button type="submit" class="w-full bg-gradient-to-r from-pink-500 to-pink-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:from-pink-600 hover:to-pink-700 transition-all duration-300 shadow-md hover:shadow-pink-200">+ Tambah ke Keranjang</button>
-                    </form>
-                </div>
-            </div>
+                @include('partials.product-card', ['product' => $product, 'showBuy' => true])
             @endforeach
         </div>
 
