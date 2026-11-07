@@ -79,7 +79,7 @@
                         {{-- Pengunjung yang belum login: hanya tampilkan tombol masuk/daftar --}}
                         <div class="w-px h-6 bg-gray-200 mx-2"></div>
                         <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-pink-500 transition-colors duration-200">Masuk</a>
-                        <a href="{{ route('register') }}" class="ml-1 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl shadow-md hover:from-pink-600 hover:to-purple-700 hover:shadow-lg hover:shadow-pink-200 transition-all duration-300">Daftar</a>
+                        <a href="{{ route('register') }}" class="ml-1 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl shadow-md hover:from-pink-600 hover:to-purple-700 hover:shadow-lg hover:shadow-pink-200 transition-all duration-300">Daftar Gratis</a>
                     @endauth
                 </div>
 
@@ -137,7 +137,7 @@
                             Masuk
                         </a>
                         <a href="{{ route('register') }}" class="flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl shadow-md hover:from-pink-600 hover:to-purple-700 transition-all duration-200">
-                            Daftar
+                            Daftar Gratis
                         </a>
                     @endauth
                 </div>

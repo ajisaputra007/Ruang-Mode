@@ -47,7 +47,7 @@
 
                     <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-pink-500">Masuk</a>
                     <a href="{{ route('register') }}" class="ml-1 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:from-pink-600 hover:to-purple-700 hover:shadow-lg hover:shadow-pink-200">
-                        Daftar
+                        Daftar Gratis
                     </a>
                 </div>
 
@@ -70,7 +70,7 @@
                     <a href="#kategori" data-nav-section="kategori" class="home-nav-link home-nav-link-mobile flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-500">Kategori</a>
                     <a href="#produk-terbaru" data-nav-section="produk-terbaru" class="home-nav-link home-nav-link-mobile flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-500">Produk Terbaru</a>
                     <a href="#cara-belanja" data-nav-section="cara-belanja" class="home-nav-link home-nav-link-mobile flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-500">Cara Belanja</a>
-                    <a href="{{ route('register') }}" class="mt-2 flex items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 px-4 py-3 text-sm font-semibold text-white">Daftar</a>
+                    <a href="{{ route('register') }}" class="mt-2 flex items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 px-4 py-3 text-sm font-semibold text-white">Daftar Gratis</a>
                 </div>
             </div>
         </div>
@@ -410,7 +410,7 @@
                     <h4 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Akun</h4>
                     <ul class="space-y-3 text-sm">
                         <li><a href="{{ route('login') }}" class="flex items-center gap-2 text-gray-500 transition-colors duration-200 hover:text-pink-400"><span class="h-1 w-1 rounded-full bg-gray-600"></span>Masuk</a></li>
-                        <li><a href="{{ route('register') }}" class="flex items-center gap-2 text-gray-500 transition-colors duration-200 hover:text-pink-400"><span class="h-1 w-1 rounded-full bg-gray-600"></span>Daftar</a></li>
+                        <li><a href="{{ route('register') }}" class="flex items-center gap-2 text-gray-500 transition-colors duration-200 hover:text-pink-400"><span class="h-1 w-1 rounded-full bg-gray-600"></span>Daftar Gratis</a></li>
                     </ul>
                 </div>
 

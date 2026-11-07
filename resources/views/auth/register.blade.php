@@ -23,7 +23,7 @@
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
         @csrf
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
             <input type="text" name="name" value="{{ old('name') }}" required autocomplete="username"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
         </div>
