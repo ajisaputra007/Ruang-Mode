@@ -137,7 +137,7 @@
                             Masuk
                         </a>
                         <a href="{{ route('register') }}" class="flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl shadow-md hover:from-pink-600 hover:to-purple-700 transition-all duration-200">
-                            Daftar Gratis
+                            Daftar
                         </a>
                     @endauth
                 </div>
@@ -212,7 +212,7 @@
                             <li><a href="{{ route('store.profile') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Profil</a></li>
                         @else
                             <li><a href="{{ route('login') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Masuk</a></li>
-                            <li><a href="{{ route('register') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Daftar Gratis</a></li>
+                            <li><a href="{{ route('register') }}" class="text-gray-500 hover:text-pink-400 transition-colors duration-200 flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-600"></span>Daftar</a></li>
                         @endauth
                     </ul>
                 </div>

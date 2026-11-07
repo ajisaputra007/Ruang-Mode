@@ -165,7 +165,7 @@
                                     Masuk
                                 </a>
                                 <a href="{{ route('register') }}" class="rounded-xl border-2 border-pink-200 bg-white px-6 py-2.5 text-center text-sm font-semibold text-pink-600 transition-all duration-300 hover:border-pink-300 hover:bg-pink-50">
-                                    Daftar Gratis
+                                    Daftar
                                 </a>
                             </div>
                         </div>

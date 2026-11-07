@@ -39,7 +39,7 @@
                 @auth
                     <a href="{{ route('store.orders') }}" class="border-2 border-white/40 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300">Lihat Pesanan</a>
                 @else
-                    <a href="{{ route('register') }}" class="border-2 border-white/40 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300">Daftar Gratis</a>
+                    <a href="{{ route('register') }}" class="border-2 border-white/40 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300">Daftar</a>
                 @endauth
             </div>
 
