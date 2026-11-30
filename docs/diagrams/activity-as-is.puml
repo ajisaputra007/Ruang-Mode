@@ -1,0 +1,69 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BackgroundColor #F9FAFB
+  TitleFontColor #111827
+  TitleBackgroundColor #E5E7EB
+}
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #6B7280
+  FontColor #111827
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+title Activity Diagram Proses Bisnis Berjalan (Model As-Is)
+
+|Pelanggan|
+start
+:Melihat katalog produk
+di media sosial / katalog;
+:Memilih produk dan
+menanyakan ketersediaan;
+:Melakukan pemesanan
+melalui chat / telepon;
+:Melakukan transfer
+pembayaran manual;
+
+|Admin|
+:Menerima pesanan
+melalui chat / telepon;
+:Cek stok dan harga
+secara manual;
+if (Stok tersedia?) then (Ya)
+  :Mengirim informasi
+nomor rekening;
+  :Memverifikasi bukti
+transfer secara manual;
+  :Mencatat pesanan di
+buku / spreadsheet;
+  :Menyiapkan dan
+mengirim barang;
+else (Tidak)
+  :Menginformasikan
+stok habis;
+  stop
+endif
+
+|Pelanggan|
+:Menerima barang;
+:Memberikan konfirmasi
+penerimaan;
+
+|Admin|
+:Mengubah status catatan
+secara manual;
+:Menyusun laporan
+penjualan manual;
+stop
+@enduml

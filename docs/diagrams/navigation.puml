@@ -1,0 +1,49 @@
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam wbs {
+  BackgroundColor #FCE7F3
+  BorderColor #DB2777
+  FontColor #111827
+  ArrowColor #6B7280
+}
+title Struktur Navigasi Aplikasi Ruang Mode
+
+@startwbs
+* Ruang Mode
+** Autentikasi
+*** Login
+*** Registrasi
+** Pelanggan
+*** Katalog Produk
+**** Pencarian
+**** Filter Kategori
+**** Detail Produk
+*** Keranjang
+*** Checkout
+*** Pesanan
+**** Riwayat Pesanan
+**** Detail Pesanan
+*** Profil
+**** Ubah Profil
+**** Ganti Password
+** Admin
+*** Dashboard
+*** Kategori
+*** Produk
+*** Pelanggan
+*** Pesanan
+**** Daftar Pesanan
+**** Buat Pesanan Manual
+**** Detail & Status
+*** Laporan
+**** Filter Periode
+**** Ekspor Excel
+@endwbs

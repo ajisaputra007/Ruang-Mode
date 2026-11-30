@@ -1,0 +1,4677 @@
+
+
+===== PAGE 1 =====
+
+ 
+ 
+PERANCANGAN SISTEM  INFORMASI PEMINJAMAN DAN 
+PENGEMBALIAN BUKU PADA PERPUSTAKAAN JUSUF 
+KALLA DEPOK 
+ 
+ 
+LAPORAN TUGAS PSI 
+NAMA KELOMPOK: 
+GIESCHA RAMADHANI WIWENAR  
+19230032 
+HASBI SHOHIBIL WAFA 
+ 19221221 
+MOZA ADHELIA  
+ 
+19230513 
+WULAN RAMADHANI  
+19230234 
+ 
+ 
+ 
+Program Studi Sistem Informasi 
+Universitas Bina Sarana Informatika 
+2025
+
+
+===== PAGE 2 =====
+
+ 
+i 
+ 
+KATA PENGANTAR 
+Dengan mengucapkan puji syukur kehadirat Allah SWT, yang telah 
+melimpahkan Rahmat dan Karunia-Nya, sehingga pada akhirnya penulis dapat 
+menyelesaikan tugas ini dengan baik. Tugas Ujian Akhir Semester 4 ini penulis 
+sajikan dalam bentuk makalah. Adapun judul tugas ini, yang penulis ambil sebagai 
+berikut, “Perancangan dan Pengembangan Sistem Informasi Peminjaman dan 
+Pengembalian Buku Secara Online Berbasis Website pada Perpustakaan Jusuf Kalla 
+Depok”. 
+Penyusunan makalah ini ditujukan sebagai salah satu syarat penilaian UAS 
+mata kuliah Perancangan Sistem Informasi di Universitas Bina Sarana Informatika. 
+Dalam proses penulisannya, penulis melakukan observasi, pengumpulan data, dan 
+studi literatur sebagai dasar penyusunan. Ucapan terima kasih penulis sampaikan 
+kepada pihak-pihak yang telah memberi dukungan, terutama kepada: 
+1. Rektor Universitas Bina Sarana Informatika 
+2. Ketua Program Studi Sistem Informasi Universitas Bina Sarana Informatika Kota 
+Depok 
+3. Ibu Ririn Restu Aria, S.Kom, MMSI  selaku Dosen matakuliah Perancangan 
+Sistem Informasi 
+Penulis menyadari bahwa tugas ini masih memiliki kekurangan. Kritik dan 
+saran sangat diharapkan demi perbaikan ke depan. Semoga makalah ini bermanfaat 
+bagi penulis maupun pembaca. 
+Depok,  16 Juni 2025 
+Penulis
+
+
+===== PAGE 3 =====
+
+ 
+ii 
+ 
+ 
+DAFTAR ISI 
+KATA PENGANTAR .................................................................................................... i 
+DAFTAR ISI ................................................................................................................. ii 
+DAFTAR GAMBAR ................................................................................................... iv 
+DAFTAR TABEL ....................................................................................................... vii 
+DAFTAR LAMPIRAN .............................................................................................. viii 
+BAB I PROJECT CHARTER ...................................................................................... 10 
+1.1. 
+Latar Belakang ............................................................................................ 10 
+1.2. 
+Deskripsi Service ......................................................................................... 11 
+1.3. 
+Keuntungan yang diharapkan ...................................................................... 11 
+1.4. 
+PerencanaanAktivitas Secara Global .......................................................... 12 
+BAB II PROJECTREPORT ........................................................................................ 14 
+2.1. 
+Analisa Sistem Berjalan .............................................................................. 14 
+2.1.1. Tinjauan Perusahaan ..................................................................................... 14 
+1. 
+Sejarah Perusahaan.......................................................................................... 14 
+2. 
+Struktur Organisasi ......................................................................................... 15 
+2.1.3. Activity Diagram ............................................................................................ 17 
+2.1.4. Spesifikasi Dokumen Masukan ..................................................................... 35 
+2.1.5. Spesifikasi Dokumen Keluaran ..................................................................... 36 
+2.2. 
+Analisa Kebutuhan Sistem .......................................................................... 36 
+2.2.1. Analisa Kebutuhan ........................................................................................ 36 
+2.2.2. 
+Use Case Diagram .................................................................................. 38 
+2.2.3. Class Diagram ............................................................................................... 58 
+2.2.4. Sequence Diagram ......................................................................................... 59 
+2.3. 
+Desain Sistem ............................................................................................. 29 
+2.3.1. Desain Database ............................................................................................ 29 
+1. 
+Entity Relationship Diagram (ERD) ............................................................... 29 
+2. 
+Logical Record Structure (LRS) ...................................................................... 30 
+2.3.2. Spesifikasi File .............................................................................................. 30 
+2.3.3. Struktur Kode ................................................................................................ 37 
+2.3.4. Desain Antarmuka ......................................................................................... 43 
+2.3.5. Struktur Navigasi ........................................................................................... 61 
+
+
+===== PAGE 4 =====
+
+ 
+iii 
+ 
+2.4 Pengujian Sistem ............................................................................................... 62 
+2.5. Pemeliharaan Sistem ........................................................................................ 71 
+BAB III ........................................................................................................................ 74 
+PENUTUP ................................................................................................................... 74 
+3.1. 
+Kesimpulan ................................................................................................. 74 
+3.2. 
+Saran ............................................................................................................ 75 
+DAFTAR PUSTAKA ................................................................................................. 74 
+Struk Peminjaman Buku .......................................................................................... 75 
+B.  1 Dokumentasi Riset .......................................................................................... 76 
+ 
+
+
+===== PAGE 5 =====
+
+ 
+iv 
+ 
+DAFTAR GAMBAR 
+Gambar II 1 Struktur Organisasi Perpustakaan Jusuf Kalla ....................................... 15 
+Gambar II 2 Activity Diagram Pendaftaran Anggota ................................................ 17 
+Gambar II 3 Activity Diagram Peminjaman dan Pengembalian Buku ...................... 18 
+Gambar II 4 Activity Diagram Melakukan Login Anggota ....................................... 19 
+Gambar II 5 Activity Diagram Pendaftaran Anggota ................................................ 20 
+Gambar II 6 Activity Diagram Mengedit Profil ......................................................... 21 
+Gambar II 7 Activity Diagram Membaca Buku ......................................................... 21 
+Gambar II 8 Activity Diagram Perpanjangan Peminjaman Buku .............................. 22 
+Gambar II 9 Activity Diagram Pengembalian Buku .................................................. 23 
+Gambar II 10 Activity Diagram Daftar Buku ............................................................ 24 
+Gambar II 11 Activity Diagram Kategori Buku ......................................................... 25 
+Gambar II 12 Activity Diagram Menu Pencarian ...................................................... 26 
+Gambar II 13 Activity Diagram Penulis .................................................................... 27 
+Gambar II 14 Activity Diagram Rekomendasi Buku ................................................. 28 
+Gambar II 15 Activity Diagram Melakukan Login Admin ........................................ 29 
+Gambar II 16 Activity Diagram Pencarian Anggota .................................................. 29 
+Gambar II 17 Activity Diagram Mengubah Data Anggota ........................................ 30 
+Gambar II 18 Activity Diagram Hapus Anggota ....................................................... 31 
+Gambar II 19 Activity Diagram Tambah Buku ......................................................... 32 
+Gambar II 20 Activity Diagram Mengubah Data Buku ............................................. 33 
+Gambar II 21 Activity Diagram Menghapus Buku .................................................... 34 
+Gambar II 22 Activity Digram Laporan Peminjaman ................................................ 35 
+Gambar II 23 Use Case Kite Level Anggota .............................................................. 38 
+Gambar II 24 Use Case Sea Level Menjelajahi Halaman Utama .............................. 39 
+Gambar II 25 Use Case Sea Level Melakukan Peminjaman ..................................... 40 
+Gambar II 26 Use Case Sea Level Kelola Profil ........................................................ 40 
+Gambar II 27 Use Case Fish Level Halaman Utama ................................................. 41 
+Gambar II 28 Use Case Fish Level Kelola Profil ....................................................... 41 
+Gambar II 29 Use Case Kite Level Admin ................................................................ 42 
+Gambar II 30 Use Case Sea Level Kelola Anggota ................................................... 42 
+Gambar II 31 Use Case Sea Level Kelola Buku ........................................................ 43 
+Gambar II 32 Use Case Sea Level Kelola Laporan ................................................... 43 
+Gambar II 33 Use Case Fish Level Kelola Anggota .................................................. 44 
+Gambar II 34 Use Case Fish Level Kelola Buku ....................................................... 44 
+Gambar II 35 Use Case Fish Level Kelola Laporan .................................................. 44 
+Gambar II 36 Class Diagram ...................................................................................... 58 
+Gambar II 37 Sequence Diagram Ubah Profil ........................................................... 59 
+Gambar II 38 Sequence Diagram Detail Buku ........................................................... 60 
+Gambar II 39 Sequence Diagram Lihat Peminjaman ................................................. 61 
+Gambar II 40 Sequence Diagram Lihat Riwayat Peminjaman .................................. 62 
+Gambar II 41 Sequence Diagram Pinjam Buku ......................................................... 63 
+
+
+===== PAGE 6 =====
+
+ 
+v 
+ 
+Gambar II 42 Sequence Diagram Baca Buku ............................................................ 64 
+Gambar II 43 Sequence Diagram Perpanjangan Peminjaman ................................... 65 
+Gambar II 44 Sequence Diagram Kembalikan Buku ................................................. 66 
+Gambar II 45 Diagram Detail Anggota ...................................................................... 67 
+Gambar II 46 Sequence Diagram Hapus Anggota ..................................................... 68 
+Gambar II 47 Sequence Diagram Melihat Riwayat Peminjaman .............................. 68 
+Gambar II 48 Sequence Diagram Ubah Data Anggota .............................................. 69 
+Gambar II 49 Sequence Diagram Detail Buku ........................................................... 70 
+Gambar II 50 Sequence Diagram Hapus Buku .......................................................... 71 
+Gambar II 51 Sequence Diagram Tambah Buku ....................................................... 72 
+Gambar II 52 Sequence Diagram Ubah Buku ............................................................ 72 
+Gambar II 53 Sequence Diagram Hasil Laporan Peminjaman .................................. 73 
+Gambar II 54 Entity Relationship Diagram ............................................................... 29 
+Gambar II 55 Logical Record Structure ..................................................................... 30 
+Gambar II 56 Struktur Kode Admin .......................................................................... 37 
+Gambar II 57 Struktur Kode Anggota ........................................................................ 38 
+Gambar II 58 Struktur Kode Buku ............................................................................. 39 
+Gambar II 59 Struktur Kode Penulis .......................................................................... 40 
+Gambar II 60 Struktur Kode Peminjaman .................................................................. 41 
+Gambar II 61  Struktur Kode Pengembalian .............................................................. 41 
+Gambar II 62 Struktur Kode Laporan Peminjaman ................................................... 42 
+Gambar II 63 Rancangan Tampilan Halaman Masuk Admin .................................... 43 
+Gambar II 64 Rancangan Tampilan Beranda Admin ................................................. 43 
+Gambar II 65 Rancangan Tampilan Data Buku ......................................................... 44 
+Gambar II 66 Rancangan Tampilan Detail Buku ....................................................... 44 
+Gambar II 67 Rancangan Tampilan Tambah Buku ................................................... 45 
+Gambar II 68 Rancangan Tampilan Ubah Buku ........ Error! Bookmark not defined. 
+Gambar II 69 Rancangan Tampilan Validasi Hapus Buku ........................................ 46 
+Gambar II 70 Rancangan Tampilan Notifikasi Hapus Buku Berhasil ....................... 46 
+Gambar II 71 Rancangan Tampilan Data Anggota .................................................... 47 
+Gambar II 72 Rancangan Tampilan Hasil Pencarian ................................................. 47 
+Gambar II 73 Rancangan Tampilan Detail Anggota dan Riwayat Peminjaman ........ 48 
+Gambar II 74 Rancangan Tampilan Ubah Data Anggota .......................................... 48 
+Gambar II 75 Rancangan Tampilan Validasi Hapus Anggota ................................... 49 
+Gambar II 76 Rancangan Tampilan Notifikasi Hapus Anggota Berhasil .................. 49 
+Gambar II 77 Rancangan Tampilan Input Tanggal Laporan ..................................... 50 
+Gambar II 78 Rancangan Tampilan Hasil Cetak Laporan ......................................... 50 
+Gambar II 79 Rancangan Tampilan Halaman masuk Anggota .................................. 51 
+Gambar II 80 Rancangan Tampilan Daftar Anggota ................................................. 51 
+Gambar II 81 Rancangan Tampilan Beranda (1) ....................................................... 52 
+Gambar II 82 Rancangan Tampilan Beranda (2) ....................................................... 52 
+Gambar II 83 Rancangan Tampilan Beranda (3) ....................................................... 53 
+Gambar II 84 Rancangan Tampilan Hasil Pencarian ................................................. 53 
+Gambar II 85 Rancangan Tampilan Menu Profil ....................................................... 54 
+
+
+===== PAGE 7 =====
+
+ 
+vi 
+ 
+Gambar II 86 Rancangan Tampilan  Edit Profil ........................................................ 54 
+Gambar II 87 Rancangan Tampilan  Rak Pinjam ...................................................... 55 
+Gambar II 88 Rancangan Tampilan  Baca Buku ........................................................ 55 
+Gambar II 89 Rancangan Tampilan Pesan Perpanjang Peminjaman ......................... 56 
+Gambar II 90 Rancangan Tampilan Pesan Kembalikan Buku ................................... 56 
+Gambar II 91 Rancangan Tampilan Menu Katalog ................................................... 57 
+Gambar II 92 Rancangan Tampilan Notifikasi .......................................................... 57 
+Gambar II 93 Rancangan Tampilan  Detail Buku ...................................................... 58 
+Gambar II 94 Rancangan Tampilan Pesan Pinjam, Ketersediaan dan Unduh Buku . 58 
+Gambar II 95 Rancangan Tampilan Pesan Pinjam dan Unduh Buku Berhasil .......... 59 
+Gambar II 96 Rancangan Tampilan  Pesan Buku Tidak Tersedia ............................. 59 
+Gambar II 97  Rancangan Tampilan Detail Penulis ................................................... 60 
+Gambar II 98 Struktur Navigasi ................................................................................. 61 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 8 =====
+
+ 
+vii 
+ 
+ 
+DAFTAR TABEL 
+Tabel 1 1 Perencanaan Aktivitas Secara Global ........................................................ 12 
+Tabel 2 1 Deskripsi Use Case Masuk Akun Anggota ………………………………45 
+Tabel 2 2 Deskripsi Use Case Melakukan pencarian buku ........................................ 45 
+Tabel 2 3 Deskripsi Use Case Melihat Kategori ........................................................ 46 
+Tabel 2 4 Deskripsi Use Case Melihat Rekomendasi Buku ....................................... 46 
+Tabel 2 5 Deskripsi Use Case Melihat Penulis .......................................................... 47 
+Tabel 2 6 Deskripsi Use Case Melihat Daftar Buku .................................................. 48 
+Tabel 2 7 Deskripsi  Use Case Melakukan Peminjaman ........................................... 48 
+Tabel 2 8 Deskripsi Use Case Membaca Buku .......................................................... 49 
+Tabel 2 9 Deskripsi Use Case Melakukan Perpanjangan Peminjaman ...................... 50 
+Tabel 2 10 Deskripsi Use Case Melakukan Pengembalian PeminjamanError! Bookmark not define
+Tabel 2 11 Deskripsi Use Case Mengubah Data Akun .............................................. 51 
+Tabel 2 12 Deskripsi Use Case Kelola Rak Pinjam ................................................... 52 
+Tabel 2 13 Deskripsi Use Case Melakukan Keluar Akun Anggota ........................... 53 
+Tabel 2 14 Deskripsi Use Case Melakukan Masuk Akun Admin .............................. 53 
+Tabel 2 15 Deskripsi Use Case Melakukan Pencarian Anggota ................................ 54 
+Tabel 2 16   Deskripsi Use Case Melihat Daftar Anggota ......................................... 55 
+Tabel 2 17 Deskripsi Use Case Melihat Daftar Buku ................................................ 55 
+Tabel 2 18 Deskripsi Use Case Menambah Buku ...................................................... 56 
+Tabel 2 19 Deskripsi Use Case Menginput Tanggal Laporan ................................... 56 
+Tabel 2 20 Deskripsi Use Case Melakukan Keluar Akun Admin .............................. 57 
+Tabel 2 21 Spesifikasi File Admin ............................................................................. 30 
+Tabel 2 22 Spesifikasi File Anggota .......................................................................... 31 
+Tabel 2 23 Spesifikasi File Buku ............................................................................... 32 
+Tabel 2 24 Spesifikasi File Penulis ............................................................................ 33 
+Tabel 2 25 Spesifikasi File Peminjaman .................................................................... 34 
+Tabel 2 26 Spesifikasi File Pengembalian ................................................................. 35 
+Tabel 2 27 Spesifikasi File Laporan Peminjaman ...................................................... 36 
+Tabel 2 28 Pengujian Sistem Daftar Akun Anggota .................................................. 62 
+Tabel 2 29 Pengujian Sistem Masuk Akun Anggota ................................................. 62 
+Tabel 2 30 Pengujian Sistem Halaman Utama ........................................................... 63 
+Tabel 2 31 Pengujian Sistem Peminjaman Buku ....................................................... 64 
+Tabel 2 32 Pengujian Sistem Menu Pencarian ........................................................... 65 
+Tabel 2 33 Pengujian Sistem Menu Profil ................................................................. 66 
+Tabel 2 34 Pengujian Sistem Masuk Akun Admin .................................................... 68 
+Tabel 2 35 Pengujian Sistem Menu Kelola Buku ...................................................... 69 
+Tabel 2 36 Pengujian Sistem Menu Kelola Anggota ................................................. 70 
+Tabel 2 37 Pengujian Sistem Menu Laporan ............................................................. 70 
+Tabel 2 38 Pemeliharaan Sistem Server ..................................................................... 71 
+Tabel 2 39 Pemeliharaan Sistem Client ..................................................................... 72 
+
+
+===== PAGE 9 =====
+
+ 
+viii 
+ 
+DAFTAR LAMPIRAN 
+ 
+Lampiran A Dokumen Keluaran ................................................................................ 75 
+Lampiran B Dokumentasi Riset …………………………………………………....76 
+ 
+ 
+
+
+===== PAGE 10 =====
+
+ 
+10 
+ 
+BAB I 
+PROJECTCHARTER 
+1.1. 
+Latar Belakang 
+ Perpustakaan merupakan salah satu sarana penting dalam dunia 
+pendidikan yang menyediakan berbagai sumber informasi guna mendukung 
+proses belajar mengajar, penelitian, dan pengembangan ilmu pengetahuan. 
+Menurut Sugeng Wahyuntini , intensitas pemanfaatan koleksi perpustakaan akan 
+mempengaruhi tingkat pemahaman mahasiswa, di mana semakin sering 
+memanfaatkan 
+informasi 
+maka 
+akan 
+semakin 
+meningkat 
+pengetahuannya.(Endarti et al., n.d.) 
+Sistem perpustakaan yang konvensional masih mengandalkan pencatatan 
+manual seringkali menimbulkan berbagai kendala, seperti keterbatasan waktu 
+pelayanan, antrian panjang, serta risiko kehilangan data peminjaman atau 
+keterlambatan pengembalian buku. Hal ini tentu menjadi hambatan dalam 
+mendukung kegiatan belajar dan mengakses informasi secara optimal. 
+Seiring dengan kebutuhan tersebut maka diperlukan sistem perpustakaan 
+yang terkomputerisasi dan terintegrasi, baik dalam bentuk layanan offline 
+maupun online. Sistem ini diharapkan mampu mempermudah proses pencarian 
+buku, peminjaman, pengembalian, dan pengelolaan data anggota secara 
+sistematis. Selain itu, dengan adanya notifikasi otomatis serta pencatatan riwayat 
+transaksi digital, pengguna dapat lebih bertanggung jawab dalam memanfaatkan 
+layanan perpustakaan. 
+
+
+===== PAGE 11 =====
+
+ 
+11 
+ 
+Oleh karena itu, pengembangan sistem perpustakaan yang efektif dan efisien 
+menjadi solusi strategis dalam meningkatkan kualitas layanan informasi dan 
+mendukung proses pembelajaran. 
+ 
+1.2. 
+Deskripsi Service 
+Sistem yang akan kami buat yaitu sistem informasi peminjaman dan 
+pengembalian buku dengan menggunakan platform website. Sistem ini 
+menggunakan database umtuk menyimpan data peminjam yang dibuat untuk 
+efisiensi waktu bagi peminjam tanpa harus dateng langsung ke Perpustakaan 
+Jusuf Kalla. 
+1.3. 
+Keuntungan yang diharapkan 
+Sistem peminjaman dan pengembalian buku dengan platform website 
+diharapkan memiliki keuntungan, antara lain: 
+1. 
+Anggota perpustakaan dapat dengan mudah mengakses katalog buku, 
+jurnal, dan koleksi digital lainnya kapan saja dan di mana saja melalui 
+sistem online, tanpa harus datang langsung ke perpustakaan. 
+2. 
+Proses peminjaman dan pengembalian buku menjadi lebih cepat dan 
+terorganisir, karena dilakukan secara otomatis melalui sistem. 
+3. 
+Penggunaan sistem perpustakaan online sejalan dengan upaya Universitas 
+Islam Internasional Indonesia untuk menerapkan teknologi digital dalam 
+berbagai aspek pelayanan akademik. 
+ 
+
+
+===== PAGE 12 =====
+
+ 
+12 
+ 
+1.4. 
+PerencanaanAktivitas Secara Global 
+Berikut merupakan perancangan aktivitas secara global perancangan 
+sistem peminjaman dan pengembalian buku di Perpustakaan Jusuf Kalla, antara 
+lain: 
+1. 
+Analisa Desain, yaitu menggambarkan sistem yang akan dibuat. 
+2. 
+User Interface, yaitu membuat tampilan desain untuk sistem sesuai 
+dengan kebutuhan. 
+3. 
+Pembuatan sistem, yaitu mengembangkan desain user interface menjadi 
+kode pemrograman menjadi sebuah aplikasi website. 
+4. 
+Pengujian sistem, yaitu untuk mengetahui sejauh mana sistem yang telah 
+dibuat berjalan dengan baik. 
+5. 
+Pengamanan sistem, yaitu untuk mencegah terjadinya hal yang tidak di 
+inginkan dari orang yang tidak bertanggung jawab. 
+6. 
+Implementasi, yaitu penerapan secara langsung aplikasi yang telah dibuat 
+kepada pengguna. 
+7. 
+Pemeliharaan sistem, yaitu untuk memelihara dan menjaga sistem agar 
+tetap berjalan dengan baik secara berkala. 
+Tabel 1.1 Perencanaan Aktivitas Secara Global 
+No 
+Keterangan 
+Jumlah Hari 
+Biaya 
+1 
+Analisa Desain 
+60 hari 
+20 juta 
+2 
+User Interface 
+30 hari 
+20 juta 
+3 
+Pembuatan Sistem 
+30 hari 
+35 juta 
+4 
+Pengujian Sistem 
+30 hari 
+7 juta 
+5 
+Pengamanan Sistem 
+30 hari 
+7 juta 
+
+
+===== PAGE 13 =====
+
+ 
+13 
+ 
+6 
+Implementasi 
+7 hari 
+10 juta 
+7 
+Pemeliharaaan system 
+30 hari 
+10 juta 
+8 
+Biaya tak terduga 
+- 
+5 juta 
+Total 
+247 hari 
+114 juta 
+ 
+
+
+===== PAGE 14 =====
+
+ 
+14 
+ 
+BAB II 
+PROJECT REPORT 
+2.1. 
+Analisa Sistem Berjalan 
+2.1.1. Tinjauan Perusahaan 
+1. 
+Sejarah Perusahaan 
+Perpustakaan Jusuf Kalla merupakan pusat sumber informasi dan 
+pengetahuan di lingkungan Universitas Islam Internasional Indonesia (UIII), yang 
+secara resmi diberi nama untuk menghormati Wakil Presiden Republik Indonesia 
+ke-10 dan ke-12, Dr. (HC) Drs. H. Muhammad Jusuf Kalla, atas kontribusinya 
+dalam dunia pendidikan dan kemanusiaan. 
+UIII sendiri berdiri pada tahun 2016 melalui Peraturan Presiden Nomor 57 
+Tahun 2016, sebagai universitas kelas dunia dengan fokus pada kajian Islam dan 
+peradaban global. Dalam rangka mendukung visi tersebut, diperlukan sebuah 
+fasilitas perpustakaan modern dan berstandar internasional, yang tidak hanya 
+menyediakan literatur keislaman, tetapi juga ilmu sosial, politik, ekonomi, dan 
+hubungan internasional. 
+Pembangunan Perpustakaan Jusuf Kalla dimulai bersamaan dengan tahap 
+awal pengembangan kampus UIII di Depok, Jawa Barat. Gedung perpustakaan 
+dirancang sebagai bangunan futuristik yang memadukan arsitektur kontemporer 
+dengan nilai-nilai budaya Islam, dilengkapi dengan teknologi informasi canggih, 
+area baca yang nyaman, serta ruang diskusi dan kolaborasi bagi sivitas 
+akademika. 
+Perpustakaan ini mulai beroperasi secara penuh sejak tahun 2024 dan 
+menjadi simbol semangat kolaborasi antarbangsa dalam dunia pendidikan. 
+Koleksi yang tersedia meliputi ribuan buku cetak, jurnal elektronik, manuskrip 
+
+
+===== PAGE 15 =====
+
+ 
+15 
+ 
+klasik, dan database akademik internasional yang menunjang kegiatan belajar-
+mengajar, penelitian, dan publikasi ilmiah di UIII. 
+Dengan semangat inklusif dan keterbukaan, Perpustakaan Jusuf Kalla 
+terbuka tidak hanya bagi mahasiswa dan dosen UIII, tetapi juga peneliti dan 
+akademisi dari luar institusi yang memiliki kepentingan ilmiah. Perpustakaan ini 
+terus berupaya menjadi pusat pengetahuan yang mampu menjembatani tradisi 
+intelektual Islam dengan perkembangan keilmuan global. 
+ 
+2. 
+Struktur Organisasi      
+ 
+Gambar II 1 Struktur Organisasi Perpustakaan Jusuf Kalla 
+Berikut fungsi-fungsi dari bagian pada struktur organisasi Perpustakaan Jusuf 
+Kalla: 
+1. Kepala Perpustakaan 
+a. Menyusun visi, misi, dan program kerja perpustakaan. 
+b. Mengelola anggaran perpustakaan. 
+c. Menjalin kerja sama dengan lembaga lain (nasional dan internasional). 
+d. Mengawasi system informasi Perpustakaan 
+2. Admin 
+a. Mengelola administrasi keanggotaan.  
+b. Membantu pencatatan dan pelaporan 
+Admin 
+Kepala Perpustakaan 
+
+
+===== PAGE 16 =====
+
+ 
+16 
+ 
+2.1.2. Proses Bisnis 
+a. Proses Pendaftaran Anggota Perpustakaan 
+User melakukan pendaftaran sebagai anggota perpustakaan dengan 
+mengisi form pendaftaran,  Jika terdapat kesalahan pengisian Data, maka 
+user harus mengisi data kembali. Jika data lengkap, maka akan memproses 
+pendaftaran. 
+b. Proses Peminjaman dan Pengembalian Buku 
+Anggota melakukan peminjaman buku melalui website perpustakaan 
+dengan memilih buku dari daftar buku yang tersedia. Setelah buku dipilih, 
+sistem akan menampilkan detail buku tersebut. Jika anggota ingin 
+meminjam buku, sistem akan melakukan pengecekan stok buku dengan 
+mengakses data dari database. 
+Sistem kemudian menampilkan informasi stok buku. Jika stok tidak 
+tersedia, proses peminjaman dihentikan. Namun jika stok tersedia, sistem 
+akan menampilkan pilihan untuk mengunduh file buku. Anggota dapat 
+mengunduh file buku dan buku yang dipinjam akan tersimpan di rak 
+pinjam milik anggota. Pada saat yang sama, sistem akan menyimpan data 
+peminjaman ke dalam database. 
+Setelah itu, anggota harus mengembalikan buku yang telah dipinjam 
+sebelum atau pada tenggat waktu yang ditentukan. Pengembalian buku 
+dapat dilakukan dengan dua cara, yaitu: Secara otomatis oleh sistem jika 
+masa pinjam sudah berakhir, atau Secara manual oleh anggota sebelum 
+tenggat waktu. Setelah buku dikembalikan, baik secara otomatis maupun 
+manual, sistem akan memperbarui stok buku di database, dan 
+proses pun selesai. 
+
+
+===== PAGE 17 =====
+
+ 
+17 
+ 
+2.1.3. Activity Diagram 
+1. Sistem berjalan secara manual  
+ 
+ 
+Gambar II 2 Activity Diagram Pendaftaran Anggota 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 18 =====
+
+ 
+18 
+ 
+ 
+Gambar II 3 Activity Diagram Peminjaman dan Pengembalian Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 19 =====
+
+ 
+19 
+ 
+2. Sistem usulan  
+a. Login anggota 
+ 
+Gambar II 4 Activity Diagram Melakukan Login Anggota 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 20 =====
+
+ 
+20 
+ 
+b. Pendaftaran anggota 
+ 
+ 
+                   Gambar II 5 Activity Diagram Pendaftaran Anggota 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 21 =====
+
+ 
+21 
+ 
+c. Mengedit Profil 
+ 
+Gambar II 6 Activity Diagram Mengedit Profil 
+d. Membaca buku 
+ 
+Gambar II 7 Activity Diagram Membaca Buku 
+ 
+
+
+===== PAGE 22 =====
+
+ 
+22 
+ 
+e. Perpanjangan peminjaman buku 
+ 
+Gambar II 8 Activity Diagram Perpanjangan Peminjaman Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 23 =====
+
+ 
+23 
+ 
+f.  Pengembalian buku 
+  
+ 
+Gambar II 9 Activity Diagram Pengembalian Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 24 =====
+
+ 
+24 
+ 
+g. Daftar buku 
+ 
+ 
+ 
+Gambar II 10 Activity Diagram Daftar Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 25 =====
+
+ 
+25 
+ 
+ 
+ 
+Gambar II 11 Activity Diagram Kategori Buku 
+ 
+ 
+ 
+
+
+===== PAGE 26 =====
+
+ 
+26 
+ 
+ 
+ 
+ 
+                      Gambar II 12 Activity Diagram Menu Pencarian 
+ 
+ 
+
+
+===== PAGE 27 =====
+
+ 
+27 
+ 
+ 
+ 
+ 
+Gambar II 13 Activity Diagram Penulis 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 28 =====
+
+ 
+28 
+ 
+ 
+Gambar II 14 Activity Diagram Rekomendasi Buku 
+         
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 29 =====
+
+ 
+29 
+ 
+Activity Diagram Admin 
+ 
+Gambar II 15 Activity Diagram Melakukan Login Admin 
+ 
+Gambar II 16 Activity Diagram Pencarian Anggota 
+
+
+===== PAGE 30 =====
+
+ 
+30 
+ 
+ 
+ 
+ 
+Gambar II 17 Activity Diagram Mengubah Data Anggota 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 31 =====
+
+ 
+31 
+ 
+ 
+Gambar II 18 Activity Diagram Hapus Anggota 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 32 =====
+
+ 
+32 
+ 
+Gambar II 19 Activity Diagram Tambah Buku 
+
+
+===== PAGE 33 =====
+
+ 
+33 
+ 
+ 
+ 
+ 
+Gambar II 20 Activity Diagram Mengubah Data Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 34 =====
+
+ 
+34 
+ 
+ 
+Gambar II 21 Activity Diagram Menghapus Buku 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 35 =====
+
+ 
+35 
+ 
+ 
+ 
+Gambar II 22 Activity Digram Laporan Peminjaman 
+ 
+ 
+2.1.4. Spesifikasi Dokumen Masukan 
+1. 
+Nama Dokumen 
+: Formulir Pendaftaran Anggota 
+Fungsi 
+: Untuk mencatat data identitas pengguna saat mendaftar 
+sebagai anggota perpustakaan 
+Sumber 
+: Anggota 
+Tujuan 
+: Menyimpan data anggota baru ke dalam sistem 
+Media 
+: form 
+Frekuensi 
+: Setiap kali ada pendaftaran baru 
+Jumlah 
+: 1 form per anggota 
+Bentuk 
+: lampiran A 
+
+
+===== PAGE 36 =====
+
+ 
+36 
+ 
+2.1.5. Spesifikasi Dokumen Keluaran 
+1. 
+Nama Dokumen 
+: Laporan Peminjaman 
+Fungsi 
+: Untuk menyajikan data riwayat peminjaman buku 
+dalam rentang tanggal tertentu. 
+Sumber 
+: Admin 
+Tujuan 
+: Memberikan informasi kepada petugas atau pihak 
+terkait mengenai status peminjaman buku oleh 
+anggota perpustakaan dalam periode tertentu. 
+Media 
+: form / komputer 
+Frekuensi 
+: Sesuai kebutuhan (harian, mingguan, atau 
+berdasarkan permintaan) 
+Jumlah 
+: Satu dokumen per permintaan atau per periode 
+laporan 
+Bentuk 
+: Lampiran B 
+ 
+2.2. 
+Analisa Kebutuhan Sistem 
+2.2.1. Analisa Kebutuhan 
+Dalam pembuatan sistem tentunya harus menganalisa sistem yang akan 
+dibuat. Berikut merupakan analisa sistem yang akan dibuat: 
+1. 
+Admin 
+a. Admin dapat melakukan Login. 
+b. Admin dapat mengelola data buku. 
+c. Admin dapat mengelola data Anggota. 
+d. Admin dapat mencetak laporan peminjaman. 
+ 
+
+
+===== PAGE 37 =====
+
+ 
+37 
+ 
+2. 
+Anggota 
+a. Anggota dapat melakukan Login. 
+b. Anggota dapat melihat daftar buku. 
+c. Anggota dapat melihat rekomendasi buku. 
+d. Anggota dapat melihat detail penulis. 
+e. Anggota  dapat melakukan peminjaman buku. 
+ 
+f. 
+Anggota dapat melakukan perpanjangan peminjaman buku. 
+ 
+g. Anggota dapat melakukan pengembalian buku. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 38 =====
+
+ 
+38 
+ 
+2.2.2. Use Case Diagram 
+1. Anggota 
+ 
+ 
+Gambar II 23 Use Case Kite Level Anggota 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 39 =====
+
+ 
+39 
+ 
+ 
+ 
+ 
+ 
+Gambar II 24 Use Case Sea Level Menjelajahi Halaman Utama 
+ 
+
+
+===== PAGE 40 =====
+
+ 
+40 
+ 
+ 
+Gambar II 25 Use Case Sea Level Melakukan Peminjaman 
+ 
+ 
+Gambar II 26 Use Case Sea Level Kelola Profil 
+
+
+===== PAGE 41 =====
+
+ 
+41 
+ 
+ 
+ 
+ 
+ 
+Gambar II 27 Use Case Fish Level Halaman Utama 
+ 
+ 
+ 
+Gambar II 28 Use Case Fish Level Kelola Profil 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 42 =====
+
+ 
+42 
+ 
+2. Admin 
+ 
+Gambar II 29 Use Case Kite Level Admin 
+ 
+ 
+ 
+Gambar II 30 Use Case Sea Level Kelola Anggota 
+
+
+===== PAGE 43 =====
+
+ 
+43 
+ 
+ 
+ 
+Gambar II 31 Use Case Sea Level Kelola Buku 
+ 
+ 
+ 
+Gambar II 32 Use Case Sea Level Kelola Laporan 
+ 
+
+
+===== PAGE 44 =====
+
+ 
+44 
+ 
+ 
+ 
+Gambar II 33 Use Case Fish Level Kelola Anggota 
+ 
+Gambar II 34 Use Case Fish Level Kelola Buku 
+ 
+ 
+Gambar II 35 Use Case Fish Level Kelola Laporan 
+ 
+ 
+ 
+
+
+===== PAGE 45 =====
+
+ 
+45 
+ 
+ 
+1. Skenario Use Case Masuk Akun Anggota 
+Tabel 2.1 Deskripsi Use Case masuk akun anggota 
+Use Case Name 
+Masuk Akun Anggota 
+Requirements 
+Anggota dapat masuk ke sistem menggunakan 
+akun yang telah terdaftar 
+Goal 
+Anggota berhasil masuk akun dan diarahkan ke 
+halaman beranda 
+Pre-conditions 
+Akun telah terdaftar di sistem 
+Post-conditions 
+Anggota dapat mengakses fitur-fitur sistem 
+Failed end condition 
+Email atau kata sandi salah 
+Actors 
+Anggota 
+Main Flow Path 
+1. Sistem akan menampilkan halaman 
+masuk akun saya 
+2. Sistem menampilkan form email dan 
+kata sandi  
+3. Anggota memasukkan email dan kata 
+sandinya  
+4. Anggota mengklik tombol “masuk” 
+5. Jika data benar, anggota diarahkan ke 
+halaman utama 
+ 
+ 
+ 
+2. Skenario Use Case Melakukan pencariaan buku 
+Tabel 2.2 Deskripsi Use Case melakukan pencarian buku 
+Use Case Name 
+Melakukan pencarian buku 
+Requirements 
+Anggota dapat mencari buku berdasarkan judul, 
+kata kunci, penulis, atau kategori yang 
+diinginkan 
+Goal 
+Menampilkan daftar buku yang sesuai dengan 
+kriteria pencarian anggota 
+Pre-conditions 
+Anggota sudah masuk ke sistem dan berada di 
+halaman utama  
+Post-conditions 
+Sistem menampilkan hasil pencarian buku sesuai 
+dengan input kriteria yang diberikan oleh 
+anggota 
+Failed end condition 
+Sistem tidak menemukan buku sesuai dengan 
+kriteria pencarian atau terjadi error dalam 
+
+
+===== PAGE 46 =====
+
+ 
+46 
+ 
+pencarian. 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota memilih menu “pencarian” di 
+halaman utama  
+2. Anggota 
+mengisi 
+salah 
+satu 
+atau 
+beberapa kriteria pencarian 
+3. Anggota mengklik tombol “cari”  
+4. Sistem memproses permintaan pencarian 
+dan menampilkan hasilnya 
+ 
+ 
+3. Skenario Use Case Melihat Kategori  
+Tabel 2.3 deskripsi Use Case melihat kategori 
+Use Case Name 
+Melihat Kategori  
+Requirements 
+Anggota dapat melihat daftar kategori di 
+halaman utama  
+Goal 
+Menampilkan seluruh daftar kategori buku agar 
+anggota dapat memilih dan melihat daftar buku 
+berdasarkan  kategori yang dipilih 
+Pre-conditions 
+Anggota telah masuk ke sistem dan berada di 
+halaman utama 
+Post-conditions 
+Sistem menampilkan daftar kategori buku dan 
+daftar buku dalam kategori yang dipilih 
+Failed end condition 
+Sistem tidak dapat menampilkan daftar kategori 
+atau tidak ada buku yang tersedia dalam kategori 
+yang dipilih 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota memilih salah satu kategori 
+yang ada di halaman utama (seperti: 
+Horor)  
+2. Sistem menampilkan daftar buku yang 
+termasuk dalam kategori tersebut 
+ 
+ 
+4. Skenario Use Case Melihat Rekomendasi Buku  
+Tabel 2.4 Deskripsi Use Case Melihat Rekomendasi Buku 
+Use Case Name 
+Melihat Rekomendasi Buku 
+Requirements 
+Anggota dapat melihat Rekomendasi buku di 
+halaman utama  
+
+
+===== PAGE 47 =====
+
+ 
+47 
+ 
+Goal 
+Menampilkan Rekomendasi buku di halaman 
+utama 
+Pre-conditions 
+Anggota masuk ke sistem dan berada di halaman 
+utama 
+Post-conditions 
+Sistem menampilkan beberapa rekomendasi 
+buku  
+Failed end condition 
+Sistem tidak dapat menampilkan rekomendasi 
+buku atau sistem error 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota masuk ke sistem dan melihat 
+menu “rekomendasi buku”  
+2. Anggota mengklik “detail” di salah satu 
+buku yang direkomendasikan 
+3. Sistem menampilkan detail buku dari 
+salah satu buku yang dipilih 
+ 
+5. Skenario Use Case Melihat Penulis 
+Tabel 2.5 deskripsi Use Case melihat penulis 
+Use Case Name 
+Melihat Penulis 
+Requirements 
+Anggota dapat melihat daftar penulis di halaman 
+utama  
+Goal 
+Menampilkan daftar penulis serta buku-buku 
+yang ditulis oleh masing-masing penulis tersebut 
+Pre-conditions 
+Anggota masuk ke sistem dan berada di halaman 
+utama  
+Post-conditions 
+Sistem menampilkan daftar penulis 
+Failed end condition 
+Sistem tidak dapat menampilkan daftar penulis 
+atau sistem error 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota masuk ke sistem dan melihat 
+menu “penulis”  
+2. Anggota mengklik “detail” di salah satu 
+penulis  
+3. Sistem menampilkan detail penulis yang 
+mereka pilih 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 48 =====
+
+ 
+48 
+ 
+6. Skenario Use Case Melihat Daftar Buku 
+Tabel 2.6 Deskripsi Use Case Melihat Daftar Buku 
+Use Case Name 
+Melihat Daftar Buku 
+Requirements 
+Anggota dapat melihat daftar buku di halaman 
+utama  
+Goal 
+Menampilkan daftar buku di halaman utama 
+Pre-conditions 
+Anggota masuk ke sistem dan berada di halaman 
+utama 
+Post-conditions 
+Sistem menampilkan daftar buku 
+Failed end condition 
+Sistem tidak dapat menampilkan daftar buku 
+atau sistem error 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota masuk ke sistem dan melihat 
+menu “daftar buku”  
+2. Anggota mengklik “detail” di salah satu 
+buku  
+3. Sistem menampilkan detail buku dari 
+salah satu buku yang dipilih 
+ 
+7. Skenario Use Case Melakukan Peminjaman 
+Tabel 2.7 Deskripsi  Use Case Melakukan Peminjaman 
+Use Case Name 
+Melakukan Peminjaman 
+Requirements 
+1. Anggota dapat mengakses detail buku 
+dari menu kategori, daftar buku, 
+rekomendasi, atau pencarian. 
+2.   Anggota dapat meminjam buku jika 
+tersedia 
+ 
+Goal 
+Anggota dapat meminjam buku yang tersedia 
+secara mandiri melalui sistem, dan buku tersebut 
+tercatat di Rak Pinjam 
+Pre-conditions 
+Anggota masuk ke sistem dan berada di halaman 
+detail buku dan buku tersedia untuk di pinjam 
+Post-conditions 
+Buku berhasil ditambahkan ke Rak Pinjam 
+anggota 
+Failed end condition 
+Buku tidak tersedia atau sistem mengalami 
+gangguan saat menyimpan data. 
+ 
+Actors 
+Anggota 
+
+
+===== PAGE 49 =====
+
+ 
+49 
+ 
+Main Flow Path 
+1. Anggota login ke sistem. 
+2. Anggota membuka menu Daftar Buku. 
+3. Anggota memilih salah satu buku dari 
+daftar. 
+4. Sistem menampilkan Detail Buku. 
+5. Anggota menekan tombol Pinjam. 
+6. Sistem 
+menampilkan 
+notifikasi 
+"BERHASIL – Buku berhasil tersimpan di 
+Rak Pinjam". 
+7. Buku tercatat dalam riwayat peminjaman 
+dan stok buku berkurang 
+ 
+ 
+8. Skenario Use Case Membaca Buku    
+Tabel 2.8 Deskripsi Use Case Membaca Buku 
+Use Case Name 
+Membaca Buku 
+Requirements 
+Anggota dapat membuka dan membaca isi buku 
+digital (e-book) dari sistem 
+Goal 
+Anggota berhasil membaca isi buku yang 
+tersedia di sistem 
+Pre-conditions 
+Anggota sudah login dan berada di halaman “rak 
+pinjam” 
+Post-conditions 
+Buku berhasil ditampilkan 
+Failed end condition 
+Buku gagal dimuat atau file tidak tersedia 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota memilih menu “rak pinjam” 
+yang ada di halaman “profil” 
+2. Sistem menampilkan daftar buku 
+yang sedang di pinjam oleh anggota 
+3. Anggota mengklik tombol “Baca” 
+dari salah satu buku yang sedang 
+dipinjam 
+4. Sistem akan memuat isi buku yang 
+sedang di pinjam  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 50 =====
+
+ 
+50 
+ 
+9. Skenario Use Case Melakukan Perpanjangan Peminjaman 
+Tabel 2.9 Deskripsi Use Case Melakukan Perpanjangan Peminjaman 
+Use Case Name 
+Memperpanjang Peminjaman Peminjaman 
+Requirements 
+Anggota dapat memperpanjang peminjaman 
+buku sekali saja, sebelum tanggal pengembalian 
+yang telah di tentukan 
+Goal 
+Tanggal pengembalian buku bertambah 14 hari 
+dan diperbarui di sistem 
+Pre-conditions 
+Anggota sudah masuk dan memiliki buku yang 
+sedang dipinjam di rak pinjam, belum melewati 
+tanggal pengembalian, serta belum pernah 
+diperpanjang 
+Post-conditions 
+Tanggal pengembalian buku bertambah 14 hari 
+dan status peminjaman diperbarui 
+Failed end condition 
+Sistem 
+gagal 
+memperbarui 
+tanggal 
+pengembalian 
+karena 
+buku 
+sudah 
+pernah 
+diperpanjang sebelumnya 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota memilih menu “rak pinjam” 
+yag ada di halaman “profil” 
+2. Sistem menampilkan daftar buku 
+yang sedang di pinjam oleh anggota 
+3. Anggota 
+mengklik 
+tombol 
+“perpanjang” dari salah satu buku 
+yang sedang dipinjam 
+4. Sistem  menampilkan pesan “Kamu 
+yakin perpanjang buku ini?”  
+5. Anggota mengklik ikon centang  
+untuk konfirmasi 
+6. Sistem 
+menampilkan 
+notifikasi 
+“Buku 
+berhasil 
+di 
+perpanjang 
+silahkan kembalikan pada [tanggal 
+baru]”  
+7. Buku tetap muncul di rak pinjam 
+dengan tanggal pengembalian baru, 
+tanpa tombol “perpanjang” 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 51 =====
+
+ 
+51 
+ 
+10. Skenario Use Case Melakukan Pengembalian Peminjaman 
+Tabel 2.10 Deskripsi Use Case Melakukan Pengembalian Peminjaman 
+Use Case Name 
+Melakukan Pengembalian Peminjaman 
+Requirements 
+Anggota dapat mengembalikan buku sebelum 
+batas tanggal pengembalian yang telah di 
+tentukan 
+Goal 
+Buku dikembalikan, tidak lagi muncul di Rak 
+Pinjam, dan muncul di Riwayat 
+Pre-conditions 
+Anggota sudah masuk dan memiliki buku dalam 
+rak pinjam 
+ 
+Post-conditions 
+Status buku menjadi "Dikembalikan", tercatat di 
+Riwayat dengan tanggal pengembalian 
+Failed end condition 
+Sistem gagal menyimpan status pengembalian 
+Actors 
+Anggota 
+Main Flow Path 
+1.  Anggota 
+memilih 
+menu 
+“rak 
+pinjam” yag ada di halaman “profil” 
+2. Sistem menampilkan daftar buku 
+yang sedang di pinjam oleh anggota 
+3. Anggota 
+mengklik 
+tombol 
+“Kembalikan” dari salah satu buku 
+yang sedang dipinjam 
+4. Sistem 
+menampilkan 
+notifikasi 
+konfirmasi “Kamu yakin kembalikan 
+buku ini?” 
+5. Anggota mengklik ikon centang  
+untuk konfirmasi 
+6. Sistem 
+menampilkan 
+notifikasi 
+“Berhasil, 
+buku 
+berhasil 
+di 
+kembalikan” 
+7. Buku tersebut hilang dari Rak 
+Pinjam dan muncul di menu Riwayat 
+ 
+ 
+11. Skenario Use Case Mengubah Data Akun 
+Tabel 2.11 Deskripsi Use Case Mengubah Data Akun 
+Use Case Name 
+Mengubah data Akun 
+Requirements 
+Anggota dapat memperbarui data akunnya 
+
+
+===== PAGE 52 =====
+
+ 
+52 
+ 
+Goal 
+Data akun berhasil diperbarui dan disimpan oleh 
+sistem 
+Pre-conditions 
+Anggota telah login dan membuka menu profil 
+Post-conditions 
+Profil tersimpan di database 
+Failed end condition 
+Data gagal disimpan  
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota memilih menu “ubah profil” di 
+halaman “profil”  
+2. Sistem menampilkan form ubah data 
+3. Anggota mengubah data dan mengklik 
+tombol “Simpan Perubahan” 
+4. Sistem 
+menyimpan 
+data 
+dan 
+menampilkan notifikasi “Profil berhasil 
+diperbaharui” 
+ 
+ 
+12. Skenario Use Case Kelola Rak Pinjam 
+Tabel 2.12 Deskripsi Use Case Kelola Rak Pinjam 
+Use Case Name 
+Kelola Rak Pinjam 
+Requirements 
+Anggota dapat membaca, memperpanjang, atau 
+mengembalikan buku yang sedang dipinjam 
+melalui menu Rak Pinjam dan melihat Riwayat 
+buku yang telah di pinjam 
+Goal 
+Memungkinkan anggota untuk memantau dan 
+mengelola buku-buku yang sedang dipinjam 
+Pre-conditions 
+Anggota telah login dan memiliki buku yang 
+sedang di pinjam 
+Post-conditions 
+Sistem memperbarui status buku sesuai dengan 
+tindakan (misalnya diperpanjang atau 
+dikembalikan) 
+Failed end condition 
+Sistem gagal menampilkan daftar buku atau 
+gagal memperbarui status buku 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota memilih menu “rak pinjam” 
+yang ada di halaman “profil” 
+2. Sistem menampilkan Daftar buku yang 
+sedang 
+di 
+pinjam 
+dan 
+Riwayat 
+peminjaman buku yang di lakukan oleh 
+anggota  
+3. Anggota memilih salah satu Tindakan 
+(seperti : kembalikan 
+
+
+===== PAGE 53 =====
+
+ 
+53 
+ 
+4. Sistem 
+akan 
+mengkonfirmasi 
+pengembalian 
+buku 
+dan 
+akan 
+memindahkan 
+ke 
+halaman 
+Riwayat 
+peminjaman 
+ 
+ 
+13. Skenario Use Case Melalukan keluar akun Anggota 
+Tabel 2.13 Deskripsi Use Case Melakukan Keluar Akun Anggota 
+Use Case Name 
+Melakukan Keluar Akun Anggota 
+Requirements 
+Anggota dapat keluar dari akun mereka dengan 
+aman untuk mengakhiri sesi penggunaan 
+website/sistem 
+Goal 
+Mengakhiri sesi anggota dan mengembalikan 
+sistem ke halaman masuk 
+Pre-conditions 
+Anggota sedang dalam keadaan masuk sistem 
+dan berada di halaman utama  
+Post-conditions 
+Sesi masuk anggota berakhir dan sistem 
+menampilkan halaman masuk akun saya 
+Failed end condition 
+Sistem gagal memproses keluar akun sehingga 
+sesi tetap aktif atau pengguna tidak dialihkan ke 
+halaman masuk akun saya 
+Actors 
+Anggota 
+Main Flow Path 
+1. Anggota mengklik ikon “profil” di 
+halaman utama  
+2. Anggota mengklik tombol “keluar” pada 
+halaman “profil” 
+3. Sistem menghapus sesi masuk dan 
+mengarahkan anggota ke halaman masuk 
+akun saya 
+ 
+14. Skenario Use Case Melakukan Masuk Akun Admin 
+Tabel 2.14 Deskripsi Use Case Melakukan Masuk Akun Admin 
+Use Case Name 
+Melakukan Masuk Akun Admin 
+Requirements 
+Admin dapat masuk ke sistem menggunakan 
+akun yang telah terdaftar 
+Goal 
+Admin berhasil masuk akun dan diarahkan ke 
+halaman beranda 
+Pre-conditions 
+Akun telah terdaftar di sistem 
+Post-conditions 
+Admin dapat mengakses fitur-fitur sistem 
+
+
+===== PAGE 54 =====
+
+ 
+54 
+ 
+Failed end condition 
+Id admin atau kata sandi salah 
+Actors 
+Admin 
+Main Flow Path 
+1. Sistem akan menampilkan halaman 
+masuk administrator 
+2. Sistem menampilkan form Id admin dan 
+kata sandi  
+3. Admin memasukkan Id admin dan kata 
+sandinya  
+4. Admin mengklik tombol “masuk” 
+5. Jika data benar, admin diarahkan ke 
+halaman beranda 
+ 
+ 
+15. Skenario Use Case Melakukan Pencarian Anggota 
+Tabel 2.15 Deskripsi Use Case Melakukan Pencarian Anggota 
+Use Case Name 
+Melakukan Pencarian Anggota 
+Requirements 
+Admin dapat mencari anggota berdasarkan nama 
+atau ID untuk melihat detail anggota dan riwayat 
+peminjaman 
+Goal 
+Menampilkan daftar anggota yang sesuai dengan 
+kata kunci pencarian, agar admin dapat melihat 
+detail data anggota 
+Pre-conditions 
+Admin telah masuk ke sistem dan berada di 
+halaman "Kelola Anggota" 
+Post-conditions 
+Sistem menampilkan hasil pencarian anggota 
+sesuai input dan memungkinkan admin melihat 
+detail anggota 
+Failed end condition 
+Sistem tidak menampilkan hasil karena data 
+tidak ditemukan atau terjadi kesalahan koneksi 
+Actors 
+Admin 
+Main Flow Path 
+1. Admin masuk ke halaman "Kelola 
+Anggota". 
+2. Sistem menampilkan daftar seluruh 
+anggota. 
+3. Admin mengisi kolom pencarian dengan 
+nama atau ID anggota. 
+4. Sistem memproses kata kunci dan 
+menampilkan daftar hasil yang relevan. 
+5. Admin memilih salah satu anggota dari 
+hasil pencarian. 
+6. Sistem menampilkan halaman detail 
+anggota beserta riwayat peminjamannya 
+
+
+===== PAGE 55 =====
+
+ 
+55 
+ 
+16. Skenario Use Case Melihat Daftar Anggota 
+ Tabel 2.16   Deskripsi Use Case Melihat Daftar Anggota 
+Use Case Name 
+Melihat Daftar Anggota 
+Requirements 
+Admin dapat melihat daftar seluruh anggota 
+yang terdaftar dalam sistem 
+Goal 
+Menampilkan informasi anggota untuk 
+keperluan pengelolaan data 
+Pre-conditions 
+Admin sudah masuk ke sistem dan berada di 
+halaman “Kelola anggota” 
+Post-conditions 
+Daftar anggota ditampilkan 
+Failed end condition 
+Data anggota tidak dapat ditampilkan karena 
+gangguan sistem atau kesalahan koneksi 
+Actors 
+Admin 
+Main Flow Path 
+1. Admin memilih menu “Kelola aggota” 
+pada halaman beranda admin 
+2. Sistem 
+akan 
+menampilkan 
+daftar 
+anggota dengan “nama anggota dan Id 
+anggota”  
+ 
+17. Skenario Use Case Melihat Daftar Buku 
+Tabel 2.17 Deskripsi Use Case Melihat Daftar Buku 
+Use Case Name 
+Melihat Daftar Buku 
+Requirements 
+Admin dapat melihat seluruh daftar buku yang 
+tersedia di sistem perpustakaan 
+Goal 
+Menampilkan daftar buku untuk keperluan 
+pengelolaan, atau laporan peminjaman 
+Pre-conditions 
+Admin telah masuk ke sistem dan berada di 
+halaman “Kelola buku” 
+Post-conditions 
+Daftar buku berhasil ditampilkan kepada admin 
+Failed end condition 
+Sistem gagal menampilkan daftar buku karena 
+kesalahan teknis atau data tidak tersedia 
+Actors 
+Admin 
+Main Flow Path 
+1. Admin memilih menu “Kelola buku” 
+pada halaman beranda admin  
+2. Sistem menampilkan daftar buku dengan 
+“judul buku, penulis, tahun terbit”  
+ 
+ 
+ 
+
+
+===== PAGE 56 =====
+
+ 
+56 
+ 
+18. Skenario Use Case Menambah Buku 
+Tabel 2.18 Deskripsi Use Case Menambah Buku 
+Use Case Name 
+Menambah Buku 
+Requirements 
+Admin dapat menambahkan data buku baru ke 
+dalam sistem perpustakaan 
+Goal 
+Memasukkan informasi buku baru agar dapat 
+tersedia untuk peminjaman dan pengelolaan 
+dalam sistem 
+Pre-conditions 
+Admin telah masuk ke sistem dan berada di 
+halaman “Kelola buku”  
+Post-conditions 
+Data buku baru berhasil tersimpan dan 
+ditampilkan dalam daftar buku 
+Failed end condition 
+Sistem gagal menyimpan data buku karena 
+kesalahan teknis atau input tidak valid 
+Actors 
+Admin 
+Main Flow Path 
+1. Admin mengklik tombol “tambah 
+buku” pada halaman “kelola buku”  
+2. Sistem menampilkan form tambah 
+buku yang berisi (kategori, id buku, 
+judul buku, penulis, penerbit, stok, 
+deskripsi buku dan foto buku) 
+3. Admin mengisi semua form yang 
+telah tersedia dengan benar dan 
+mengklik tombol “tambah” 
+4. Sistem akan menampilkan notifikasi 
+“data 
+buku 
+berhasil 
+ditambahkan”dan buku akan masuk 
+ke dalam daftar buku di halaman 
+“Kelola buku” 
+ 
+ 
+19. Skenario Use Case Menginput Tanggal Laporan 
+Tabel 2.19 Deskripsi Use Case Menginput Tanggal Laporan 
+Use Case Name 
+Menginput Tanggal Laporan 
+Requirements 
+Admin dapat menentukan tanggal laporan untuk 
+proses pencatatan atau pencetakan laporan 
+peminjaman 
+Goal 
+Memasukkan tanggal atau rentang tanggal 
+sebagai acuan untuk menghasilkan laporan 
+sesuai periode yang diinginkan 
+
+
+===== PAGE 57 =====
+
+ 
+57 
+ 
+Pre-conditions 
+Admin telah masuk ke sistem dan berada di 
+halaman laporan 
+Post-conditions 
+Tanggal laporan berhasil disimpan atau 
+digunakan untuk menampilkan data laporan 
+sesuai periode tersebut 
+Failed end condition 
+Tanggal tidak dapat disimpan atau digunakan 
+karena format salah atau error teknis 
+Actors 
+Admin 
+Main Flow Path 
+1. Sistem menampilkan form filter 
+laporan (tanggal awal dan tanggal 
+akhir) 
+2. Admin mengisi tanggal awal dan 
+tanggal akhir  
+3. Admin mengklik tombol “cetak” 
+4. Sistem 
+akan 
+menampilkan 
+data 
+laporan 
+ 
+ 
+20. Skenario Use Case Melakukan Keluar Akun Admin 
+Tabel 2.20 Deskripsi Use Case Melakukan Keluar Akun Admin 
+Use Case Name 
+Melakukan Keluar Akun Admin 
+Requirements 
+Admin dapat keluar dari akun mereka dengan 
+aman untuk mengakhiri sesi penggunaan 
+website/sistem 
+Goal 
+Mengakhiri sesi masuk admin dan memastikan 
+tidak ada akses tidak sah setelah keluar akun 
+Pre-conditions 
+Admin sudah dalam keadaan masuk di dalam 
+sistem 
+Post-conditions 
+Sesi admin berakhir dan diarahkan Kembali ke 
+halaman masuk administrator 
+Failed end condition 
+Sesi tidak berhasil dihentikan atau sistem error 
+Actors 
+Admin 
+Main Flow Path 
+1. Admin memilih menu “keluar” pada 
+halaman beranda admin  
+2. Sistem akan menampilkan notifikasi 
+“admin berhasil keluar” 
+ 
+ 
+
+
+===== PAGE 58 =====
+
+ 
+58 
+ 
+2.2.3. Class Diagram 
+ 
+Gambar II 36 Class Diagram 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 59 =====
+
+ 
+59 
+ 
+2.2.4. Sequence Diagram 
+1. Anggota  
+ 
+Gambar II 37 Sequence Diagram Ubah Profil 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 60 =====
+
+ 
+60 
+ 
+ 
+Gambar II 38 Sequence Diagram Detail Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 61 =====
+
+ 
+61 
+ 
+ 
+Gambar II 39 Sequence Diagram Lihat Peminjaman 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 62 =====
+
+ 
+62 
+ 
+ 
+Gambar II 40 Sequence Diagram Lihat Riwayat Peminjaman 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 63 =====
+
+ 
+63 
+ 
+ 
+Gambar II 41 Sequence Diagram Pinjam Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 64 =====
+
+ 
+64 
+ 
+ 
+Gambar II 42 Sequence Diagram Baca Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 65 =====
+
+ 
+65 
+ 
+ 
+Gambar II 43 Sequence Diagram Perpanjangan Peminjaman 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 66 =====
+
+ 
+66 
+ 
+ 
+ 
+Gambar II 44 Sequence Diagram Kembalikan Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 67 =====
+
+ 
+67 
+ 
+2. Admin 
+ 
+ 
+ 
+Gambar II 45 Diagram Detail Anggota 
+
+
+===== PAGE 68 =====
+
+ 
+68 
+ 
+ 
+ 
+Gambar II 46 Sequence Diagram Hapus Anggota 
+ 
+ 
+ 
+Gambar II 47 Sequence Diagram Melihat Riwayat Peminjaman 
+
+
+===== PAGE 69 =====
+
+ 
+69 
+ 
+ 
+ 
+Gambar II 48 Sequence Diagram Ubah Data Anggota 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 70 =====
+
+ 
+70 
+ 
+ 
+ 
+Gambar II 49 Sequence Diagram Detail Buku 
+
+
+===== PAGE 71 =====
+
+ 
+71 
+ 
+ 
+ 
+Gambar II 50 Sequence Diagram Hapus Buku 
+
+
+===== PAGE 72 =====
+
+ 
+72 
+ 
+ 
+ 
+Gambar II 51 Sequence Diagram Tambah Buku 
+ 
+ 
+ 
+Gambar II 52 Sequence Diagram Ubah Buku 
+
+
+===== PAGE 73 =====
+
+ 
+73 
+ 
+ 
+ 
+ 
+ 
+Gambar II 53 Sequence Diagram Hasil Laporan Peminjaman 
+ 
+
+
+===== PAGE 74 =====
+
+ 
+29 
+ 
+2.3. 
+Desain Sistem 
+2.3.1. Desain Database 
+ 
+Gambar II 54 Entity Relationship Diagram 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 75 =====
+
+ 
+30 
+ 
+2. 
+Logical Record Structure (LRS) 
+                             Gambar II 55 Logical Record Structure 
+ 
+2.3.2. Spesifikasi File 
+1. 
+Spesifikasi File Admin 
+Nama File 
+: Admin 
+Akronim 
+: admin.MYD 
+Fungsi 
+: Untuk menyimpan data Admin 
+Tipe File 
+: File Master 
+Organisasi File 
+: Index Sequential 
+Akses File 
+: Random 
+Media 
+: Harddisk 
+Panjang Record 
+: 57 Karakter 
+Kunci Field 
+: id_admin 
+Software 
+: MySQL 
+ 
+                                      Tabel 2.21 Spesifikasi File Admin 
+No 
+Elemen Data 
+Nama Field 
+Tipe 
+Size 
+Ket 
+1. 
+Id Admin 
+id_admin 
+Varchar 
+7 
+Primary Key 
+2. 
+Kata Sandi 
+kata_sandi 
+Varchar 
+50 
+ 
+
+
+===== PAGE 76 =====
+
+ 
+31 
+ 
+  
+ 
+2. 
+Spesifikasi File Anggota 
+Nama File 
+: Anggota 
+Akronim 
+: anggota.MYD 
+Fungsi 
+: Untuk menyimpan data Anggota 
+Tipe File 
+: File Master 
+Organisasi File 
+: Index Sequential 
+Akses File 
+: Random 
+Media 
+: Harddisk 
+Panjang Record 
+: 219 Karakter 
+Kunci Field 
+: id_anggota 
+Software 
+: MySQL 
+ 
+                                      Tabel 2.22 Spesifikasi File Anggota 
+No 
+Elemen Data 
+Nama Field 
+Tipe 
+Size 
+Ket 
+1. 
+Id Anggota 
+id_anggota 
+Varchar 
+9 
+Primary 
+Key 
+2. 
+Nama Anggota 
+nm_anggota 
+Char 
+25 
+ 
+2. 
+Email 
+email 
+Varchar 
+50 
+ 
+3. 
+       Kata Sandi  
+kata_sandi 
+Varchar 
+25 
+ 
+4.  
+Tempat Tanggal 
+Lahir 
+tempat_tanggal_lahir 
+Varchar  100 
+ 
+5. 
+Alamat 
+alamat 
+  Text 
+- 
+ 
+6. 
+Jenis Kelamin 
+jenis_kelamin 
+  Char  
+10 
+ 
+  
+3. 
+Spesifikasi File Buku 
+Nama File 
+: Buku 
+Akronim 
+: buku.MYD 
+
+
+===== PAGE 77 =====
+
+ 
+32 
+ 
+Fungsi 
+: Untuk menyimpan data Buku 
+Tipe File 
+: File Master 
+Organisasi File 
+: Index Sequential 
+Akses File 
+: Random 
+Media 
+: Harddisk 
+Panjang Record 
+: 343 Karakter 
+Kunci Field 
+: id_buku 
+Software 
+: MySQL 
+           
+Tabel 2.23 Spesifikasi File Buku 
+No 
+Elemen Data 
+Nama Field 
+Tipe 
+Size 
+Ket 
+1. 
+Id Buku 
+id_buku 
+Varchar 
+8 
+Primary Key 
+2. 
+Judul Buku 
+judul_buku 
+Varchar 
+50 
+ 
+3. 
+Kategori 
+kategori 
+Char 
+20 
+ 
+3. 
+Penulis 
+penulis 
+  Char 
+25 
+ 
+4. 
+Penerbit 
+penerbit 
+  Char 
+25 
+ 
+5. 
+Tahun Terbit 
+tahun_terbit 
+Year 
+- 
+ 
+6. 
+ISBN 
+isbn 
+  Varchar   
+15 
+ 
+7. 
+Stok  
+stok 
+Int 
+- 
+ 
+8. 
+Foto Buku 
+foto_buku 
+Varchar 
+50 
+ 
+9. 
+File buku 
+file_buku 
+Varchar 
+100  
+ 
+ 
+ 
+                           
+ 
+
+
+===== PAGE 78 =====
+
+ 
+33 
+ 
+4. 
+Spesifikasi File  Penulis 
+Nama File 
+: penulis 
+Akronim 
+: penulis.MYD 
+Fungsi 
+: Untuk menyimpan data Penulis 
+Tipe File 
+: File Master 
+Organisasi File 
+: Index Sequential 
+Akses File 
+: Random 
+Media 
+: Harddisk 
+Panjang Record 
+: 384 Karakter 
+Kunci Field 
+: id_penulis 
+Software 
+: MySQL 
+                                        
+   
+ 
+ Tabel 2.24 Spesifikasi File Penulis 
+No 
+Elemen Data 
+Nama Field 
+Tipe 
+          Size 
+Ket 
+1. 
+Id Penulis 
+id_penulis 
+Varchar 
+6 
+Primary 
+Key 
+2.  
+Id Buku 
+id_buku 
+Varchar 
+8 
+Foreign 
+Key 
+3.  
+  Nama Penulis 
+nm_penulis 
+Varchar 
+50 
+ 
+4. 
+Tempat Lahir 
+tempat_lahir   
+Varchar 
+20 
+ 
+ 5. 
+Tanggal Lahir 
+tanggal_lahir 
+   Date 
+           - 
+ 
+6. 
+Pendidikan 
+pendidikan  
+Varchar 
+        50 
+ 
+7. 
+Foto Penulis 
+foto_penulis 
+Varchar 
+        50  
+ 
+8. 
+Penghargaan 1 
+penghargaan_1 
+Varchar           50 
+ 
+9. 
+Penghargaan 2 
+penghargaan_2 
+Varchar 
+50 
+ 
+10. 
+Penghargaan 3 
+penghargaan_3 
+Varchar   
+50 
+ 
+11. 
+Penghargaan 4 
+penghargaan_4 
+Varchar 
+50 
+ 
+
+
+===== PAGE 79 =====
+
+ 
+34 
+ 
+                  
+5. 
+Spesifikasi File Peminjaman 
+Nama File 
+: Peminjaman 
+Akronim 
+: peminjaman.MYD 
+Fungsi 
+: Untuk menyimpan data transaksi peminjaman 
+Tipe File 
+: File Transaksi 
+Organisasi File 
+: Index Sequential 
+Akses File 
+: Random 
+Media 
+: Harddisk 
+Panjang Record 
+: 25 Karakter 
+Kunci Field 
+: id_peminjaman 
+Software 
+: MySQL 
+ 
+Tabel 2.25 Spesifikasi File Peminjaman 
+No 
+Elemen Data 
+Nama Field 
+Tipe 
+Size 
+Ket 
+1. 
+Id Peminjaman 
+id_peminjaman 
+Varchar 
+ 8 
+Primary Key 
+2. 
+Id Anggota 
+id_anggota 
+Varchar 
+9 
+Forgein Key 
+3. 
+Id Buku 
+id_buku 
+Varchar 
+  8 
+Forgein Key 
+4. 
+Tanggal Pinjam 
+tgl_pinjam 
+Date 
+- 
+ 
+5. 
+Tanggal Kembali 
+tgl_kembali 
+Date 
+- 
+ 
+6. 
+Tanggal 
+Perpanjangan 
+  tgl_perpanjangang 
+Date 
+- 
+ 
+7. 
+Status 
+Perpanjangan 
+status_perpanjangan 
+Enum 
+- 
+'Belum', 
+'Sudah' 
+ 
+8. 
+Status 
+Pengembalian 
+status_pengembalian 
+Enum 
+- 
+'Dibaca', 
+'Diperpanjang', 
+'Dikembalikan' 
+ 
+                               
+
+
+===== PAGE 80 =====
+
+ 
+35 
+ 
+6. 
+Spesifikasi File Pengembalian 
+Nama File 
+: Pengembalian 
+Akronim 
+: pengembalian.MYD 
+Fungsi 
+     : Untuk menyimpan data pengembalian 
+Tipe File 
+: File Transaksi 
+Organisasi File 
+: Index Sequential 
+Akses File 
+: Random 
+Media 
+: Harddisk 
+Panjang Record 
+: 16 Karakter 
+Kunci Field 
+: id_pengembalian 
+Software 
+: MySQL 
+                 
+Tabel 2.26 Spesifikasi File Pengembalian 
+No 
+Elemen Data 
+Nama Field 
+Tipe 
+Size 
+Ket 
+1. 
+Id Pengembalian 
+id_pengembalian 
+Varchar 
+8 
+Primary Key 
+2. 
+Id Peminjaman 
+id_peminjaman 
+Varchar 
+  8 
+Forgein Key 
+3. 
+Tanggal 
+dikembalikan 
+tgl_dikembalikan 
+Date 
+- 
+ 
+ 
+7. 
+Spesifikasi File Laporan Peminjaman  
+Nama File 
+ : laporan_peminjaman 
+Akronim 
+ : laporan_peminjaman.MYD 
+Fungsi 
+ : Untuk menyimpan metadata laporan peminjaman yang dibuat oleh admin 
+Tipe File 
+ : File Transaksi 
+Organisasi File  : Index Sequential 
+Akses File 
+ : Random 
+Media 
+ : Harddisk 
+
+
+===== PAGE 81 =====
+
+ 
+36 
+ 
+Panjang Record 
+: 91 Karakter 
+Kunci Field 
+: id_laporan 
+Software 
+: MySQL 
+ 
+Tabel 2.27 Spesifikasi File Laporan Peminjaman 
+No 
+Elemen Data 
+Nama Field 
+Tipe 
+Size 
+Ket 
+1. 
+Id Laporan 
+id_laporan 
+Varchar 
+6 
+Primary Key 
+2. 
+Id Admin 
+id_admin 
+Varchar 
+7 
+Forgein Key 
+3. 
+Id Peminjaman 
+  id_peminjaman 
+Varchar 
+8 
+Forgein Key 
+4. 
+Kategori 
+kategori 
+Varchar 
+20 
+ 
+5. 
+Judul Buku 
+judul_buku 
+Varchar 
+50 
+ 
+6. 
+Status 
+status 
+Enum 
+- 
+'Diperpanjang', 
+'Dikembalikan' 
+7. 
+Tanggal Laporan 
+tgl_laporan 
+Date 
+- 
+ 
+ 
+               
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 82 =====
+
+ 
+37 
+ 
+2.3.3. Struktur Kode 
+1. 
+Struktur Kode Admin 
+ 
+                   Gambar II.56 Struktur Kode Admin 
+ 
+Keterangan: 
+Kode Admin 
+: Singkatan ID milik Admin 
+Nama Admin 
+: Inisial dari nama admin. Contoh: GW untuk Giescha 
+Wiwenar 
+Jenis Kelamin 
+ 
+: Jenis Kelamin Admin (P= Perempuan, L=Laki-laki 
+Tahun 
+ 
+Tahun Pendaftaran Admin 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 83 =====
+
+ 
+38 
+ 
+2. 
+Struktur kode Anggota 
+ 
+                                Gambar II.57 Struktur Kode Anggota 
+Keterangan: 
+Kode Instansi 
+: 
+Singkatan dari nama instansi yaitu Jusuf Kalla 
+Library 
+Tahun Daftar 
+: 
+Dua digit terakhir dari tahun Anggota mendaftar 
+Nomor Urut Masuk 
+: 
+Nomor urut Anggota berdasarkan urutan pendaftaran 
+pada tahun tersebut 
+ 
+
+
+===== PAGE 84 =====
+
+ 
+39 
+ 
+3. 
+      Struktur Kode Buku 
+ 
+                                      Gambar II.58 Struktur Kode Buku 
+Keterangan: 
+Kategori Buku 
+: Kode singkatan kategori buku. Contoh: HR untuk 
+Horror 
+Inisial Penulis 
+ 
+: Inisial nama penulis utama. Contoh: AH untuk 
+Andrea Hirata 
+Judul Buku 
+: Singkatan atau inisial dari judul buku. Contoh: LP 
+untuk Laskar Pelangi 
+Tahun Terbit 
+: Dua digit terakhir dari tahun terbit buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 85 =====
+
+ 
+40 
+ 
+4. 
+Struktur Kode Penulis 
+                                   
+                               Gambar II.59 Struktur Kode Penulis 
+Keterangan: 
+Nama Penulis 
+: Inisial nama penulis utama. Contoh: AHFU untuk 
+Ahmad Fuadi 
+Tahun Lahir 
+Penulis 
+ 
+: Dua digit terakhir dari tahun lahir penulis 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 86 =====
+
+ 
+41 
+ 
+5. 
+Struktur Kode Peminjaman 
+                                         
+                     Gambar II.60 Struktur Kode Peminjaman 
+Keterangan: 
+Kode Peminjaman : Singkatan ID dari Peminjaman 
+Judul Buku 
+ 
+: Singkatan atau inisial dari judul buku. Contoh: LP 
+untuk Laskar Pelangi 
+Nomor Anggota 
+: Nomor urut Anggota masuk berdasarkan urutan 
+pendaftaran pada tahun tersebut 
+ 
+ 
+6. 
+Struktur Kode Pengembalian 
+                   Gambar II.61  Struktur Kode Pengembalian 
+Keterangan: 
+Kode 
+Pengembalian 
+: Singkatan ID dari Pengembalian 
+
+
+===== PAGE 87 =====
+
+ 
+42 
+ 
+Judul Buku 
+ 
+: Singkatan atau inisial dari judul buku. Contoh: LP 
+untuk Laskar Pelangi 
+Nomor Anggota 
+: 
+Nomor urut Anggota masuk berdasarkan urutan 
+pendaftaran pada tahun tersebut 
+ 
+ 
+7. 
+Struktur Kode Laporan Peminjaman 
+             
+           Gambar II.62 Struktur Kode Laporan Peminjaman 
+                                     
+Keterangan: 
+Kode Laporan 
+Peminjaman 
+: Singkatan ID dari Laporan Peminjaman 
+Nomor Urut 
+Laporan 
+ 
+: 
+Angka urut laporan yang menunjukkan urutan 
+laporan dibuat, dimulai dari 001 
+
+
+===== PAGE 88 =====
+
+ 
+43 
+ 
+2.3.4. Desain Antarmuka 
+1. 
+Perancangan Antarmuka pada Admin 
+a. Halaman Masuk  dan Beranda 
+ 
+Gambar II.63 Rancangan Tampilan Halaman Masuk Admin 
+ 
+ 
+Gambar II.64 Rancangan Tampilan Beranda Admin 
+ 
+ 
+
+
+===== PAGE 89 =====
+
+ 
+44 
+ 
+b. Menu Kelola Buku 
+ 
+Gambar II.65 Rancangan Tampilan Data Buku 
+ 
+                                       
+Gambar II.66 Rancangan Tampilan Detail Buku 
+ 
+
+
+===== PAGE 90 =====
+
+ 
+45 
+ 
+ 
+Gambar II.67 Rancangan Tampilan Tambah Buku 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Gambar II. 688 Rancangan Tampilan Ubah Buku 
+ 
+
+
+===== PAGE 91 =====
+
+ 
+46 
+ 
+Gambar II.69 Rancangan Tampilan Validasi Hapus Buku 
+ 
+ 
+ 
+Gambar II.70 Rancangan Tampilan Notifikasi Hapus Buku Berhasil 
+ 
+ 
+ 
+ 
+ 
+c. 
+Menu Kelola Anggota 
+
+
+===== PAGE 92 =====
+
+ 
+47 
+ 
+ 
+Gambar II.71 Rancangan Tampilan Data Anggota 
+                                
+ 
+Gambar II.72 Rancangan Tampilan Hasil Pencarian 
+ 
+
+
+===== PAGE 93 =====
+
+ 
+48 
+ 
+ 
+Gambar II.73 Rancangan Tampilan Detail Anggota dan Riwayat 
+Peminjaman 
+ 
+ 
+Gambar II.74 Rancangan Tampilan Ubah Data Anggota 
+ 
+
+
+===== PAGE 94 =====
+
+ 
+49 
+ 
+ 
+Gambar II.75 Rancangan Tampilan Validasi Hapus Anggota 
+ 
+ 
+Gambar II.76 Rancangan Tampilan Notifikasi Hapus Anggota 
+Berhasil 
+ 
+
+
+===== PAGE 95 =====
+
+ 
+50 
+ 
+Gambar II.77 Rancangan Tampilan Input Tanggal Laporan 
+Gambar II.78 Rancangan Tampilan Hasil Cetak Laporan 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 96 =====
+
+ 
+51 
+ 
+2. 
+Perancangan Antarmuka pada Anggota 
+a. Halaman Masuk dan Halaman Utama 
+ 
+Gambar II.79 Rancangan Tampilan Halaman masuk Anggota 
+ 
+ 
+Gambar II 80 Rancangan Tampilan Daftar Anggota 
+
+
+===== PAGE 97 =====
+
+ 
+52 
+ 
+   
+ 
+ 
+Gambar II.81 Rancangan Tampilan Beranda (1) 
+ 
+ 
+Gambar II.82 Rancangan Tampilan Beranda (2) 
+
+
+===== PAGE 98 =====
+
+ 
+53 
+ 
+ 
+ 
+Gambar II.83 Rancangan Tampilan Beranda (3) 
+b.   Menu Pencarian 
+ 
+         
+Gambar II.84 Rancangan Tampilan Hasil Pencarian 
+ 
+
+
+===== PAGE 99 =====
+
+ 
+54 
+ 
+c. Menu Profil 
+Gambar II.85 Rancangan Tampilan Menu Profil 
+ 
+ 
+ 
+Gambar II.86 Rancangan Tampilan  Edit Profil 
+
+
+===== PAGE 100 =====
+
+ 
+55 
+ 
+ 
+ 
+Gambar II.87 Rancangan Tampilan  Rak Pinjam 
+ 
+ 
+Gambar II.88 Rancangan Tampilan  Baca Buku 
+
+
+===== PAGE 101 =====
+
+ 
+56 
+ 
+ 
+ 
+ 
+Gambar II.89 Rancangan Tampilan Pesan Perpanjang 
+Peminjaman 
+ 
+ 
+Gambar II.90 Rancangan Tampilan Pesan Kembalikan Buku 
+ 
+
+
+===== PAGE 102 =====
+
+ 
+57 
+ 
+ 
+ 
+Gambar II.91 Rancangan Tampilan Menu Katalog 
+ 
+d. 
+Menu Notifikasi 
+ 
+ 
+Gambar II.92 Rancangan Tampilan Notifikasi 
+ 
+ 
+
+
+===== PAGE 103 =====
+
+ 
+58 
+ 
+e. 
+Menu Daftar Buku 
+ 
+Gambar II.93 Rancangan Tampilan  Detail Buku 
+ 
+ 
+         Gambar II.94 Rancangan Tampilan Pesan Pinjam, 
+Ketersediaan dan Unduh Buku 
+
+
+===== PAGE 104 =====
+
+ 
+59 
+ 
+ 
+ 
+Gambar II.95 Rancangan Tampilan Pesan Pinjam dan Unduh 
+Buku Berhasil 
+ 
+ 
+Gambar II.96 Rancangan Tampilan  Pesan Buku Tidak Tersedia 
+
+
+===== PAGE 105 =====
+
+ 
+60 
+ 
+ 
+  
+Gambar II.97  Rancangan Tampilan Detail Penulis 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 106 =====
+
+ 
+61 
+ 
+ 
+2.3.5. Struktur Navigasi 
+ 
+Gambar II 98 Struktur Navigasi 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 107 =====
+
+ 
+62 
+ 
+2.4 Pengujian Sistem 
+1. 
+Pengujian Daftar Akun Anggota 
+Tabel 2.28 Pengujian Sistem Daftar Akun Anggota 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+penguji
+an 
+ket 
+1. 
+Nama Lengkap, 
+Email, 
+Kata 
+Sandi, 
+Tempat 
+Tanggal Lahir, 
+Nomor Telepon, 
+Jenis 
+Kelamin  
+belum 
+diisi 
+kemudian 
+klik 
+tombol Daftar  
+Nama Lengkap: 
+(Kosong), Email: 
+(Kosong), Kata 
+Sandi: (Kosong), 
+Tempat Tanggal 
+Lahir: (Kosong), 
+Nomor Telepon: 
+(Kosong), Jenis 
+Kelamin: (Kosong)   
+Sistem akan 
+menolak dan 
+menampilkan 
+pesan “gagal 
+masuk, 
+silahkan isi 
+data dengan 
+benar” 
+Sesuai 
+harapan 
+Valid 
+2. 
+Nama Lengkap, 
+Email, 
+Kata 
+Sandi, 
+Tempat 
+Tanggal Lahir, 
+Nomor Telepon, 
+Jenis 
+Kelamin  
+belum 
+diisi 
+kemudian 
+klik 
+tombol Daftar 
+Nama Lengkap: 
+Zaskia Mecca, Email: 
+zaskia123@gmail.co
+m, Kata Sandi: 
+zaskia12345, Tempat 
+Tanggal Lahir: 12 
+Desember 2000, 
+Nomor Telepon: 
+085677777777, Jenis 
+Kelamin:  
+Sistem akan 
+menolak dan 
+menampilkan 
+pesan “gagal 
+masuk, 
+silahkan isi 
+data dengan 
+benar” 
+Sesuai 
+harapan 
+Valid 
+ 
+2. 
+Pengujian Sistem Masuk Akun Anggota 
+Tabel 2.29 Pengujian Sistem Masuk Akun Anggota 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1.  
+Email dan 
+Kata Sandi 
+belum diisi 
+kemudian 
+klik tombol 
+Masuk 
+Email: (Kosong) Kata 
+Sandi: (Kosong) 
+Sistem akan 
+menolak dan 
+menampilkan 
+pesan “gagal 
+masuk, silahkan 
+isi data dengan 
+benar” 
+Sesuai 
+harapan 
+Valid 
+
+
+===== PAGE 108 =====
+
+ 
+63 
+ 
+2.  
+Mengisi 
+Email dan 
+Kata Sandi , 
+kemudian 
+klik tombol  
+Masuk 
+Email: 
+zaskia123@gmail.com 
+Kata Sandi: (Kosong) 
+Sistem akan 
+menolak dan 
+menampilkan 
+pesan “gagal 
+masuk, silahkan 
+isi data dengan 
+benar” 
+Sesuai 
+harapan 
+Valid 
+3.  
+Mengisi 
+Email dan 
+Kata Sandi , 
+kemudian 
+klik tombol  
+Masuk 
+Email: 
+zaskia123@gmail.com 
+Kata Sandi: 
+zaskia12345 
+Sistem 
+menerima akses 
+Masuk dan 
+kemudian 
+menampilkan 
+halaman utama 
+Sesuai 
+harapan 
+Valid 
+ 
+ 
+3. 
+Pengujian Sistem Halaman Utama 
+Tabel 2.30 Pengujian Sistem Halaman Utama 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1.  
+Login ke 
+sistem 
+Masukkan username 
+& password, lalu klik 
+"Login" 
+Sistem berhasil 
+login dan 
+langsung 
+masuk ke 
+halaman utama 
+Sesuai 
+harapan 
+Valid 
+2.  
+Melihat 
+kategori 
+buku 
+Klik salah satu 
+kategori seperti 
+"Religi", "Fiksi", dll. 
+Buku sesuai 
+kategori 
+ditampilkan di 
+halaman 
+Sesuai 
+harapan 
+Valid 
+3.  
+Melihat 
+Rekomendasi 
+Buku 
+Klik tombol "Detail" 
+pada salah satu buku 
+yang 
+direkomendasikan 
+Muncul 
+halaman detail 
+dari buku yang 
+diklik 
+Sesuai 
+harapan 
+Valid 
+4.  
+Melihat 
+daftar buku 
+populer 
+Klik tombol "Detail" 
+pada salah satu buku 
+Halaman detail 
+buku muncul 
+sesuai buku 
+yang diklik 
+Sesuai 
+harapan 
+Valid 
+5.  
+Melakukan 
+pencarian 
+buku 
+Ketik judul buku 
+(misal: Laskar 
+Pelangi) di kolom 
+pencarian, tekan 
+Enter 
+Buku dengan 
+judul terkait 
+muncul dalam 
+hasil pencarian 
+Sesuai 
+harapan 
+Valid 
+
+
+===== PAGE 109 =====
+
+ 
+64 
+ 
+6.  
+Klik icon 
+Profil dari 
+Halaman 
+Beranda 
+Klik icon “profil” 
+dari halaman utama 
+Halaman profil 
+muncul dengan 
+info pengguna 
+dan tombol: 
+Ubah Profil, 
+Rak Pinjam, 
+Keluar 
+Sesuai 
+harapan 
+Valid 
+7.  
+Klik icon 
+notifikasi 
+Klik ikon lonceng di 
+pojok kanan atas 
+Muncul jendela 
+notifikasi yang 
+menampilkan 
+riwayat 
+aktivitas 
+pengguna 
+seperti 
+peminjaman 
+buku 
+Sesuai 
+harapan 
+Valid 
+ 
+4. 
+Pengujian Sistem Peminjaman Buku 
+Tabel 2.31 Pengujian Sistem Peminjaman Buku 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1.  
+Melihat 
+daftar buku 
+Akses halaman utama 
+dan lihat daftar 
+rekomendasi/kategori 
+buku/daftar buku 
+Buku 
+ditampilkan 
+lengkap dengan 
+tombol Detail 
+Sesuai 
+harapan 
+Valid 
+2.  
+Melihat 
+detail buku 
+Klik tombol "Detail" 
+pada salah satu buku 
+Halaman detail 
+buku 
+ditampilkan 
+(judul, penulis, 
+penerbit, dll) 
+Sesuai 
+harapan 
+Valid 
+3. 
+Meminjam 
+buku yang 
+tersedia 
+ 
+Klik tombol “Pinjam” 
+Muncul 
+notifikasi 
+jumlah buku 
+tersedia, lalu 
+klik “Unduh” 
+Sesuai 
+harapan 
+Valid 
+4. 
+Meminjam 
+buku yang 
+tidak 
+tersedia 
+Klik tombol “Pinjam” 
+Muncul 
+notifikasi: ❌ 
+"Buku sedang 
+tidak tersedia" 
+Sesuai 
+harapan 
+Valid 
+5. 
+Mengunduh 
+file buku 
+Klik tombol “Unduh” 
+pada notifikasi jumlah 
+ketersediaan buku 
+Muncul 
+notifikasi 
+“Berhasil, Buku 
+Sesuai 
+harapan 
+Valid 
+
+
+===== PAGE 110 =====
+
+ 
+65 
+ 
+berhasil 
+tersimpan di 
+Rak Pinjam” 
+ 
+3. Pengujian Sistem Menu Pencarian 
+Tabel 2.32 Pengujian Sistem Menu Pencarian 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1.  
+Klik kolom 
+"Pencarian" 
+Klik kolom 
+"Pencarian" di 
+halaman utama 
+Sistem 
+menampilkan 
+daftar hasil 
+pencarian 
+sebelumnya 
+(riwayat 
+pencarian), 
+seperti “Laskar 
+Pelangi”, 
+“Sejarah 
+Indonesia”, 
+“Filosofi 
+Teras”, dll. 
+Sesuai 
+harapan 
+Valid 
+2.  
+Klik kolom 
+"Pencarian" 
+Ketik kata kunci 
+“Laskar Pelangi” 
+Sistem 
+menampilkan 
+daftar buku 
+yang relevan 
+dengan kata 
+kunci, lalu 
+muncul pilihan 
+untuk melihat 
+detail buku 
+Sesuai 
+harapan 
+Valid 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 111 =====
+
+ 
+66 
+ 
+4. Pengujian Sistem Menu Profil 
+Tabel 2.33 Pengujian Sistem Menu Profil 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+3.  
+Klik icon 
+"Profil" 
+Klik ikon atau label 
+"Profil" di halaman 
+utama 
+Muncul 
+halaman profil 
+yang 
+menampilkan 
+data pengguna 
+seperti nama, 
+email, ID 
+anggota, dan 
+menu “Ubah 
+Profil” dan “ 
+Rak Pinjam”  
+Sesuai 
+harapan 
+Valid 
+4.  Klik tombol 
+"Ubah Profil" 
+Klik pada menu 
+"Ubah Profil" di 
+menu Profil 
+Halaman Ubah 
+Profil terbuka 
+menampilkan 
+form dengan 
+isi: 
+Nama Lengkap,  
+Email,  
+Kata Sandi, 
+Tempat, 
+Tanggal Lahir,  
+Nomor 
+Telepon,  
+Jenis Kelamin 
+Sesuai 
+harapan 
+Valid 
+5.  
+Klik menu 
+"Ubah Profil" 
+Pengguna mengubah 
+beberapa data pada 
+form ubah profil dan 
+menekan tombol 
+“Simpan Perubahan” 
+Sistem 
+menampilkan 
+notifikasi 
+keberhasilan 
+perubahan 
+"Profil Berhasil 
+Diperbaharui" 
+dengan ikon 
+centang, dan 
+data profil 
+tersimpan 
+sesuai 
+perubahan. 
+Sesuai 
+harapan 
+Valid 
+
+
+===== PAGE 112 =====
+
+ 
+67 
+ 
+6.  
+Klik menu 
+"Rak Pinjam"  
+Klik pada menu 
+“Rak Pinjam" di 
+menu Profil 
+Halaman Rak 
+Pinjam tampil 
+dengan: 
+Daftar buku 
+yang sedang 
+dipinjam 
+lengkap dengan 
+judul, tanggal 
+pinjam, tanggal 
+pengembalian. 
+Tombol aksi 
+untuk setiap 
+buku: “Baca”, 
+“Kembalikan”, 
+dan 
+“Perpanjang”. 
+Panel Riwayat 
+Pinjaman yang 
+berisi daftar 
+buku yang 
+sudah 
+dikembalikan 
+ 
+Sesuai 
+harapan 
+Valid 
+7.  
+Klik menu 
+"Baca" di 
+menu “Rak 
+Pinjam” 
+Klik tombol "Baca" 
+pada salah satu buku 
+yang ada di rak 
+pinjam 
+Muncul 
+halaman baca 
+buku yang 
+menampilkan 
+isi lengkap 
+beserta 
+navigasi dan 
+tampilan visual 
+buku 
+Sesuai 
+harapan 
+Valid 
+8.  
+Klik menu 
+"Kembalikan" 
+di menu “Rak 
+Pinjam” 
+Klik tombol 
+"Kembalikan" pada 
+buku yang sedang 
+dipinjam di rak 
+pinjam 
+Muncul popup 
+konfirmasi 
+“Kamu yakin 
+kembalikan 
+buku ini?” 
+dengan tombol 
+❌ dan ✔ 
+Sesuai 
+harapan 
+Valid 
+9.  
+Konfirmasi 
+pengembalian 
+buku 
+Klik tombol ✔ (iya) 
+di popup konfirmasi 
+pengembalian buku 
+Muncul popup 
+baru 
+bertuliskan 
+“Berhasil, buku 
+berhasil 
+dikembalikan” 
+Sesuai 
+harapan 
+Valid 
+
+
+===== PAGE 113 =====
+
+ 
+68 
+ 
+10.  
+Konfirmasi 
+pengembalian 
+buku 
+Klik tombol ❌ 
+(tidak) di popup 
+konfirmasi 
+pengembalian buku 
+Maka sistem 
+akan kembali 
+pada halaman 
+rak pinjam 
+Sesuai 
+harapan 
+Valid 
+11.  Klik tombol 
+"Perpanjang" 
+di menu “Rak 
+Pinjam” 
+Klik tombol 
+"Perpanjang" pada 
+buku yang sedang 
+dipinjam di rak 
+pinjam 
+Muncul popup 
+notifikasi 
+“Buku berhasil 
+diperpanjang, 
+Silahkan 
+kembalikan 
+pada 22 Juni 
+2025” 
+Sesuai 
+harapan 
+Valid 
+12.  
+Klik menu 
+"Keluar" di 
+menu Profil 
+Klik tombol 
+"Keluar" dari 
+halaman Profil 
+pengguna 
+Pengguna 
+diarahkan 
+kembali ke 
+halaman 
+“Masuk” 
+Sesuai 
+harapan 
+Valid 
+ 
+5. Pengujian Sistem Masuk Akun Admin 
+ 
+Tabel 2.34 Pengujian Sistem Masuk Akun Admin 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1.  ID admin dan 
+Kata Sandi 
+belum diisi 
+kemudian 
+klik tombol 
+Masuk 
+ID admin: (Kosong) 
+Kata Sandi: 
+(Kosong) 
+Sistem akan 
+menolak dan 
+menampilkan 
+pesan “gagal 
+masuk, 
+silahkan isi 
+data dengan 
+benar” 
+Sesuai 
+harapan 
+Valid 
+2. 
+Mengisi ID 
+Admin dan 
+Kata Sandi , 
+kemudian 
+klik tombol  
+Masuk 
+ID admin: 
+ADGWP24 
+Kata Sandi: 
+P@55word 
+Sistem 
+menerima 
+akses Masuk 
+dan kemudian 
+menampilkan 
+menu Beranda 
+Sesuai 
+harapan 
+Valid 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 114 =====
+
+ 
+69 
+ 
+6. Pengujian Sistem Menu Kelola Buku 
+Tabel 2.35 Pengujian Sistem Menu Kelola Buku 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1. 
+Melihat 
+daftar buku 
+Admin klik menu 
+“Kelola Buku” di 
+sidebar 
+Sistem 
+menampilkan 
+daftar buku 
+lengkap 
+Sesuai 
+harapan 
+Valid 
+2. 
+Melihat detail 
+buku 
+Klik tombol “Detail” 
+pada salah satu buku 
+Sistem 
+menampilkan 
+detail lengkap 
+buku tersebut 
+Sesuai 
+harapan 
+Valid 
+3. 
+Edit data 
+buku 
+Klik tombol “Ubah 
+Buku” pada halaman 
+detail buku 
+Sistem 
+menampilkan 
+form edit yang 
+terisi otomatis 
+dengan data 
+lama 
+Sesuai 
+harapan 
+Valid 
+4. 
+Simpan 
+perubahan 
+buku 
+Ubah data pada form 
+edit, klik tombol 
+“Simpan” 
+Sistem 
+menampilkan 
+notifikasi 
+“Berhasil! Data 
+Buku Berhasil 
+Diperbaharui.” 
+Sesuai 
+harapan 
+Valid 
+5. 
+Tambah data 
+buku 
+Klik “Tambah 
+Buku”, isi semua 
+data, upload gambar, 
+klik tombol 
+“Tambah” 
+Sistem 
+menampilkan 
+notifikasi 
+“Berhasil! Data 
+Buku Berhasil 
+Ditambahkan.” 
+Sesuai 
+harapan 
+Valid 
+6. 
+Cek buku 
+yang 
+ditambahkan 
+Lihat daftar buku 
+setelah 
+menambahkan buku 
+baru 
+Buku baru 
+muncul dalam 
+daftar 
+Sesuai 
+harapan 
+Valid 
+7.  
+Hapus data 
+buku 
+ 
+Klik tombol “Hapus 
+Buku” dari halaman 
+detail, konfirmasi 
+“Ya” 
+Sistem 
+menampilkan 
+notifikasi 
+“Berhasil! Data 
+Buku Berhasil 
+Dihapus.” 
+Sesuai 
+harapan 
+Valid 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 115 =====
+
+ 
+70 
+ 
+7. Pengujian Sistem Menu Kelola Anggota 
+Tabel 2.36 Pengujian Sistem Menu Kelola Anggota 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1. 
+Melihat 
+daftar 
+anggota 
+Klik menu Kelola 
+Anggota 
+Daftar anggota 
+tampil dengan 
+ID dan nama 
+anggota 
+Sesuai 
+harapan 
+Valid 
+2.  Klik Kolom 
+“pencarian” 
+anggota 
+Admin mengetik 
+“Intan Rosa” pada 
+kolom pencarian 
+Sistem 
+menampilkan 
+daftar anggota 
+dengan nama 
+dan ID yang 
+mengandung 
+kata “Intan 
+Rosa” 
+Sesuai 
+harapan 
+Valid 
+3. 
+Melihat detail 
+anggota 
+Klik salah satu data 
+anggota 
+Halaman detail 
+anggota 
+muncul 
+lengkap 
+Sesuai 
+harapan 
+Valid 
+4. 
+Mengubah 
+anggota 
+Klik "Ubah 
+Anggota", ubah data 
+lalu klik “Ubah” 
+Data berhasil 
+diperbarui 
+Sesuai 
+harapan 
+Valid 
+5. 
+Menghapus 
+anggota 
+Klik "Hapus 
+Anggota", 
+konfirmasi 
+penghapusan 
+Anggota 
+terhapus, 
+muncul 
+notifikasi 
+“Berhasil” 
+Sesuai 
+harapan 
+Valid 
+ 
+8. Pengujian Sistem Menu Laporan 
+Tabel 2.37 Pengujian Sistem Menu Laporan 
+No 
+Skenario 
+pengujian 
+Testcase 
+Hasil yang 
+diharapkan 
+Hasil 
+pengujian 
+Ket 
+1. 
+Melihat menu 
+laporan 
+Klik menu 
+"Laporan" di sidebar 
+Halaman Data 
+Laporan tampil 
+dengan form 
+isian Tanggal 
+Awal dan 
+Tanggal Akhir 
+Sesuai 
+harapan 
+Valid 
+
+
+===== PAGE 116 =====
+
+ 
+71 
+ 
+2. 
+Input tanggal 
+laporan yang 
+ingin dilihat 
+Masukkan Tanggal 
+Awal (25 Mei 2025) 
+dan Tanggal Akhir 
+(28 Mei 2025) 
+Data laporan 
+peminjaman 
+dalam rentang 
+tanggal tersebut 
+tampil dalam 
+format tabel 
+Sesuai 
+harapan 
+Valid 
+3. 
+Cetak laporan 
+Klik tombol "Cetak" 
+setelah mengisi 
+tanggal awal dan 
+akhir 
+Laporan 
+ditampilkan 
+berisi daftar 
+peminjaman 
+buku (ID, 
+kategori, judul, 
+status) 
+Sesuai 
+harapan 
+Valid 
+ 
+2.5. Pemeliharaan Sistem 
+1.  Spesifikasi Hardware 
+ 
+Tabel 2.38 Pemeliharaan Sistem Server 
+Spesifikasi 
+Kebutuhan 
+Sistem Operasi 
+Microsoft Windows 11 
+Procesor 
+ICORE i7 
+SSD 
+512 GB 
+RAM 
+16 GB 
+Layar Monitor 
+14 inc 
+Keyboard 
+Keyboard QWERTY 
+Mouse 
+- 
+Kecepatan Internet 
+19 Mbps 
+
+
+===== PAGE 117 =====
+
+ 
+72 
+ 
+Software 
+Database : 
+MySQL 
+Bahasa pemrograman : PHP, 
+HTML, 
+JAVASCRIPT, 
+CSS 
+Aplikasi Pendukung: 
+Laragon, Visual Studio Code, 
+Figma 
+ 
+Tabel 2.39 Pemeliharaan Sistem Client 
+Spesifikasi 
+Kebutuhan 
+Sistem Operasi 
+Microsoft Windows 11 
+Procesor 
+ICORE i5 
+SSD 
+512 GB 
+RAM 
+8 GB 
+Layar Monitor 
+14 inc 
+Keyboard 
+Keyboard QWERTY 
+Mouse 
+- 
+Koneksi Internet 
+12 Mbps 
+ 
+ 
+2. Spesifikasi Software 
+a Server 
+1) Sistem Operasi : Microsoft Windows 
+2) Aplikasi bundle web server : Laragon 
+a) Aplikasi Apache Server v2 
+b) Aplikasi PHP Server v8 
+c) Aplikasi MYSQL Server v8 
+
+
+===== PAGE 118 =====
+
+ 
+73 
+ 
+d) Aplikasi phpMyAdmin v5 
+3) Aplikasi Web Browser : Google Chrome 
+ 
+b Client 
+1) Sistem Operasi : Microsoft Windows 
+2) Aplikasi Web Browser : Google Chrome 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 119 =====
+
+ 
+74 
+ 
+BAB III 
+PENUTUP 
+3.1. 
+Kesimpulan 
+Berdasarkan hasil analisis, perancangan, dan pengujian sistem informasi 
+peminjaman dan pengembalian buku berbasis website pada Perpustakaan Jusuf 
+Kalla Depok, maka diperoleh beberapa kesimpulan sebagai berikut: 
+1. Sistem yang dikembangkan mampu menggantikan proses peminjaman dan 
+pengembalian manual menjadi lebih efisien melalui sistem berbasis web yang 
+dapat diakses kapan saja dan di mana saja oleh anggota perpustakaan. 
+2. Fitur pencarian buku, peminjaman, pengembalian, dan perpanjangan telah 
+berfungsi dengan baik dan memudahkan pengguna dalam mengakses koleksi 
+perpustakaan tanpa harus hadir secara fisik. 
+3. Sistem login dan pengelolaan akun anggota bekerja optimal, termasuk 
+kemampuan untuk mengubah data pribadi dan melihat riwayat peminjaman. 
+4. Admin perpustakaan terbantu dengan adanya menu Kelola Buku, Kelola 
+Anggota, dan Laporan Peminjaman, sehingga pengelolaan data menjadi lebih 
+cepat, rapi, dan terdokumentasi dengan baik. 
+5. Fitur pengujian sistem menunjukkan bahwa seluruh alur berjalan sesuai 
+dengan yang diharapkan, tidak ditemukan error kritis pada proses utama, 
+seperti pencarian, peminjaman, dan pengembalian buku. 
+6. Rancangan antarmuka yang user-friendly memberikan pengalaman pengguna 
+yang baik, baik bagi admin maupun anggota. 
+
+
+===== PAGE 120 =====
+
+ 
+75 
+ 
+7. Sistem ini membantu mendukung digitalisasi layanan perpustakaan di 
+lingkungan akademik, sesuai dengan kebutuhan zaman dan gaya belajar 
+mahasiswa modern. 
+ 
+ 
+ 
+3.2. 
+Saran 
+Agar sistem ini dapat terus dikembangkan dan memberikan manfaat yang 
+optimal, maka saran yang dapat diberikan antara lain: 
+1. Pengembangan fitur tambahan, seperti notifikasi pengingat jatuh tempo 
+peminjaman atau rekomendasi buku berbasis riwayat pengguna. 
+2. Perlu dilakukan uji coba berkala dan pemeliharaan sistem guna memastikan 
+kestabilan dan keamanan data dari potensi gangguan atau kerusakan. 
+3. Pelatihan penggunaan sistem bagi staf perpustakaan dan sosialisasi kepada 
+pengguna agar dapat memanfaatkan fitur sistem dengan maksimal. 
+4. Integrasi dengan sistem akademik kampus untuk mempermudah proses 
+verifikasi data mahasiswa dan pencatatan aktivitas akademik yang terhubung 
+dengan penggunaan perpustakaan. 
+5. Pengembangan sistem mobile-friendly atau aplikasi berbasis Android/iOS 
+untuk meningkatkan aksesibilitas pengguna dari perangkat mobile. 
+
+
+===== PAGE 121 =====
+
+ 
+74 
+ 
+DAFTAR PUSTAKA 
+           Endarti, S. (2022). Perpustakaan sebagai Tempat Rekreasi Informasi. 
+Jurnal 
+Perpustakaan 
+dan 
+Kearsipan, 
+2(1), 
+23–28. 
+https://doi.org/10.24821/jap.v2i1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 122 =====
+
+ 
+75 
+ 
+A.  1 Lampiran Dokumen Keluaran 
+Struk Peminjaman Buku
+
+
+===== PAGE 123 =====
+
+ 
+76 
+ 
+ 
+B.  1 Dokumentasi Riset 
+ 
+ 
+ 

@@ -1,0 +1,14 @@
+{
+  "login_title": "Masuk - FashionStore",
+  "invalid_login_error": "Email atau password salah.",
+  "after_login_url": "http://127.0.0.1:8000/store",
+  "search_count": 1,
+  "product_detail_title": "Blouse Floral Premium",
+  "cart_url": "http://127.0.0.1:8000/store/cart",
+  "cart_text": "♣\nFashionStore\nBeranda\nPesanan\n2\nR\nRina Wijaya\nKeluar\nProduk ditambahkan ke keranjang!\nKeranjang Belanja\n\n1 item di keranjang\n\n+ Lanjut Belanja\nBlouse Floral Premium\nL\nFloral Pink\n\nRp 228.000\n\nRp 456.000\n\nRingkasan Belanja\nSubtotal (2 item)\nRp 456.000\nOngkos Kirim\nRp 15.000\nTotal\nRp 471.000\nPerbarui & Checkout\nLanjut Belanja\n♣\nFashionStore\n\nToko fashion online terpercaya dengan koleksi terbaru dan stylish untuk setiap kesempatan.\n\nMENU\nBeranda\nPesanan\nKeranjang\nProfil\nKONTAK\nadmin@fashionstore.i",
+  "checkout_title": "Checkout - FashionStore",
+  "order_url": "http://127.0.0.1:8000/store/orders/11",
+  "order_success": "Pesanan berhasil dibuat!",
+  "order_number": "Detail Pesanan",
+  "admin_order_detail_url": "http://127.0.0.1:8000/orders/11"
+}

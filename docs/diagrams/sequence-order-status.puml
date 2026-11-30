@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam sequence {
+  ArrowColor #374151
+  LifeLineBorderColor #9CA3AF
+  ParticipantBackgroundColor #DBEAFE
+  ParticipantBorderColor #2563EB
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #374151
+  NoteBackgroundColor #FEF3C7
+  NoteBorderColor #D97706
+}
+title Sequence Diagram Update Status Pesanan
+
+actor "Admin" as A
+boundary "Detail Pesanan" as V
+control "OrderController" as OC
+entity "Order" as O
+entity "OrderItem" as OI
+entity "Product" as P
+database "Database" as DB
+
+A -> V : Buka /orders/{id}
+V -> OC : show(order)
+OC -> O : load('user','items.product')
+O -> DB : SELECT order + relasi
+DB --> O : Data pesanan
+O --> V : Data lengkap
+V --> A : Tampilkan detail & form status
+A -> V : Pilih status + klik Simpan
+V -> OC : PATCH /orders/{id}/status
+OC -> OC : Validasi status enum
+alt Status = cancelled dan status lama != cancelled
+  loop Setiap item pesanan
+    OC -> P : increment('stock', quantity)
+    P -> DB : UPDATE products.stock
+  end
+end
+OC -> O : update(status)
+O -> DB : UPDATE orders.status
+OC --> V : Redirect detail + sukses
+V --> A : "Status pesanan berhasil diperbarui!"
+@enduml

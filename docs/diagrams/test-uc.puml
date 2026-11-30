@@ -1,0 +1,13 @@
+﻿@startuml
+left to right direction
+skinparam backgroundColor white
+actor Pelanggan as P
+actor Admin as A
+rectangle "Ruang Mode" {
+  usecase "Login" as UC1
+  usecase "Belanja" as UC2
+}
+P --> UC1
+P --> UC2
+A --> UC1
+@enduml

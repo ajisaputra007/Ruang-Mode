@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FCE7F3
+  BorderColor #DB2777
+  FontColor #111827
+  BorderThickness 1.1
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+}
+actor "Pelanggan" as C
+actor "Admin" as A
+
+rectangle "Sistem Informasi E-Commerce Ruang Mode" {
+  usecase "Registrasi akun" as UC01
+  usecase "Login / Logout" as UC02
+  usecase "Melihat katalog\ndan mencari produk" as UC03
+  usecase "Mengelola\nkeranjang" as UC04
+  usecase "Melakukan\ncheckout" as UC05
+  usecase "Melihat riwayat\ndan detail pesanan" as UC06
+  usecase "Mengelola profil\ndan password" as UC07
+  usecase "Mengelola\ndashboard" as UC08
+  usecase "Mengelola\nkategori" as UC09
+  usecase "Mengelola\nproduk" as UC10
+  usecase "Mengelola\npelanggan" as UC11
+  usecase "Mengelola\npesanan" as UC12
+  usecase "Melihat laporan\ndan ekspor Excel" as UC13
+}
+
+C --> UC01
+C --> UC02
+C --> UC03
+C --> UC04
+C --> UC05
+C --> UC06
+C --> UC07
+A --> UC02
+A --> UC08
+A --> UC09
+A --> UC10
+A --> UC11
+A --> UC12
+A --> UC13
+
+UC05 ..> UC02 : <<include>>
+UC06 ..> UC02 : <<include>>
+UC07 ..> UC02 : <<include>>
+UC12 ..> UC02 : <<include>>
+UC13 ..> UC02 : <<include>>
+note bottom of UC02
+  Seluruh use case pelanggan dan admin,
+  kecuali registrasi, memerlukan login.
+end note
+@enduml

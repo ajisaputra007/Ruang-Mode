@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BackgroundColor #F9FAFB
+  TitleFontColor #111827
+  TitleBackgroundColor #E5E7EB
+}
+skinparam activity {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+  FontColor #111827
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+title Activity Diagram Pengelolaan Pesanan
+
+|Admin|
+start
+:Buka menu "Pesanan";
+:Cari nomor pesanan / nama pelanggan;
+:Filter status pesanan / pembayaran;
+:Pilih pesanan;
+
+|Sistem|
+:Tampilkan detail pesanan;
+
+|Admin|
+:Pilih aksi;
+
+if (Aksi?) then (Buat manual)
+  :Pilih pelanggan dan produk;
+  :Isi quantity, ongkir, diskon;
+  :Simpan pesanan;
+  |Sistem|
+  :Hitung subtotal dan total;
+  :Kurangi stok produk;
+  :Simpan order + order_items;
+elseif (Update status)
+  |Admin|
+  :Pilih status baru;
+  |Sistem|
+  if (Status baru = cancelled AND
+status lama != cancelled?) then (Ya)
+    :Kembalikan stok seluruh item;
+  endif
+  :Perbarui status pesanan;
+elseif (Update pembayaran)
+  |Admin|
+  :Pilih status pembayaran;
+  |Sistem|
+  :Perbarui payment_status;
+else (Hapus)
+  |Sistem|
+  :Kembalikan stok seluruh item;
+  :Hapus order dan order_items;
+endif
+stop
+@enduml

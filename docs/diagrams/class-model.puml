@@ -1,0 +1,117 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+  ArrowColor #374151
+  FontColor #111827
+  HeaderBackgroundColor #F3F4F6
+}
+hide empty members
+title Class Diagram Model
+
+package "Model" {
+  class User {
+    - id : bigint
+    - name : string
+    - email : string
+    - password : string
+    - role : enum
+    - phone : string
+    - address : text
+    + isAdmin() : bool
+    + isCustomer() : bool
+    + orders() : HasMany
+  }
+  class Category {
+    - id : bigint
+    - name : string
+    - slug : string
+    - description : text
+    - image : string
+    - is_active : bool
+    + products() : HasMany
+  }
+  class Product {
+    - id : bigint
+    - category_id : bigint
+    - name : string
+    - slug : string
+    - sku : string
+    - price : decimal
+    - sale_price : decimal
+    - stock : int
+    - size : string
+    - color : string
+    - material : string
+    - is_active : bool
+    - is_featured : bool
+    + category() : BelongsTo
+    + orderItems() : HasMany
+    + getEffectivePriceAttribute()
+    + getIsOnSaleAttribute()
+  }
+  class Order {
+    - id : bigint
+    - order_number : string
+    - user_id : bigint
+    - subtotal : decimal
+    - shipping_cost : decimal
+    - discount : decimal
+    - total : decimal
+    - status : enum
+    - payment_method : enum
+    - payment_status : enum
+    - payment_reference : string
+    + user() : BelongsTo
+    + customer() : BelongsTo
+    + items() : HasMany
+    + getStatusLabelAttribute()
+    + getPaymentStatusLabelAttribute()
+  }
+  class OrderItem {
+    - id : bigint
+    - order_id : bigint
+    - product_id : bigint
+    - product_name : string
+    - price : decimal
+    - quantity : int
+    - subtotal : decimal
+    - size : string
+    - color : string
+    + order() : BelongsTo
+    + product() : BelongsTo
+  }
+  class Customer {
+    - id : bigint
+    - name : string
+    - email : string
+    - phone : string
+    - address : text
+    - city : string
+    - province : string
+    - postal_code : string
+    - is_active : bool
+  }
+}
+
+User "1" --> "0..*" Order : membuat
+Category "1" --> "0..*" Product : memiliki
+Order "1" --> "1..*" OrderItem : berisi
+Product "1" --> "0..*" OrderItem : dipesan
+note right of Customer
+  Tabel legacy; tidak digunakan
+  pada alur utama aplikasi.
+end note
+@enduml

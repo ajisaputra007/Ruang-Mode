@@ -36,10 +36,27 @@ class StoreController extends Controller
 
         // Paginate 12 produk per halaman, urutkan dari terbaru
         $products = $query->latest()->paginate(12);
-        $categories = Category::where('is_active', true)->get();
-        $featured = Product::where('is_active', true)->where('is_featured', true)->take(4)->get();
 
-        return view('store.index', compact('products', 'categories', 'featured'));
+        // Kategori aktif beserta jumlah produknya (untuk grid kategori)
+        $categories = Category::where('is_active', true)
+            ->withCount(['products' => fn ($categoryQuery) => $categoryQuery->where('is_active', true)])
+            ->get();
+
+        // Produk unggulan dan produk terbaru untuk section beranda toko
+        $featured = Product::with('category')
+            ->where('is_active', true)
+            ->where('is_featured', true)
+            ->latest()
+            ->take(4)
+            ->get();
+
+        $latest = Product::with('category')
+            ->where('is_active', true)
+            ->latest()
+            ->take(8)
+            ->get();
+
+        return view('store.index', compact('products', 'categories', 'featured', 'latest'));
     }
 
     /**

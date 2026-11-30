@@ -1,0 +1,87 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BackgroundColor #F9FAFB
+  TitleFontColor #111827
+  TitleBackgroundColor #E5E7EB
+}
+skinparam activity {
+  BackgroundColor #FDF2F8
+  BorderColor #DB2777
+  FontColor #111827
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+title Activity Diagram Belanja dan Checkout
+
+|Pelanggan|
+start
+:Buka katalog produk;
+:Cari produk / pilih kategori;
+:Melihat detail produk;
+:Pilih ukuran, warna, dan jumlah;
+:Tekan "Tambah ke Keranjang";
+
+|Sistem|
+:Validasi quantity terhadap stok;
+if (Quantity valid?) then (Tidak)
+  :Tampilkan pesan validasi;
+  |Pelanggan|
+  :Perbaiki quantity;
+  |Sistem|
+else (Ya)
+  :Simpan item ke session cart
+dengan key product|size|color;
+endif
+
+|Pelanggan|
+:Buka keranjang;
+:Ubah quantity atau hapus item;
+:Tekan "Perbarui & Checkout";
+
+|Sistem|
+if (Keranjang kosong?) then (Ya)
+  :Arahkan ke keranjang
+dengan pesan "Keranjang kosong!";
+  stop
+else (Tidak)
+  :Hitung subtotal, ongkir Rp15.000,
+dan total;
+  :Tampilkan halaman checkout;
+endif
+
+|Pelanggan|
+:Isi alamat pengiriman dan catatan;
+:Pilih metode pembayaran;
+:Tekan "Buat Pesanan";
+
+|Sistem|
+:Validasi alamat dan metode bayar;
+if (Data valid?) then (Tidak)
+  :Tampilkan pesan validasi;
+  |Pelanggan|
+  :Perbaiki data;
+  |Sistem|
+else (Ya)
+  if (Transfer / e-wallet?) then (Ya)
+    :Buat referensi VA / TRX;
+    :Status processing + paid;
+  else (COD)
+    :Status pending + unpaid;
+  endif
+  :Simpan order dan order_items;
+  :Kosongkan session cart;
+  :Tampilkan konfirmasi pesanan;
+endif
+stop
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam sequence {
+  ArrowColor #374151
+  LifeLineBorderColor #9CA3AF
+  ParticipantBackgroundColor #FCE7F3
+  ParticipantBorderColor #DB2777
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #374151
+  NoteBackgroundColor #FEF3C7
+  NoteBorderColor #D97706
+}
+title Sequence Diagram Login
+
+actor "Pelanggan / Admin" as U
+boundary "Form Login" as V
+control "LoginController" as LC
+entity "User" as M
+database "Database" as DB
+participant "Session" as S
+
+U -> V : Buka /login
+V --> U : Tampilkan form email & password
+U -> V : Input kredensial + klik Masuk
+V -> LC : POST /login
+LC -> LC : Validasi email & password
+alt Kredensial tidak valid
+  LC --> V : Redirect back + error
+  V --> U : "Email atau password salah."
+else Kredensial valid
+  LC -> M : Auth::attempt(credentials)
+  M -> DB : SELECT user WHERE email
+  DB --> M : Data user
+  M --> LC : Autentikasi berhasil
+  LC -> S : Regenerate session
+  alt Role admin
+    LC --> U : Redirect /dashboard
+  else Role customer
+    LC --> U : Redirect /store
+  end
+end
+@enduml

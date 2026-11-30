@@ -1,0 +1,738 @@
+
+
+===== PAGE 1 =====
+
+PROCESS GROUP PROJECT
+Kelompok Proses Proyek 
+
+
+===== PAGE 2 =====
+
+Project Boundaries
+
+
+===== PAGE 3 =====
+
+1. Inisiasi Proyek (Initiating Proyek)
+•
+Inisiasi proyek adalah tahap awal suatu proyek dimulai, dalam
+artian memberikan gambaran global suatu proyek dalam
+bentuk definisi/piagam proyek (project definition/charter).
+•
+Dari definisi proyek inilah akan kelihatan gambaran global
+sebuah proyek yang akan dikerjakan. Gambaran global ini
+biasanya berisi ruang lingkup proyek, tujuan proyek, waktu
+pengerjaan proyek, biaya proyek dan informasi umum lainnya.
+•
+Inisiasi proyek, dalam hal ini adalah dokumen definisi proyek
+akan dijadikan sebagai bahan, pegangan dan acuan dalam
+perencanaan proyek, yaitu pembuatan dokumen perencanaan
+manajemen proyek (project management plan)
+
+
+===== PAGE 4 =====
+
+Tujuan Mekanisme Inisiasi Proyek
+Tujuan Inisiasi Proyek
+•
+Menentukan
+tujuan
+proyek
+secara rinci
+•
+Mengidentifikasi faktor-faktor
+penentu
+untuk
+pelaksanaan
+proyek
+•
+Menentukan
+scope,
+jadwal,
+kebutuhan
+sumber
+daya
+proyek
+secara
+garis
+besar,
+asumsi proyek, serta batasan-
+batasan proyek sebagai acuan
+dalam membuat perencanaan
+manajemen
+proyek
+Menentukan
+kriteria
+keberhasilan proyek
+Mekanisme Inisiasi Proyek
+•
+emilik proyek (project owner)
+memberikan
+penugasan
+(assignment) kepada manajer
+proyek dan tim proyek
+•
+Manajer
+dan
+tim
+proyek
+secara
+bersama-sama
+membuat
+definisi/piagam
+proyek
+(project
+definition/charter)
+dan
+disetujui oleh pemilik proyek.
+Dan selanjutnya akan dijadikan
+sebagai
+acuan
+dalam
+pembuatan
+perencanaan
+manajemen proyek.
+
+
+===== PAGE 5 =====
+
+Catatan/Notes
+•
+Pelaksanaan project initiation adalah manajer proyek dan tim
+proyek
+•
+Project team assignment merupakan input bagi project
+initation dan ditandatangi oleh pemilik
+•
+Project team assignment bisa dalam bentuk surat perintah
+kerja, atau surat Keterangan Lainnya
+1 integration
+Develop Project Charter
+Kembangkan Piagam Proyek
+1
+2 Stakeholder
+Identify Stakeholders
+Identifikasi Pemangku Kepentingan
+2
+2 PROCESS PROJECT INITIATING
+
+
+===== PAGE 6 =====
+
+2. Perencanaan Proyek (Planning Project)
+•
+Perencanaan proyek secara umum berisi:
+ruang lingkup proyek (scope), waktu pengerjaan proyek (time), rencana
+anggaran biaya proyek (cost), kualitas proyek (quality), sumber daya
+proyek (resource), manajemen risiko (risk), perencanaan komunikasi
+(communication), pengadaan (procurement), integrasi (integration),
+serta pemangku jabatan (stakeholder)
+•
+Setelah sebuah proyek didefinisikan, langkah selanjutnya adalah
+merencanakan proyek dalam bentuk Project Management Plan
+berupa deskripsi detail dari definisi proyek yang telah dibuat.
+•
+Semakin kompleks dan besar sebuah proyek maka semakin
+lengkap pula perencanaan manajemen proyek tersebut.
+
+
+===== PAGE 7 =====
+
+Tujuan Perencanaan Proyek
+Mekanisme
+Perencanaan
+Proyek:
+•
+Manajer
+proyek
+bersama-
+sama
+dengan
+tim
+proyek
+mempelajarai kembali Project
+Definition/Charter
+•
+Membuat Project Manajemen
+Plan
+berdasarkan
+Project
+Charter
+•
+Persetujuan
+(approve)
+dari
+pemilik proyek, bahwa project
+management
+plan
+tersebut
+akan dijadikan sebagai acuan
+dalam pelaksaan proyek
+a.
+Menentukan scope, schedule, 
+cost proyek 
+b.
+Menetapkan prosedur 
+pengontrolan proyek
+c.
+Menentukan kualifikasi,  
+personil, peran & tanggung 
+jawab
+d.
+Mengidentifikasi risiko proyek 
+& tindakan penanggulangannya
+e.
+Membuat perencanaan 
+komunikasi selama 
+pelaksanaan proyek
+f.
+menyetujui project baseline 
+untuk mengukur kinerja proyek
+
+
+===== PAGE 8 =====
+
+DOCUMENT: PROJECT PLAN
+Project Definition 
+WBS
+Project Team 
+Assignment
+Project Schdule
+RAB
+Communication 
+Plan
+Perencanaan 
+Perubahan
+Project 
+Management Plan
+DOKUMEN: 
+PROJECT PLAN
+Meeting & Reporting
+Changes Request Form &
+Changes Request Log
+
+
+===== PAGE 9 =====
+
+Catatan/Notes 
+Manajer Proyek bertanggun jawab :
+bertanggungjawab
+untuk
+memelihara,
+merevisi
+dan
+mengomunikasikan Project Management Plan secara berkala.
+Memonitor & melaporkan status proyek kepada pemilik proyek
+menetapkan wewenang masing-masing prsonil tim proyek
+a. Pelaksana project planning adalah manajer proyek dan tim proyek.
+b. Manajer proyek, tim proyek dan pemilik proyek menentukan Usulan
+perubahan harus melalui Change Control Procedure
+c. Perubahan ruang lingkup, jadwal dan biaya harus dilaporkan oleh
+manajer proyek, diketahui oleh pemilik proyek dan disetujui oleh pihak
+manajemen perusahaan
+
+
+===== PAGE 10 =====
+
+1 integration
+Develop Project Management Plan
+Membuat Rencana Manajemen Proyek
+1
+Plan Scope Management
+Manajemen Ruang Lingkup Rencana
+2
+Collect Requirements
+Kumpulkan Persyaratan
+3
+Define Scope
+Definisikan Cakupan
+4
+Create WBS
+Buat WBS
+5
+Plan Schedule Management
+ Manajemen Jadwal Rencana
+6
+Define Activities
+Tentukan Aktivitas
+7
+Sequence Activities
+ Urutan Kegiatan
+8
+Estimate Activity Resources
+Memperkirakan Sumber Daya Kegiatan
+9
+Estimate Activity Durations
+Memperkirakan Durasi Kegiatan
+10
+Develop Schedule
+Kembangkan Jadwal
+11
+Plan Cost Management
+Manajemen Biaya Paket
+12
+Estimate Costs
+Perkiraan Biaya
+13
+Determine Budget
+Tentukan Anggaran
+14
+5 Quality
+Plan Quality Management
+Rencana Manajemen Mutu
+15
+6 HR
+ Plan Human Resource Management
+Merencanakan Manajemen SDM
+16
+7 Communication
+Plan Communications Management
+Merencanakan Manajemen Komunikasi
+17
+ Risk Management
+Merencanakan Manajemen Risiko
+18
+Identify Risks
+Identifikasi Risiko
+19
+Perform Qualitative Risk Analysis
+Melakukan Analisis Risiko Kualitatif
+20
+Perform Quantitative Risk Analysis
+Melakukan Analisis Risiko Kuantitatif
+21
+Plan Risk Responses
+Merencanakan Tanggapan Resiko
+22
+9 Procurement
+Plan Procurement Management
+Perencanaan Manajemen Pengadaan
+23
+10 Stakeholder
+Plan Stakeholder Management
+Merencanakan Manajemen Stakeholder
+24
+8 Risks
+24 PROCESS - PROJECT PLANNING
+2 Scope
+3 Time
+4 Cost
+
+
+===== PAGE 11 =====
+
+Mekanisme Pelaksanaan Proyek
+Perencanaan 
+proyek 
+adalah bagian dari manajemen proyek yang berhubungan dengan 
+pembagian, pengalokasian dan penjadwalan pekerjaan dalam 
+lingkup proyek
+Manajer 
+Proyek
+harus fokus pada saat melakukan perencanaan
+Tujuan 
+perencanaan 
+proyek 
+untuk menyediakan suatu kerangka kerja bagi manajer proyek agar 
+dapat menyusun estimasi yang baik untuk kebutuhan sumberdaya, 
+biaya dan jadwal
+Fungsi 
+Perencanaan 
+Proyek
+sebagai sarana komunikasi bagi seluruh pihak terkait, Merupakan 
+dasar dalam pengalokasian sumber daya, dan Merupakan tolok ukur 
+di dalam pengendalian
+
+
+===== PAGE 12 =====
+
+Persiapan Perencanaan Proyek (2)
+Persiapan 
+Perencanaan 
+Proyek
+Perencanaan 
+Biaya Proyek
+Perencanaan 
+Tenaga Kerja
+Perencanaan 
+Peralatan
+Perencanaan 
+Bahan / 
+Material
+
+
+===== PAGE 13 =====
+
+3. Pelaksanaan Proyek (Project Executing)
+Pelaksanaan atau realisasi dari rencana proyek yang tertuang dalam
+project management plan inilah yang disebut dengan pelaksanaan
+atau eksekusi proyek (project execution). Jadi, pada intinya project
+execution adalah merupakan tindak lanjut dari apa yang telah
+dituangkan dalam project management plan.
+Perencana
+an Proyek
+Eksekusi 
+Proyek 
+Project 
+Management 
+Plan 
+
+
+===== PAGE 14 =====
+
+Tujuannya Project Executing
+Tujuannya 
+Project 
+Executing
+Merealisasikan perencanaan proyek yang tertuang dalam 
+perencanaan manajemen proyek (project management 
+plan)
+Mengkoordinasikan kinerja tim proyek dan  
+mengoptimalkannya, serta pemanfaatan sumber daya non-
+personil
+Merealisasikan perubahan perencanaan proyek
+
+
+===== PAGE 15 =====
+
+Mekanisme Pelaksanaan Proyek
+Mekanisme 
+Pelaksanaan 
+Proyek 
+Manajer proyek dan tim proyek membentuk kerjasama tim 
+selama proyek berlangsung (atau pembentukan team 
+building)
+Manajer proyek dan tim proyek melaksanakan semua 
+tugas yang sudah tertuang di dalam project management 
+plan
+Membuat laporan pelaksanaan proyek
+Mendapatkan persetujuan atau approval untuk setiap fase 
+pekerjaan atau deliverable proyek yang telah diselesaikan
+
+
+===== PAGE 16 =====
+
+DOCUMENT: PROJECT EXECUTION
+Pedoman Hasil Kerja atau Work Result Guideline yaitu suatu pedoman
+untuk
+melaksanakan
+monitoring
+terhadap
+proyek
+yang
+sedang
+dikerjakan atau dilaksanakan (Project Execution).
+Work 
+Result 
+Guideline 
+scope.
+Time, 
+Cost 
+DOCUMENT: 
+PROJECT 
+EXECUTION
+
+
+===== PAGE 17 =====
+
+1 integration
+Direct and Manage Project Work
+Kembangkan Piagam Proyek
+1
+2 Quality
+Perform Quality Assurance
+Identifikasi Pemangku Kepentingan
+2
+Acquire Project Team
+Dapatkan Tim Proyek
+3
+Develop Project Team
+Kembangkan Tim Proyek
+4
+Manage Project Team
+Kelola Tim Proyek
+5
+4 Communication
+Manage Communications
+Kelola Komunikasi
+6
+5 Procurement
+Conduct Procurements
+Melakukan Pengadaan
+7
+6 Stakeholder
+Manage Stakeholder Engagement
+Kelola Keterlibatan Pemangku Kepentingan
+8
+8 PROCESS PROJECT EXECUTING
+HR
+3
+Proses-Proses Dalam Pelaksanaan Proyek
+
+
+===== PAGE 18 =====
+
+Project Executing – SDLC
+Planning
+•analisis kebutuhan bisnis 
+•penentuan penggunaan 
+bahasa pemrograman
+•Database, server, Tools
+Analysis
+•analisis bisnis
+•identifikasi risiko
+•celah keamanan data
+•konsep High Availability
+Design
+•perancangan database, 
+pembuatan ERD
+•pseudocode, DFD
+•Use Case Diagram, Activity 
+Diagram
+•HIPO diagram, desain theme, 
+desain form
+Implemen
+tation
+•pembuatan code, pengujian
+•deploy, dan Go-Live
+•Test Scenario Document
+•Manual Guidance, 
+dan Technical Document
+SDLC
+
+
+===== PAGE 19 =====
+
+4. Project Monitoring & Controlling
+Pengendalian
+proyek
+adalah
+pengontrolan
+terhadap
+kegiatan
+suatu proyek.
+Dalam pelaksanaan kegiatan proyek
+tersebut
+apakah
+sudah
+sesuai
+dengan
+yang
+telah
+ditentukan
+dengan project management plan
+yang telah dibuat.
+Mengecek apakah aktivitas-aktivitas
+proyek yang dilaksanakan sudah
+sesuai dengan estimasi dan rencana
+awal, serta sudah sesuai dengan
+target ataukah belum.
+Tujuannya :
+•
+Memastikan
+pencapaian
+tujuan proyek apakah sesuai
+dengan target yang telah
+ditentukan,
+mengontrol
+pelaksanaan
+proyek
+agar
+sesuai dengan estimasi dan
+rencana awal
+•
+Dengan melakukan kontrol
+diharapkan adanya masukan
+apakah project management
+plan
+perlu
+diperbarui
+ataukah tidak.
+
+
+===== PAGE 20 =====
+
+Project Controlling – Mekanismenya … (1)
+Kontrol terhadap semua pelaksanaan proyek, meliputi:
+1. Kontrol terhadap time, scope dan quality, yaitu dengan cara:
+a. Membandingkan rencana jadwal, lingkup dan kualitas terhadap actual 
+progress
+b. (Gunakan Form Activity Tracking Table)
+2. Kontrol terhadap biaya atau cost, yaitu dengan cara:
+a.
+Menentukan biaya yang telah dikeluarkan dari dimulainya suatu 
+proyek sampai dengan saat ini (Actual Expenditure)
+b.
+Membandingkan actual expenditure dengan rencana anggaran
+c.
+Menentukan biaya dan waktu dari saat ini sampai dengan selesainya 
+suatu proyek (Estimate to Complete)
+
+
+===== PAGE 21 =====
+
+Project Controlling – Mekanismenya … (2)
+d. Menentukan biaya & waktu penyelesaikan proyek (Estimate at 
+Completion)
+e. Estimate at completion=actual expenditure+estimate to complete
+f. (Gunakan Form Estimate Cost at Completion)
+3. Dari informasi yang diperoleh terhadap control scope, time, quality, 
+dan cost, selanjutnya adalah:
+a. Buat laporan tentang status dan kemajuan proyek
+b. (Gunakan Form Project Progress Report)
+4. Bila hasil pengontrolan diperlukan perubahan planning, maka:
+a. Lakukan re-planning
+b. (Gunakan Project Planning & Project Management Plan Update)
+
+
+===== PAGE 22 =====
+
+DOCUMENT: PROJECT CONTROLING
+Dokumen yang disiapkan pada saat fungsi kontrol adalah sbb:
+1.
+Dokumen Project Management Plan
+2.
+Catatan Pertemuan/ Rapat (Minutes of Meeting/MoM)
+3.
+Formulir Permintaan Perubahan (Change Request Form/CRF)
+4.
+Daftar Permintaan Perubahan (changes Request Log)
+5.
+Laporan Kemajuan Proyek (Project Progress Report)
+6.
+Tabel Penelusuran Aktivitas (Activity Tracking Table)
+7.
+Estimasi Biaya Penyelesaian Proyek (Estimate Cost at Completion)
+
+
+===== PAGE 23 =====
+
+Monitor and Control Project Work
+Memantau dan Mengontrol Pekerjaan Proyek 1
+Perform Integrated Change Control
+Lakukan Kontrol Perubahan Terpadu
+2
+Validate Scope
+Validate Scope
+3
+Control Scope
+Lingkup Kontrol
+4
+3 Time
+Control Schedule
+Jadwal Kontrol
+5
+4 Cost
+Control Costs
+Biaya Kontrol
+6
+5 Quality
+Control Quality
+Kualitas Kontrol
+7
+6 Communication
+ Control Communications
+ Kontrol Komunikasi
+8
+7 Risks
+Control Risks
+Kontrol Risiko
+9
+8 Procurement
+Control Procurements
+Kontrol Pengadaan
+10
+9 Stakeholder
+Control Stakeholder Engagement
+Kontrol Keterlibatan Pemangku Kepentingan
+11
+2 Scope
+11 PROCESS PROJECT MONITORING & CONTROLING
+integration
+1
+Proses-Proses Dalam Pengendalian Proyek
+
+
+===== PAGE 24 =====
+
+5. Penutupan Proyek (Project Closure)
+•
+Project closure adalah merupakan akhir dari serangkaian kegiatan
+proyek. Pada intinya tahapan penutupan project (project closure)
+ini adalah memberikan laporan tentang hasil-hasil apa saja yang
+diperoleh dari suatu rangkaian aktivitas-aktivitas proyek yang
+telah dilaksanakan. Bentuk-bentuk pelaporan tentang semua hasil
+pekerjaan yang telah dilakukan tersebut dituangkan dalam
+bentuk dokumen laporan.
+•
+Pada tahap ini harus diyakinkan bahwa semua deliverable proyek
+telah dipenuhi. Demikian pula dengan pekerjaan-pekerjaan yang
+belum terselesaikan (outstanding task) harus segera dicatat dan
+kemudian diselesaikan. Setelah semua pekerjaan dinyatakan
+selesai yang tertuang dalam bentuk dokumen laporan resmi,
+maka langkah terakhir adalah pembubaran tim proyek.
+
+
+===== PAGE 25 =====
+
+Project Closure – Tujuannya …
+•
+Secara formal mengakhiri proyek dengan semua pihak yang
+terlibat dalam suatu proyek
+•
+Mengakhiri penugasan anggota tim proyek
+Mekanisme Penutupan Proyek :
+1. Manajer proyek melakukan serah terima hasil pekerjaan berupa:
+•
+Laporan Pelaksanaan Pekerjaan
+•
+Laporan Penyelesaian Pekerjaan
+•
+Berita Acara Penyelesaian Pekerjaan
+•
+Berita Acara Serah terima Pekerjaan
+2. Pembubaran tim proyek
+1 integration
+Close Project or Phase
+Close Project or Phase
+1
+2 Procurement
+Close Procurements
+Close Procurements
+2
+2 PROCESS PROJECT CLOSING
+
+
+===== PAGE 26 =====
+
+PENUGASAN
+PERTEMUAN - 03
+PENGUMPULAN
+AKHIR PERTEMUAN - 03
+LATIHAN MATERI (LM)
+KETENTUAN :
+1. GUNAKAKAN KERTAS A4
+2. DITULIS TANGAN / NON-KOMPUTER
+3. DIBERI NAMA, NIM, KELAS, NO.ABSEN
+Berdasarkan PMBOK Edisi 5
+1.
+Sebutkan masing-masing dokumen yang terdapat 5 Group Proses 
+Project Managemnet.
+2.
+Sebutkan 10  Knowledge Project Management (dalam bahasa 
+Indonesia)
+3.
+Sebutkan 5 Group Proses Project Managemnet (dalam bahasa 
+Indonesia)
+
+
+===== PAGE 27 =====
+
+CATATAN PENGUAT MATERI KULIAH
+Soal Latihan dan Soal ujian dapat dari sumber materi slide tiap pertemuan
+dan ditambah dari luar slide pertemuan (dari buku-buku referensi) maka
+Mahasiswa diharapkan membaca dan mencari materi tambahan yang
+masih terkait dengan topik pertemuan dari sumber referensi buku
+Manajemen Proyek Sistem Informasi untuk menambah wawasan keilmuan
+agar nantinya dapat menjawab soal-soal latihan maupun soal ujian yang
+sumbernya bukan berasal dari slide pertemuan.

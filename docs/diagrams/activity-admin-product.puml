@@ -1,0 +1,69 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BackgroundColor #F9FAFB
+  TitleFontColor #111827
+  TitleBackgroundColor #E5E7EB
+}
+skinparam activity {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+  FontColor #111827
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+title Activity Diagram Pengelolaan Produk
+
+|Admin|
+start
+:Buka menu "Produk";
+:Cari produk berdasarkan
+nama / SKU;
+:Filter kategori / status;
+
+|Sistem|
+:Tampilkan daftar produk
+(12 per halaman);
+
+|Admin|
+:Pilih aksi;
+
+if (Aksi?) then (Tambah)
+  :Isi formulir produk;
+  :Unggah gambar (opsional);
+  :Simpan;
+  |Sistem|
+  :Validasi input dan
+keunikan SKU;
+  if (Valid?) then (Tidak)
+    :Tampilkan pesan kesalahan;
+    stop
+  else (Ya)
+    :Simpan produk dan slug;
+    :Tampilkan pesan sukses;
+  endif
+elseif (Ubah)
+  :Ubah data produk;
+  :Simpan;
+  |Sistem|
+  :Validasi dan perbarui data;
+  :Tampilkan pesan sukses;
+else (Hapus)
+  |Admin|
+  :Konfirmasi hapus;
+  |Sistem|
+  :Hapus produk;
+  :Tampilkan pesan sukses;
+endif
+stop
+@enduml

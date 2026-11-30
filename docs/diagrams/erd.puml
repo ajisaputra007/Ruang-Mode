@@ -1,0 +1,129 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+  ArrowColor #374151
+  FontColor #111827
+  HeaderBackgroundColor #F3F4F6
+}
+hide methods
+hide circle
+title Entity Relationship Diagram (ERD)
+
+entity "users" as users {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+  email : varchar <<UQ>>
+  role : enum
+  phone : varchar
+  address : text
+  password : varchar
+  remember_token : varchar
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "categories" as categories {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+  slug : varchar <<UQ>>
+  description : text
+  image : varchar
+  is_active : boolean
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "products" as products {
+  * id : bigint <<PK>>
+  --
+  category_id : bigint <<FK>>
+  name : varchar
+  slug : varchar <<UQ>>
+  description : text
+  sku : varchar <<UQ>>
+  price : decimal(12,2)
+  sale_price : decimal(12,2)
+  stock : int
+  size : varchar
+  color : varchar
+  material : varchar
+  image : varchar
+  is_active : boolean
+  is_featured : boolean
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "orders" as orders {
+  * id : bigint <<PK>>
+  --
+  order_number : varchar <<UQ>>
+  user_id : bigint <<FK>>
+  subtotal : decimal(12,2)
+  shipping_cost : decimal(12,2)
+  discount : decimal(12,2)
+  total : decimal(12,2)
+  status : enum
+  payment_method : enum
+  payment_status : enum
+  payment_reference : varchar
+  shipping_address : text
+  notes : text
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "order_items" as order_items {
+  * id : bigint <<PK>>
+  --
+  order_id : bigint <<FK>>
+  product_id : bigint <<FK>>
+  product_name : varchar
+  price : decimal(12,2)
+  quantity : int
+  subtotal : decimal(12,2)
+  size : varchar
+  color : varchar
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "customers" as customers {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+  email : varchar <<UQ>>
+  phone : varchar
+  address : text
+  city : varchar
+  province : varchar
+  postal_code : varchar
+  is_active : boolean
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+users ||--o{ orders : "1 : N"
+categories ||--o{ products : "1 : N"
+orders ||--|{ order_items : "1 : N"
+products ||--o{ order_items : "1 : N"
+note bottom of customers
+  Tabel legacy; data pelanggan aktual
+  disimpan pada tabel users (role customer).
+end note
+@enduml

@@ -1,0 +1,103 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+  ArrowColor #374151
+  FontColor #111827
+  HeaderBackgroundColor #F3F4F6
+}
+hide members
+title Class Diagram Controller
+
+package "Controller" {
+  class Controller <<abstract>>
+  class LoginController {
+    + showLoginForm()
+    + login()
+    + logout()
+  }
+  class RegisterController {
+    + showRegistrationForm()
+    + register()
+  }
+  class StoreController {
+    + index()
+    + show()
+    + addToCart()
+    + updateCart()
+    + removeFromCart()
+    + cart()
+    + checkout()
+    + placeOrder()
+    + myOrders()
+    + showOrder()
+    + profile()
+    + updateProfile()
+    + changePassword()
+  }
+  class DashboardController {
+    + index()
+  }
+  class CategoryController {
+    + index()
+    + create()
+    + store()
+    + edit()
+    + update()
+    + destroy()
+  }
+  class ProductController {
+    + index()
+    + create()
+    + store()
+    + show()
+    + edit()
+    + update()
+    + destroy()
+  }
+  class CustomerController {
+    + index()
+    + create()
+    + store()
+    + edit()
+    + update()
+    + destroy()
+  }
+  class OrderController {
+    + index()
+    + create()
+    + store()
+    + show()
+    + updateStatus()
+    + updatePayment()
+    + destroy()
+  }
+  class ReportController {
+    + index()
+    + exportExcel()
+    + applyPeriodFilter()
+  }
+}
+
+Controller <|-- LoginController
+Controller <|-- RegisterController
+Controller <|-- StoreController
+Controller <|-- DashboardController
+Controller <|-- CategoryController
+Controller <|-- ProductController
+Controller <|-- CustomerController
+Controller <|-- OrderController
+Controller <|-- ReportController
+@enduml

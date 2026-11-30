@@ -12,6 +12,28 @@
     <title>@yield('title', 'Toko') - FashionStore</title>
     {{-- Vite: memuat CSS dan JS yang sudah di-compile --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        .store-nav-link.is-active {
+            color: #db2777;
+            font-weight: 700;
+        }
+
+        .store-nav-link:not(.store-nav-link-mobile).is-active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 24px;
+            height: 2px;
+            border-radius: 9999px;
+            background: linear-gradient(to right, #ec4899, #a855f7);
+            transform: translateX(-50%);
+        }
+
+        .store-nav-link-mobile.is-active {
+            background-color: #fdf2f8;
+        }
+    </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
     {{-- ============================================================ --}}
@@ -23,18 +45,27 @@
                 {{-- === LOGO === --}}
                 <a href="{{ route('home') }}" class="text-xl font-bold text-gray-800 flex items-center gap-2 group">
                     <span class="bg-gradient-to-br from-pink-500 to-purple-600 text-white w-9 h-9 rounded-xl flex items-center justify-center text-lg group-hover:shadow-lg group-hover:shadow-pink-200 transition-all duration-300">&#9827;</span>
-                    <span class="hidden sm:inline">FashionStore</span>
+                    <span class="hidden lg:inline">FashionStore</span>
                 </a>
 
                 {{-- === NAVIGASI DESKTOP === --}}
                 <div class="hidden md:flex items-center gap-1">
-                    {{-- Beranda --}}
-                    <a href="{{ route('home') }}" class="relative px-4 py-2 text-sm font-medium {{ request()->routeIs('store.index') ? 'text-pink-600' : 'text-gray-600 hover:text-pink-500' }} transition-colors duration-200">
-                        Beranda
-                        @if(request()->routeIs('store.index'))
-                            {{-- Indikator halaman aktif (garis bawah) --}}
-                            <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full"></span>
-                        @endif
+                    {{-- Navigasi utama (sama seperti beranda publik) --}}
+                    <a href="{{ route('store.index') }}#produk-unggulan" data-store-nav-section="produk-unggulan"
+                        class="store-nav-link relative px-3 py-2 text-sm font-medium text-gray-600 hover:text-pink-500 transition-colors duration-200">
+                        Koleksi
+                    </a>
+                    <a href="{{ route('store.index') }}#kategori" data-store-nav-section="kategori"
+                        class="store-nav-link relative px-3 py-2 text-sm font-medium text-gray-600 hover:text-pink-500 transition-colors duration-200">
+                        Kategori
+                    </a>
+                    <a href="{{ route('store.index') }}#produk-terbaru" data-store-nav-section="produk-terbaru"
+                        class="store-nav-link relative px-3 py-2 text-sm font-medium text-gray-600 hover:text-pink-500 transition-colors duration-200">
+                        Produk Terbaru
+                    </a>
+                    <a href="{{ route('store.index') }}#cara-belanja" data-store-nav-section="cara-belanja"
+                        class="store-nav-link relative px-3 py-2 text-sm font-medium text-gray-600 hover:text-pink-500 transition-colors duration-200">
+                        Cara Belanja
                     </a>
                     @auth
                     {{-- Pesanan Saya --}}
@@ -64,7 +95,7 @@
                         <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white text-xs font-bold">
                             {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                         </div>
-                        <span class="max-w-[100px] truncate text-sm">{{ auth()->user()->name }}</span>
+                        <span class="hidden xl:inline max-w-[100px] truncate text-sm">{{ auth()->user()->name }}</span>
                     </a>
 
                     {{-- Tombol Logout --}}
@@ -107,9 +138,17 @@
             {{-- === MOBILE MENU (Dropdown) === --}}
             <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 overflow-hidden transition-all duration-300">
                 <div class="py-3 space-y-1">
-                    <a href="{{ route('home') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.index') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                        Beranda
+                    <a href="{{ route('store.index') }}#produk-unggulan" data-store-nav-section="produk-unggulan" class="store-nav-link store-nav-link-mobile flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-700 hover:text-pink-500 hover:bg-pink-50 transition-all duration-200">
+                        Koleksi
+                    </a>
+                    <a href="{{ route('store.index') }}#kategori" data-store-nav-section="kategori" class="store-nav-link store-nav-link-mobile flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-700 hover:text-pink-500 hover:bg-pink-50 transition-all duration-200">
+                        Kategori
+                    </a>
+                    <a href="{{ route('store.index') }}#produk-terbaru" data-store-nav-section="produk-terbaru" class="store-nav-link store-nav-link-mobile flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-700 hover:text-pink-500 hover:bg-pink-50 transition-all duration-200">
+                        Produk Terbaru
+                    </a>
+                    <a href="{{ route('store.index') }}#cara-belanja" data-store-nav-section="cara-belanja" class="store-nav-link store-nav-link-mobile flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-700 hover:text-pink-500 hover:bg-pink-50 transition-all duration-200">
+                        Cara Belanja
                     </a>
                     @auth
                         <a href="{{ route('store.orders') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl {{ request()->routeIs('store.orders*') ? 'text-pink-600 bg-pink-50' : 'text-gray-700 hover:text-pink-500 hover:bg-pink-50' }} transition-all duration-200">
@@ -293,6 +332,73 @@ document.getElementById('mobileMenuBtn')?.addEventListener('click', function() {
         setTimeout(() => menu.classList.add('hidden'), 300);
     }
 });
+
+// Tutup menu mobile setelah salah satu menu anchor diklik
+document.querySelectorAll('#mobileMenu a[href*="#"]').forEach(function(link) {
+    link.addEventListener('click', function() {
+        const menu = document.getElementById('mobileMenu');
+        if (!menu) return;
+
+        menu.classList.add('hidden');
+        menu.style.maxHeight = '';
+    });
+});
+
+// Sorot menu sesuai bagian yang sedang dilihat
+const storeNavLinks = document.querySelectorAll('[data-store-nav-section]');
+const storeSections = ['kategori', 'produk-unggulan', 'produk-terbaru', 'cara-belanja']
+    .map(function(id) { return document.getElementById(id); })
+    .filter(Boolean);
+
+function setActiveStoreNav(id) {
+    storeNavLinks.forEach(function(link) {
+        const isActive = link.dataset.storeNavSection === id;
+
+        link.classList.toggle('is-active', isActive);
+
+        if (isActive) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+
+let storeNavTicking = false;
+
+function updateActiveStoreNav() {
+    // Kompensasi navbar sticky + jarak nyaman di atas section
+    const offset = 96;
+    let activeId = null;
+    let closestTop = -Infinity;
+
+    storeSections.forEach(function(section) {
+        const top = section.getBoundingClientRect().top;
+
+        if (top <= offset && top > closestTop) {
+            closestTop = top;
+            activeId = section.id;
+        }
+    });
+
+    // Saat sudah di dasar halaman, menu terakhir tetap aktif
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        activeId = storeSections.length ? storeSections[storeSections.length - 1].id : activeId;
+    }
+
+    setActiveStoreNav(activeId);
+    storeNavTicking = false;
+}
+
+window.addEventListener('scroll', function() {
+    if (!storeNavTicking) {
+        window.requestAnimationFrame(updateActiveStoreNav);
+        storeNavTicking = true;
+    }
+}, { passive: true });
+
+window.addEventListener('resize', updateActiveStoreNav);
+updateActiveStoreNav();
 </script>
 @endpush
 

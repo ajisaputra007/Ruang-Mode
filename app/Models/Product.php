@@ -49,7 +49,9 @@ class Product extends Model
     {
         return Attribute::make(
             get: fn (?string $value) => $value
-                ? (str_starts_with($value, 'http') ? $value : asset('storage/' . $value))
+                ? (str_starts_with($value, 'http')
+                    ? $value
+                    : (str_starts_with($value, 'images/') ? asset($value) : asset('storage/' . $value)))
                 : null,
         );
     }

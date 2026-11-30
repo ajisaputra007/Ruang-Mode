@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam sequence {
+  ArrowColor #374151
+  LifeLineBorderColor #9CA3AF
+  ParticipantBackgroundColor #DBEAFE
+  ParticipantBorderColor #2563EB
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #374151
+  NoteBackgroundColor #FEF3C7
+  NoteBorderColor #D97706
+}
+title Sequence Diagram Laporan Penjualan dan Ekspor Excel
+
+actor "Admin" as A
+boundary "Halaman Laporan" as V
+control "ReportController" as RC
+entity "Order" as O
+entity "OrderItem" as OI
+entity "Product / Category" as P
+participant "PhpSpreadsheet" as PS
+participant "Browser" as B
+
+A -> V : GET /reports?period=bulan
+V -> RC : index(request)
+RC -> O : Query order paid + filter periode
+O --> RC : totalRevenue, totalOrders
+RC -> OI : Query produk terlaris
+RC -> P : Query kategori & stok menipis
+RC -> O : Query pesanan terbaru
+RC --> V : Data laporan
+V --> A : Tampilkan ringkasan & tabel
+
+A -> V : Klik "Download Excel"
+V -> RC : GET /reports/export-excel?period=bulan
+RC -> O : Query order paid periode
+RC -> OI : Query produk terlaris
+RC -> PS : Buat Spreadsheet
+PS -> PS : Isi ringkasan, produk, detail
+PS -> PS : Format angka & auto-size
+PS --> RC : File .xlsx
+RC --> B : StreamedResponse .xlsx
+B --> A : Unduh file laporan
+@enduml

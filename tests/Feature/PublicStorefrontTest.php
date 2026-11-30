@@ -83,4 +83,29 @@ class PublicStorefrontTest extends TestCase
             ->get('/')
             ->assertRedirect(route('store.index'));
     }
+
+    public function test_logged_in_customer_sees_public_navigation_and_store_sections(): void
+    {
+        $this->makeProduct();
+
+        $user = User::create([
+            'name' => 'Rina Wijaya',
+            'email' => 'rina@example.com',
+            'password' => 'password',
+            'role' => 'customer',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('store.index'))
+            ->assertOk()
+            ->assertSee('data-store-nav-section="produk-unggulan"', false)
+            ->assertSee('data-store-nav-section="kategori"', false)
+            ->assertSee('data-store-nav-section="produk-terbaru"', false)
+            ->assertSee('data-store-nav-section="cara-belanja"', false)
+            ->assertSee('id="produk-unggulan"', false)
+            ->assertSee('id="kategori"', false)
+            ->assertSee('id="produk-terbaru"', false)
+            ->assertSee('id="cara-belanja"', false)
+            ->assertSee('href="' . route('store.orders') . '"', false);
+    }
 }

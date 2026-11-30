@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BackgroundColor #F9FAFB
+  TitleFontColor #111827
+  TitleBackgroundColor #E5E7EB
+}
+skinparam activity {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+  FontColor #111827
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+title Activity Diagram Laporan Penjualan dan Ekspor Excel
+
+|Admin|
+start
+:Buka menu "Laporan";
+:Pilih periode
+(hari ini / bulan ini / tahun ini);
+:Tekan "Filter";
+
+|Sistem|
+:Ambil order dengan
+payment_status = paid;
+:Filter berdasarkan periode;
+:Hitung total pendapatan,
+total pesanan, rata-rata order;
+:Ambil 10 produk terlaris;
+:Ambil kategori terpopuler;
+:Ambil 10 pesanan terbaru;
+:Ambil produk stok <= 10;
+:Tampilkan dashboard laporan;
+
+|Admin|
+if (Ekspor Excel?) then (Ya)
+  :Klik "Download Excel";
+  |Sistem|
+  :Susun workbook:
+ringkasan, produk terlaris, detail pesanan;
+  :Format angka dan auto-size kolom;
+  :Stream file .xlsx;
+  |Admin|
+  :Unduh file laporan;
+else (Tidak)
+  :Selesai melihat laporan;
+endif
+stop
+@enduml

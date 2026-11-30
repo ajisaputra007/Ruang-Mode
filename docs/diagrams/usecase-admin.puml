@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+left to right direction
+skinparam usecase {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+  FontColor #111827
+}
+actor "Admin" as A
+
+rectangle "Modul Admin" {
+  usecase "Login" as A01
+  usecase "Melihat dashboard" as A02
+  usecase "Mengelola kategori" as A03
+  usecase "Mengelola produk" as A04
+  usecase "Mengelola pelanggan" as A05
+  usecase "Melihat daftar\npesanan" as A06
+  usecase "Membuat pesanan\nmanual" as A07
+  usecase "Memperbarui status\npesanan" as A08
+  usecase "Memperbarui status\npembayaran" as A09
+  usecase "Menghapus pesanan" as A10
+  usecase "Melihat laporan\npenjualan" as A11
+  usecase "Mengekspor laporan\nke Excel" as A12
+  usecase "Logout" as A13
+}
+
+A --> A01
+A --> A02
+A --> A03
+A --> A04
+A --> A05
+A --> A06
+A --> A07
+A --> A11
+A --> A12
+A --> A13
+
+A07 ..> A06 : <<extend>>
+A08 ..> A06 : <<include>>
+A09 ..> A06 : <<include>>
+A10 ..> A06 : <<extend>>
+A12 ..> A11 : <<extend>>
+A02 ..> A01 : <<include>>
+A03 ..> A01 : <<include>>
+A04 ..> A01 : <<include>>
+A05 ..> A01 : <<include>>
+A06 ..> A01 : <<include>>
+A11 ..> A01 : <<include>>
+@enduml

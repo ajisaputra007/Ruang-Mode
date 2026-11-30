@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam sequence {
+  ArrowColor #374151
+  LifeLineBorderColor #9CA3AF
+  ParticipantBackgroundColor #FCE7F3
+  ParticipantBorderColor #DB2777
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #374151
+  NoteBackgroundColor #FEF3C7
+  NoteBorderColor #D97706
+}
+title Sequence Diagram Checkout dan Pembuatan Pesanan
+
+actor "Pelanggan" as U
+boundary "Halaman Checkout" as V
+control "StoreController" as SC
+entity "Session Cart" as CART
+entity "Order" as O
+entity "OrderItem" as OI
+database "Database" as DB
+
+U -> V : GET /store/checkout
+V -> SC : checkout()
+SC -> CART : session('cart')
+alt Keranjang kosong
+  SC --> U : Redirect /store/cart + error
+else Keranjang berisi item
+  SC -> SC : Hitung subtotal, ongkir, total
+  SC --> V : Data cart & ringkasan
+  V --> U : Tampilkan form checkout
+  U -> V : Isi alamat, catatan, metode bayar
+  U -> V : Klik "Buat Pesanan"
+  V -> SC : POST /store/order
+  SC -> SC : Validasi input
+  alt Input tidak valid
+    SC --> V : Redirect back + error validasi
+    V --> U : Tampilkan pesan kesalahan
+  else Input valid
+    SC -> CART : Ambil cart
+    SC -> SC : Tentukan status & referensi VA/TRX
+    SC -> O : Order::create(...)
+    O -> DB : INSERT orders
+    loop Setiap item cart
+      SC -> OI : OrderItem::create(...)
+      OI -> DB : INSERT order_items
+    end
+    SC -> CART : forget('cart')
+    SC --> U : Redirect /store/orders/{id}\n+ "Pesanan berhasil dibuat!"
+  end
+end
+@enduml

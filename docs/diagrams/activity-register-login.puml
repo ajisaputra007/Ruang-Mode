@@ -1,0 +1,72 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BackgroundColor #F9FAFB
+  TitleFontColor #111827
+  TitleBackgroundColor #E5E7EB
+}
+skinparam activity {
+  BackgroundColor #FDF2F8
+  BorderColor #DB2777
+  FontColor #111827
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+title Activity Diagram Registrasi dan Login
+
+|Pelanggan|
+start
+:Buka halaman registrasi;
+:Isi nama, email, password,
+konfirmasi password, telepon, alamat;
+:Kirim formulir registrasi;
+
+|Sistem|
+:Validasi input dan
+keunikan email;
+if (Data valid?) then (Tidak)
+  :Tampilkan pesan kesalahan;
+  |Pelanggan|
+  :Perbaiki data;
+  |Sistem|
+else (Ya)
+  :Simpan user baru
+dengan role customer;
+  :Login otomatis;
+  :Arahkan ke halaman toko;
+endif
+
+|Pelanggan|
+:Buka halaman login;
+:Masukkan email dan password;
+:Kirim formulir login;
+
+|Sistem|
+:Validasi kredensial
+melalui Auth::attempt;
+if (Kredensial valid?) then (Tidak)
+  :Tampilkan pesan
+"Email atau password salah.";
+  |Pelanggan|
+  :Perbaiki kredensial;
+  |Sistem|
+else (Ya)
+  :Regenerasi session;
+  if (Role admin?) then (Ya)
+    :Arahkan ke dashboard;
+  else (Tidak)
+    :Arahkan ke halaman toko;
+  endif
+endif
+stop
+@enduml

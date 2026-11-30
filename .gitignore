@@ -46,3 +46,6 @@ auth.json
 /.zed
 
 _ide_helper.php
+# Temporary Microsoft Office files
+~$*
+~WRL*.tmp

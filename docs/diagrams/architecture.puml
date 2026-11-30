@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+  FontColor #111827
+  ArrowColor #374151
+}
+skinparam database {
+  BackgroundColor #F3F4F6
+  BorderColor #374151
+}
+title Arsitektur Aplikasi (Pola MVC)
+
+actor "Browser\n(Pelanggan / Admin)" as B
+component "Route\nroutes/web.php" as R
+component "Middleware\nauth, admin, guest" as MW
+component "Controller\n9 controller" as C
+component "Model Eloquent\nUser, Category, Product,\nOrder, OrderItem" as M
+database "SQLite\n(database.sqlite)" as DB
+component "Blade View\nTailwind CSS 4" as V
+component "PhpSpreadsheet\nExport .xlsx" as X
+
+B --> R : HTTP request
+R --> MW : Filter akses
+MW --> C : Request valid
+C --> M : Query / simpan data
+M --> DB : SQL
+DB --> M : Resultset
+C --> V : Kirim data
+V --> B : HTML response
+C --> X : Export laporan
+X --> B : File .xlsx
+@enduml

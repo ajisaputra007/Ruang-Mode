@@ -1,0 +1,539 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "timestamp": "2026-11-05 00:29:04",
+  "customer_email": "uji.customer.002857@example.test",
+  "total": 51,
+  "passed": 51,
+  "failed": 0,
+  "results": [
+    {
+      "group": "Autentikasi",
+      "scenario": "Membuka halaman login",
+      "testcase": "GET /login",
+      "expected": "Halaman login tampil dengan field email dan password",
+      "actual": "HTTP 200, judul 'Masuk - FashionStore'",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Login dengan field kosong",
+      "testcase": "Email dan password kosong, klik Masuk",
+      "expected": "Sistem menolak dan menampilkan pesan validasi",
+      "actual": "Pesan validasi tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Login dengan password salah",
+      "testcase": "Email rina@email.com, password salah",
+      "expected": "Sistem menolak dan menampilkan 'Email atau password salah.'",
+      "actual": "Pesan ditemukan",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Login pelanggan valid",
+      "testcase": "Email rina@email.com, password password",
+      "expected": "Login berhasil dan diarahkan ke /store",
+      "actual": "URL akhir http://127.0.0.1:8000/store",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Katalog",
+      "scenario": "Pencarian produk",
+      "testcase": "Kata kunci 'Blouse'",
+      "expected": "Menampilkan produk Blouse Floral Premium",
+      "actual": "Produk dan harga diskon tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Katalog",
+      "scenario": "Pencarian tanpa hasil",
+      "testcase": "Kata kunci 'zzzznothing'",
+      "expected": "Tidak menampilkan produk dan tetap pada halaman katalog",
+      "actual": "HTTP 200",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Katalog",
+      "scenario": "Filter kategori",
+      "testcase": "Pilih kategori Baju Wanita",
+      "expected": "Hanya produk kategori Baju Wanita yang tampil",
+      "actual": "Produk kategori lain tidak tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Katalog",
+      "scenario": "Melihat detail produk",
+      "testcase": "Buka produk ID 1",
+      "expected": "Detail nama, SKU, bahan, harga, stok, dan varian tampil",
+      "actual": "Data produk tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Keranjang",
+      "scenario": "Jumlah melebihi stok",
+      "testcase": "Tambah 999 unit produk stok 25",
+      "expected": "Sistem menolak dengan pesan validasi",
+      "actual": "Pesan validasi tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Keranjang",
+      "scenario": "Menambah produk ke keranjang",
+      "testcase": "2 unit Blouse Floral Premium ukuran L",
+      "expected": "Keranjang berisi 2 item dengan subtotal Rp456.000",
+      "actual": "Subtotal Rp456.000 tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Keranjang",
+      "scenario": "Mengubah jumlah item",
+      "testcase": "Ubah quantity menjadi 3 lalu checkout",
+      "expected": "Subtotal Rp684.000, ongkir Rp15.000, total Rp699.000",
+      "actual": "Total Rp699.000 tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Checkout",
+      "scenario": "Membuka halaman checkout",
+      "testcase": "GET /store/checkout",
+      "expected": "Form alamat, metode pembayaran, dan ringkasan tampil",
+      "actual": "Form checkout lengkap",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Checkout",
+      "scenario": "Membuat pesanan transfer bank",
+      "testcase": "Checkout dengan metode Transfer Bank",
+      "expected": "Pesanan dibuat, status processing/paid, referensi VA-",
+      "actual": "Order ORD-6AEB6B5B3A930, status processing, bayar paid, ref VA-20261104-B5B3A6CE",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Checkout",
+      "scenario": "Keranjang setelah checkout",
+      "testcase": "Buka /store/cart setelah pesanan dibuat",
+      "expected": "Keranjang kosong karena item sudah menjadi pesanan",
+      "actual": "Keranjang kosong",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Pesanan",
+      "scenario": "Melihat riwayat pesanan",
+      "testcase": "GET /store/orders",
+      "expected": "Pesanan milik pengguna tampil di riwayat",
+      "actual": "Nomor pesanan tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Pesanan",
+      "scenario": "Melihat detail pesanan",
+      "testcase": "GET /store/orders/12",
+      "expected": "Detail item, alamat, pembayaran, dan timeline tampil",
+      "actual": "Detail pesanan lengkap",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Keamanan",
+      "scenario": "Mengakses pesanan pengguna lain",
+      "testcase": "GET /store/orders/3 sebagai Rina",
+      "expected": "Sistem menolak dengan HTTP 403",
+      "actual": "HTTP 403",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Profil",
+      "scenario": "Memperbarui profil",
+      "testcase": "Ubah nama, telepon, dan alamat",
+      "expected": "Data tersimpan dan pesan sukses tampil",
+      "actual": "Pesan sukses tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Profil",
+      "scenario": "Ganti password dengan password lama salah",
+      "testcase": "Password lama 'salah'",
+      "expected": "Sistem menolak dan menampilkan 'Password saat ini salah.'",
+      "actual": "Pesan ditemukan",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Logout",
+      "testcase": "POST /logout",
+      "expected": "Sesi berakhir dan diarahkan ke halaman login",
+      "actual": "URL akhir http://127.0.0.1:8000/login",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Registrasi akun pelanggan",
+      "testcase": "Isi form registrasi lengkap",
+      "expected": "Akun dibuat, otomatis login, dan diarahkan ke /store",
+      "actual": "User ID 9, URL http://127.0.0.1:8000/store",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Validasi",
+      "scenario": "Registrasi dengan email yang sudah terdaftar",
+      "testcase": "Email uji.customer.002857@example.test",
+      "expected": "Sistem menolak dengan pesan email sudah digunakan",
+      "actual": "Pesan validasi email tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Checkout",
+      "scenario": "Checkout dengan keranjang kosong",
+      "testcase": "GET /store/checkout tanpa item",
+      "expected": "Dialihkan ke keranjang dengan pesan 'Keranjang kosong!'",
+      "actual": "URL http://127.0.0.1:8000/store/cart",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Checkout",
+      "scenario": "Membuat pesanan COD",
+      "testcase": "Checkout dengan metode COD",
+      "expected": "Pesanan pending/unpaid tanpa referensi pembayaran",
+      "actual": "Order ORD-6AEB6B5C99587, status pending, bayar unpaid",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Profil",
+      "scenario": "Mengganti password dengan data valid",
+      "testcase": "Password lama benar, password baru dan konfirmasi sama",
+      "expected": "Password berhasil diubah",
+      "actual": "Pesan sukses tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Login dengan password baru",
+      "testcase": "Email uji dan password baru",
+      "expected": "Login berhasil diarahkan ke /store",
+      "actual": "URL akhir http://127.0.0.1:8000/store",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Keamanan",
+      "scenario": "Pelanggan mengakses panel admin",
+      "testcase": "GET /dashboard sebagai pelanggan",
+      "expected": "Sistem menolak dengan HTTP 403",
+      "actual": "HTTP 403",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Login admin",
+      "testcase": "Email admin@fashionstore.id",
+      "expected": "Login berhasil dan diarahkan ke dashboard",
+      "actual": "URL akhir http://127.0.0.1:8000/dashboard",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Membuka dashboard",
+      "testcase": "GET /dashboard",
+      "expected": "Kartu statistik, pesanan terbaru, kategori, dan stok menipis tampil",
+      "actual": "Komponen dashboard tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Menambah kategori",
+      "testcase": "POST /categories nama Kategori Uji 002857",
+      "expected": "Kategori baru tersimpan dan pesan sukses tampil",
+      "actual": "ID 6",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Mengubah kategori",
+      "testcase": "PUT /categories/6",
+      "expected": "Nama kategori berubah dan tersimpan",
+      "actual": "Nama sekarang Kategori Uji 002857 Edit",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Menghapus kategori",
+      "testcase": "DELETE /categories/6",
+      "expected": "Kategori terhapus dari database",
+      "actual": "Data tidak ditemukan",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Menambah produk",
+      "testcase": "POST /products SKU UJI-002857",
+      "expected": "Produk baru tersimpan dan pesan sukses tampil",
+      "actual": "ID 14",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Mengubah produk",
+      "testcase": "PUT /products/14",
+      "expected": "Nama dan harga produk berubah",
+      "actual": "Harga sekarang 110000",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Validasi",
+      "scenario": "Harga diskon lebih besar dari harga normal",
+      "testcase": "sale_price 150000, price 100000",
+      "expected": "Sistem menolak dan menampilkan pesan validasi",
+      "actual": "Produk tidak tersimpan",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Menghapus produk",
+      "testcase": "DELETE /products/14",
+      "expected": "Produk terhapus dari database",
+      "actual": "Data tidak ditemukan",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Menambah pelanggan",
+      "testcase": "POST /customers email pelanggan.uji.002857@example.test",
+      "expected": "Pelanggan baru tersimpan dengan role customer",
+      "actual": "ID 10",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Mengubah pelanggan",
+      "testcase": "PUT /customers/10",
+      "expected": "Data pelanggan berubah",
+      "actual": "Nama sekarang Pelanggan Uji 002857 Edit",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Validasi",
+      "scenario": "Menambah pelanggan dengan email duplikat",
+      "testcase": "Email pelanggan.uji.002857@example.test",
+      "expected": "Sistem menolak dengan pesan validasi email",
+      "actual": "Pesan validasi tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Menghapus pelanggan",
+      "testcase": "DELETE /customers/10",
+      "expected": "Pelanggan terhapus dari database",
+      "actual": "Data tidak ditemukan",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Membuat pesanan manual",
+      "testcase": "POST /orders untuk pelanggan ID 9, 2 unit",
+      "expected": "Pesanan pending dibuat dan stok berkurang 2",
+      "actual": "Order ORD-6AEB6B5F96796, stok 80 -> 78",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Memperbarui status pesanan",
+      "testcase": "PATCH /orders/14/status processing",
+      "expected": "Status pesanan berubah menjadi processing",
+      "actual": "Status processing",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Membatalkan pesanan dan mengembalikan stok",
+      "testcase": "PATCH /orders/14/status cancelled",
+      "expected": "Status menjadi cancelled dan stok kembali ke nilai semula",
+      "actual": "Status cancelled, stok 80",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Memperbarui status pembayaran",
+      "testcase": "PATCH /orders/14/payment paid",
+      "expected": "Status pembayaran berubah menjadi paid",
+      "actual": "Status paid",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Admin",
+      "scenario": "Menghapus pesanan dan mengembalikan stok",
+      "testcase": "DELETE /orders/15",
+      "expected": "Pesanan terhapus dan stok kembali",
+      "actual": "Stok 80 -> 79 -> 80",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Laporan",
+      "scenario": "Membuka laporan periode hari ini",
+      "testcase": "GET /reports?period=today",
+      "expected": "Laporan hari ini tampil dengan ringkasan dan tabel",
+      "actual": "Laporan tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Laporan",
+      "scenario": "Membuka laporan periode bulan ini",
+      "testcase": "GET /reports?period=monthly",
+      "expected": "Laporan bulan ini tampil",
+      "actual": "Laporan tampil",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Laporan",
+      "scenario": "Membuka laporan periode tahun ini",
+      "testcase": "GET /reports?period=yearly",
+      "expected": "Laporan tahun ini tampil",
+      "actual": "HTTP 200",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Laporan",
+      "scenario": "Mengekspor laporan ke Excel",
+      "testcase": "GET /reports/export-excel?period=monthly",
+      "expected": "File .xlsx terunduh dengan signature PK",
+      "actual": "HTTP 200, 6856 byte, prefix b'PK'",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Keamanan",
+      "scenario": "POST tanpa token CSRF",
+      "testcase": "POST /login tanpa _token",
+      "expected": "Sistem menolak dengan HTTP 419",
+      "actual": "HTTP 419",
+      "status": "Sesuai harapan",
+      "note": ""
+    },
+    {
+      "group": "Autentikasi",
+      "scenario": "Logout admin",
+      "testcase": "POST /logout",
+      "expected": "Sesi berakhir dan diarahkan ke login",
+      "actual": "URL akhir http://127.0.0.1:8000/login",
+      "status": "Sesuai harapan",
+      "note": ""
+    }
+  ],
+  "evidence": {
+    "order_transfer": {
+      "id": 12,
+      "order_number": "ORD-6AEB6B5B3A930",
+      "user_id": 2,
+      "subtotal": 684000,
+      "shipping_cost": 15000,
+      "discount": 0,
+      "total": 699000,
+      "status": "processing",
+      "payment_method": "transfer",
+      "payment_status": "paid",
+      "shipping_address": "Jl. Pengujian No. 1, Depok",
+      "notes": "Pesanan pengujian otomatis",
+      "created_at": "2026-11-04 17:28:59",
+      "updated_at": "2026-11-04 17:28:59",
+      "payment_reference": "VA-20261104-B5B3A6CE"
+    },
+    "test_user": {
+      "id": 9,
+      "name": "Uji Pelanggan",
+      "email": "uji.customer.002857@example.test",
+      "email_verified_at": null,
+      "password": "$2y$12$KQrc632xTGhgYF5ZS4FPzuzqwZJNg3HYq0YYUMF3TlhceQlyWruYm",
+      "remember_token": null,
+      "created_at": "2026-11-04 17:29:00",
+      "updated_at": "2026-11-04 17:29:00",
+      "role": "customer",
+      "phone": "081200000001",
+      "address": "Jl. Uji Registrasi No. 1, Depok"
+    },
+    "order_cod": {
+      "id": 13,
+      "order_number": "ORD-6AEB6B5C99587",
+      "user_id": 9,
+      "subtotal": 125000,
+      "shipping_cost": 15000,
+      "discount": 0,
+      "total": 140000,
+      "status": "pending",
+      "payment_method": "cod",
+      "payment_status": "unpaid",
+      "shipping_address": "Jl. Uji Registrasi No. 1, Depok",
+      "notes": "Uji COD",
+      "created_at": "2026-11-04 17:29:00",
+      "updated_at": "2026-11-04 17:29:00",
+      "payment_reference": null
+    },
+    "manual_order": {
+      "id": 14,
+      "order_number": "ORD-6AEB6B5F96796",
+      "user_id": 9,
+      "subtotal": 250000,
+      "shipping_cost": 15000,
+      "discount": 0,
+      "total": 265000,
+      "status": "pending",
+      "payment_method": "transfer",
+      "payment_status": "unpaid",
+      "shipping_address": "Jl. Uji Registrasi No. 1, Depok",
+      "notes": "Pesanan manual pengujian",
+      "created_at": "2026-11-04 17:29:03",
+      "updated_at": "2026-11-04 17:29:03",
+      "payment_reference": null
+    },
+    "manual_product_id": 6,
+    "stock_before": 80,
+    "excel_bytes": 6856,
+    "excel_filename": "attachment;filename=\"Laporan_Penjualan_monthly_2026-11-04.xlsx\""
+  }
+}

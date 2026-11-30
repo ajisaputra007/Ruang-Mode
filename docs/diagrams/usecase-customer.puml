@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.1
+skinparam Nodesep 28
+skinparam Ranksep 32
+skinparam Padding 4
+
+left to right direction
+skinparam usecase {
+  BackgroundColor #FCE7F3
+  BorderColor #DB2777
+  FontColor #111827
+}
+actor "Pelanggan" as C
+
+rectangle "Modul Pelanggan" {
+  usecase "Registrasi" as C01
+  usecase "Login" as C02
+  usecase "Melihat katalog" as C03
+  usecase "Mencari / filter\nproduk" as C04
+  usecase "Melihat detail\nproduk" as C05
+  usecase "Menambah ke\nkeranjang" as C06
+  usecase "Mengubah /\nmenghapus item" as C07
+  usecase "Checkout" as C08
+  usecase "Memilih metode\npembayaran" as C09
+  usecase "Melihat riwayat\npesanan" as C10
+  usecase "Melihat detail\npesanan" as C11
+  usecase "Mengubah profil" as C12
+  usecase "Mengganti password" as C13
+  usecase "Logout" as C14
+}
+
+C --> C01
+C --> C02
+C --> C03
+C --> C04
+C --> C05
+C --> C06
+C --> C07
+C --> C08
+C --> C10
+C --> C12
+C --> C13
+C --> C14
+
+C04 ..> C03 : <<extend>>
+C05 ..> C03 : <<include>>
+C06 ..> C05 : <<include>>
+C07 ..> C06 : <<extend>>
+C08 ..> C06 : <<include>>
+C08 ..> C09 : <<include>>
+C11 ..> C10 : <<include>>
+C08 ..> C02 : <<include>>
+C10 ..> C02 : <<include>>
+C12 ..> C02 : <<include>>
+C13 ..> C02 : <<include>>
+@enduml

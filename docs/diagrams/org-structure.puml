@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam ArrowColor #374151
+skinparam ArrowThickness 1.2
+skinparam Nodesep 40
+skinparam Ranksep 45
+skinparam Padding 8
+
+skinparam rectangle {
+  BackgroundColor #FCE7F3
+  BorderColor #DB2777
+  FontColor #111827
+}
+
+title Struktur Organisasi Ruang Mode (Asumsi Studi Kasus)
+
+rectangle "Pemilik / Manajer Toko" as OWN
+rectangle "Admin Operasional\ndan Penjualan Online" as ADM
+rectangle "Staf Gudang\ndan Pengemasan" as WH
+rectangle "Customer Service" as CS
+
+OWN --> ADM
+OWN --> WH
+OWN --> CS
+
+note bottom of OWN
+  Struktur ini disusun sebagai asumsi studi kasus
+  berdasarkan pembagian fungsi operasional toko.
+  Data resmi perusahaan belum tersedia.
+end note
+
+@enduml

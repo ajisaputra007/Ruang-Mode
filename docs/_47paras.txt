@@ -1,0 +1,740 @@
+[P2|Kicker] DOKUMEN PROYEK
+[P3|Normal] Kendali Dokumen
+[P4|CoverSubtitle2] FashionStore  ·  47 Proses PMBOK  ·  Versi 1.0
+[P6|SectionHead] Riwayat Revisi
+[P7|SectionHead] Dokumen terkait
+[P9|Kicker] NAVIGASI DOKUMEN
+[P10|TOC Heading] Daftar Isi
+[P11|Normal] Bab, subbab, dan seluruh 47 proses
+[P13|Tiny] Daftar isi menggunakan field Word. Nomor halaman akan diperbarui otomatis saat dokumen dibuka atau dicetak. Bagian awal menggunakan angka Romawi; isi utama menggunakan angka Arab.
+[P14|toc 1] Ringkasan Eksekutif	v
+[P15|toc 1] Bab 1  Pendahuluan	1
+[P16|toc 2] 1.1  Latar Belakang	1
+[P17|toc 2] 1.2  Tujuan dan Manfaat Dokumen	1
+[P18|toc 2] 1.3  Ruang Lingkup Dokumen	1
+[P19|toc 2] 1.4  Metodologi dan Sumber Data	2
+[P20|toc 2] 1.5  Struktur Dokumen	2
+[P21|toc 2] 1.6  Konvensi Penulisan dan Penamaan	3
+[P22|toc 2] 1.7  Batasan dan Asumsi Penyusunan	3
+[P23|toc 1] Bab 2  Profil Proyek FashionStore	4
+[P24|toc 2] 2.1  Identitas Proyek	4
+[P25|toc 2] 2.2  Konteks Bisnis dan Masalah	4
+[P26|toc 2] 2.3  Tujuan, Sasaran, dan Kriteria Keberhasilan	4
+[P27|toc 2] 2.4  Deliverable	5
+[P28|toc 2] 2.5  Tim dan Tanggung Jawab	5
+[P29|toc 2] 2.6  Jadwal Makro	5
+[P30|toc 2] 2.7  Anggaran	6
+[P31|toc 2] 2.8  Teknologi dan Arsitektur	7
+[P32|toc 2] 2.9  Asumsi dan Batasan	8
+[P33|toc 2] 2.10  Faktor Keberhasilan	8
+[P34|toc 1] Bab 3  Kerangka 47 Proses PMBOK	9
+[P35|toc 2] 3.1  Mengapa PMBOK Edisi Kelima	9
+[P36|toc 2] 3.2  Lima Kelompok Proses	9
+[P37|toc 2] 3.3  Sepuluh Area Pengetahuan	10
+[P38|toc 2] 3.4  Matriks 47 Proses	11
+[P39|toc 2] 3.5  Tailoring untuk Proyek Delapan Minggu	12
+[P40|toc 2] 3.6  Sistem Artefak dan Register	12
+[P41|toc 2] 3.7  Cara Membaca Bab Proses	12
+[P42|toc 1] Bab 4  Manajemen Integrasi Proyek	13
+[P43|toc 2] 1.1   Develop Project Charter	14
+[P44|toc 2] 1.2   Develop Project Management Plan	15
+[P45|toc 2] 1.3   Direct and Manage Project Work	16
+[P46|toc 2] 1.4   Monitor and Control Project Work	17
+[P47|toc 2] 1.5   Perform Integrated Change Control	18
+[P48|toc 2] 1.6   Close Project or Phase	19
+[P49|toc 1] Bab 5  Manajemen Lingkup Proyek	20
+[P50|toc 2] 2.1   Plan Scope Management	21
+[P51|toc 2] 2.2   Collect Requirements	22
+[P52|toc 2] 2.3   Define Scope	23
+[P53|toc 2] 2.4   Create WBS	24
+[P54|toc 2] 2.5   Validate Scope	25
+[P55|toc 2] 2.6   Control Scope	26
+[P56|toc 1] Bab 6  Manajemen Waktu Proyek	27
+[P57|toc 2] 3.1   Plan Schedule Management	28
+[P58|toc 2] 3.2   Define Activities	29
+[P59|toc 2] 3.3   Sequence Activities	30
+[P60|toc 2] 3.4   Estimate Activity Resources	31
+[P61|toc 2] 3.5   Estimate Activity Durations	32
+[P62|toc 2] 3.6   Develop Schedule	33
+[P63|toc 2] 3.7   Control Schedule	34
+[P64|toc 1] Bab 7  Manajemen Biaya Proyek	35
+[P65|toc 2] 4.1   Plan Cost Management	36
+[P66|toc 2] 4.2   Estimate Costs	37
+[P67|toc 2] 4.3   Determine Budget	38
+[P68|toc 2] 4.4   Control Cost	39
+[P69|toc 1] Bab 8  Manajemen Mutu Proyek	40
+[P70|toc 2] 5.1   Plan Quality Management	41
+[P71|toc 2] 5.2   Perform Quality Assurance	42
+[P72|toc 2] 5.3   Control Quality	43
+[P73|toc 1] Bab 9  Manajemen Sumber Daya Manusia Proyek	44
+[P74|toc 2] 6.1   Plan Human Resource Management	45
+[P75|toc 2] 6.2   Acquire Project Team	46
+[P76|toc 2] 6.3   Develop Project Team	47
+[P77|toc 2] 6.4   Manage Project Team	48
+[P78|toc 1] Bab 10  Manajemen Komunikasi Proyek	49
+[P79|toc 2] 7.1   Plan Communications Management	50
+[P80|toc 2] 7.2   Manage Communications	51
+[P81|toc 2] 7.3   Control Communications	52
+[P82|toc 1] Bab 11  Manajemen Risiko Proyek	53
+[P83|toc 2] 8.1   Plan Risk Management	54
+[P84|toc 2] 8.2   Identify Risks	55
+[P85|toc 2] 8.3   Perform Qualitative Risk Analysis	56
+[P86|toc 2] 8.4   Perform Quantitative Risk Analysis	57
+[P87|toc 2] 8.5   Plan Risk Responses	58
+[P88|toc 2] 8.6   Control Risks	59
+[P89|toc 1] Bab 12  Manajemen Pengadaan Proyek	60
+[P90|toc 2] 9.1   Plan Procurement Management	61
+[P91|toc 2] 9.2   Conduct Procurements	61
+[P92|toc 2] 9.3   Control Procurements	62
+[P93|toc 2] 9.4   Close Procurements	63
+[P94|toc 1] Bab 13  Manajemen Pemangku Kepentingan Proyek	64
+[P95|toc 2] 10.1   Identify Stakeholders	65
+[P96|toc 2] 10.2   Plan Stakeholder Management	66
+[P97|toc 2] 10.3   Manage Stakeholder Engagement	67
+[P98|toc 2] 10.4   Control Stakeholder Engagement	68
+[P99|toc 1] Bab 14  Menyatukan 47 Proses dalam 8 Minggu	69
+[P100|toc 2] 14.1  Lima Prinsip Integrasi	69
+[P101|toc 2] 14.2  Peta Proses per Minggu	69
+[P102|toc 2] 14.3  Phase Gate dan Keputusan	70
+[P103|toc 2] 14.4  Siklus Pengendalian Mingguan	70
+[P104|toc 2] 14.5  Ambang Pengendalian dan Eskalasi	71
+[P105|toc 2] 14.6  Contoh Review Mingguan	71
+[P106|toc 1] Bab 15  Manfaat, Pembelajaran, dan Keberlanjutan	72
+[P107|toc 2] 15.1  Dari Deliverable ke Outcome	72
+[P108|toc 2] 15.2  Manfaat Penerapan 47 Proses	72
+[P109|toc 2] 15.3  Pembelajaran dari Perencanaan	72
+[P110|toc 2] 15.4  Keberlanjutan dan Serah Terima	73
+[P111|toc 2] 15.5  Rekomendasi Lanjutan	73
+[P112|toc 1] Pengesahan Dokumen	74
+[P113|toc 1] Lampiran A  Master Process Register	75
+[P114|toc 1] Lampiran B  Artifact Register	77
+[P115|toc 1] Lampiran C  Matriks RACI	78
+[P116|toc 1] Lampiran D  Risk Register	79
+[P117|toc 1] Lampiran E  Formulir Permintaan Perubahan	80
+[P118|toc 1] Lampiran F  Glosarium	81
+[P119|toc 1] Lampiran G  Daftar Referensi	82
+[P120|toc 1] Lampiran H  Checklist Penutupan dan Serah Terima	83
+[P122|Heading 1] Ringkasan Eksekutif
+[P123|ProcessSubtitle] Mengapa 47 proses ini penting bagi FashionStore
+[P125|Normal] Dokumen ini menerjemahkan 47 proses PMBOK menjadi rencana kerja yang konkret untuk FashionStore, aplikasi e-commerce fashion berbasis Laravel 13 yang dikembangkan sebagai tugas akhir mata kuliah Manajemen Proyek Sistem Informasi. Kerangka 47 proses digunakan karena mampu menunjukkan secara eksplisit bagaimana lingkup, waktu, biaya, mutu, sumber daya, komunikasi, risiko, pengadaan, dan pemangku kepentingan saling terhubung dalam satu proyek.
+[P126|Normal] FashionStore bukan proyek teoretis. Aplikasi ini memiliki storefront pelanggan, panel admin, basis data transaksi, otomasi stok, laporan penjualan, dan ekspor Excel. Dalam 8 minggu, empat anggota tim harus menghasilkan produk yang dapat dijalankan, diuji, didemokan, dan dipertanggungjawabkan. Karena itu, setiap proses dalam dokumen ini diberi konteks: siapa penanggung jawabnya, kapan dilakukan, artefak apa yang dihasilkan, dan bagaimana keberhasilannya diukur.
+[P127|Normal] Dari 47 proses, 24 berada pada kelompok Perencanaan, 11 pada Pemantauan & Pengendalian, 8 pada Eksekusi, 2 pada Inisiasi, dan 2 pada Penutupan. Komposisi ini mencerminkan karakter proyek: pekerjaan teknis relatif singkat, tetapi perencanaan dan pengendalian harus disiplin karena waktu dan kapasitas tim terbatas. Dokumen ini tidak menambah birokrasi; ia menggabungkan artefak yang sering terpisah menjadi satu sistem kerja yang ringan dan dapat diaudit.
+[P129|Normal] Hasil yang diharapkan bukan sekadar daftar 47 proses, melainkan jejak yang dapat ditelusuri dari kebutuhan → WBS → jadwal → anggaran → test → UAT → serah terima. Dengan cara ini, dosen dapat menilai kedalaman penerapan manajemen proyek, sementara tim memperoleh alat kerja yang benar-benar dipakai setiap minggu.
+[P130|SectionHead] Peta cepat dokumen
+[P132|Kicker] BAB 1  ·  KONTEKS DAN TUJUAN DOKUMEN
+[P133|Heading 1] Bab 1  Pendahuluan
+[P134|ProcessSubtitle] Pendahuluan
+[P136|Normal] Dokumen ini menjembatani kerangka 47 proses PMBOK dengan realitas proyek FashionStore: empat orang, delapan minggu, dan satu aplikasi e-commerce yang harus dapat diuji serta dipertanggungjawabkan.
+[P137|Heading 2] 1.1  Latar Belakang
+[P138|Normal] Perkembangan kanal penjualan digital membuat toko fashion perlu menghadirkan katalog yang selalu diperbarui, informasi stok yang akurat, dan proses pemesanan yang dapat dilacak. Ketika aktivitas tersebut masih dikelola melalui pesan singkat, spreadsheet, atau pencatatan manual, muncul tiga masalah yang saling terkait: pelanggan sulit menemukan varian yang tersedia, admin berisiko salah mengurangi stok, dan laporan penjualan membutuhkan waktu lama untuk disusun.
+[P139|Normal] FashionStore dirancang sebagai aplikasi e-commerce fashion berbasis Laravel untuk menjawab masalah tersebut. Aplikasi menyediakan storefront bagi pelanggan, panel admin untuk mengelola kategori, produk, pelanggan, pesanan, stok, dan laporan, serta ekspor Excel untuk kebutuhan evaluasi penjualan. Ruang lingkupnya mencakup katalog dengan varian ukuran dan warna, keranjang berbasis sesi, checkout dengan tiga metode pembayaran simulasi, riwayat pesanan, pengurangan dan pengembalian stok otomatis, serta dashboard operasional.
+[P140|Normal] Proyek ini memiliki batasan yang nyata. Waktu pengerjaan hanya delapan minggu, kapasitas tim 420 jam-orang, dan anggaran Rp24.343.000. Empat anggota tim harus bekerja paralel pada backend, frontend, basis data, pengujian, dokumentasi, dan deployment. Dalam kondisi seperti ini, praktik manajemen proyek bukan pelengkap akademik, melainkan mekanisme untuk menjaga agar pekerjaan tetap terprioritaskan, keputusan dapat ditelusuri, dan hasil dapat diterima tepat waktu.
+[P141|Normal] Tugas 4 mata kuliah Manajemen Proyek Sistem Informasi meminta penerapan 47 proses PMBOK. Dokumen ini menjawab permintaan tersebut secara substantif: setiap proses dijelaskan melalui input, tools and techniques, output, penerapan konkret pada FashionStore, penanggung jawab, waktu pelaksanaan, dan kriteria keberhasilan. Dengan demikian, pembaca tidak hanya melihat daftar istilah, tetapi memperoleh gambaran tentang bagaimana proses tersebut menghasilkan artefak dan memengaruhi keputusan proyek.
+[P142|Heading 2] 1.2  Tujuan dan Manfaat Dokumen
+[P143|Normal] Dokumen ini memiliki lima tujuan. Pertama, menyajikan kerangka 47 proses PMBOK secara lengkap dan konsisten. Kedua, memetakan setiap proses ke konteks FashionStore, termasuk peran, waktu, dan artefaknya. Ketiga, menghubungkan proses perencanaan dengan eksekusi, pengendalian, dan penutupan. Keempat, menyediakan dasar penilaian kinerja melalui baseline, metrik, dan phase gate. Kelima, menjadi rujukan tunggal bagi tim ketika terjadi perubahan, konflik prioritas, atau kebutuhan audit akademik.
+[P144|Normal] Manfaatnya bersifat praktis. Bagi tim, dokumen ini mengurangi ketergantungan pada ingatan dan pesan chat karena keputusan penting memiliki tempat penyimpanan yang jelas. Bagi dosen pengampu dan penguji, dokumen ini menunjukkan jejak penalaran: mengapa suatu fitur dipilih, bagaimana risiko dinilai, bagaimana perubahan dikendalikan, dan bagaimana hasil diverifikasi. Bagi pengembang berikutnya, dokumen ini menjadi titik awal untuk memahami arsitektur, batasan, dan keputusan yang membentuk versi 1.0.
+[P145|Heading 2] 1.3  Ruang Lingkup Dokumen
+[P146|Normal] Dokumen berfokus pada manajemen proyek, bukan pada tutorial pemrograman. Detail implementasi teknis seperti isi controller, sintaks Blade, atau konfigurasi server tetap merujuk pada README dan repositori. Dokumen ini menjelaskan apa yang harus dikelola, siapa yang bertanggung jawab, kapan pekerjaan dilakukan, bukti apa yang harus dihasilkan, dan bagaimana keberhasilan diukur.
+[P147|Normal] Seluruh 47 proses PMBOK edisi kelima tercakup. Penerapan disesuaikan dengan skala proyek akademik melalui tailoring yang dijelaskan pada Bab 3. Proses yang biasanya menghasilkan dokumen sangat formal, seperti pengadaan dan analisis risiko kuantitatif, dijalankan dalam bentuk yang proporsional tanpa menghilangkan substansinya.
+[P148|TableCaption] Tabel 1.1 — Ruang lingkup dokumen
+[P149|Heading 2] 1.4  Metodologi dan Sumber Data
+[P150|Normal] Penyusunan dokumen menggunakan empat lapis sumber. Daftar dan urutan proses diambil dari materi Tugas 4 yang terdiri atas 12 halaman. Fakta proyek, tim, anggaran, jadwal, dan risiko diambil dari Project Charter & Project Overview Statement FashionStore. Fitur, teknologi, struktur data, dan alur aplikasi diverifikasi melalui README repositori. Terakhir, penerapan tiap proses divalidasi terhadap struktur repositori dan artefak yang benar-benar dapat dihasilkan tim.
+[P151|Normal] Kerangka yang digunakan adalah PMBOK Guide edisi kelima karena edisi tersebut memuat 47 proses, sesuai jumlah pada tugas. Satu kekeliruan penulisan pada slide sumber, yaitu “Plan Risk Progress”, dikoreksi menjadi “Plan Risk Responses” (proses 8.5). Koreksi ini mengikuti nama resmi PMBOK dan tidak mengubah jumlah maupun urutan proses.
+[P152|Normal] Validasi dilakukan dengan tiga cara. Pertama, pemeriksaan jumlah: 2 proses Inisiasi, 24 Perencanaan, 8 Eksekusi, 11 Pemantauan & Pengendalian, dan 2 Penutupan. Kedua, pemeriksaan area pengetahuan: 6, 6, 7, 4, 3, 4, 3, 6, 4, dan 4 proses. Ketiga, pemeriksaan keterlacakan: setiap proses memiliki output yang dapat dihubungkan ke artefak, milestone, atau keputusan proyek.
+[P153|Heading 2] 1.5  Struktur Dokumen
+[P154|Normal] Dokumen disusun dalam lima belas bab dan delapan lampiran. Bab 1 sampai 3 membangun konteks dan kerangka. Bab 4 sampai 13 membahas sepuluh area pengetahuan dan 47 proses secara rinci. Bab 14 menyatukan proses ke dalam ritme delapan minggu. Bab 15 merangkum manfaat, pembelajaran, dan keberlanjutan. Lampiran menyediakan register, matriks, formulir, dan checklist yang dapat langsung digunakan.
+[P155|TableCaption] Tabel 1.2 — Struktur dokumen
+[P156|Heading 2] 1.6  Konvensi Penulisan dan Penamaan
+[P157|Normal] Nama resmi proses ditulis dalam bahasa Inggris sesuai PMBOK, diikuti terjemahan Indonesia. Kode proses menggunakan format area pengetahuan.nomor, misalnya 3.6 untuk Develop Schedule. Kode ini konsisten digunakan pada tabel, register, dan peta mingguan sehingga pembaca dapat melacak satu proses dari daftar isi sampai lampiran.
+[P158|Normal] Artefak diberi kode agar tidak terjadi duplikasi versi. DOC digunakan untuk dokumen perencanaan, REG untuk register, REP untuk laporan, TST untuk test artefak, dan GOV untuk checklist tata kelola. Status RAG (hijau, kuning, merah) digunakan pada laporan mingguan untuk menunjukkan kesehatan lingkup, jadwal, biaya, mutu, dan risiko.
+[P159|TableCaption] Tabel 1.3 — Konvensi penulisan dan penamaan
+[P160|Heading 2] 1.7  Batasan dan Asumsi Penyusunan
+[P161|Normal] Dokumen ini adalah baseline perencanaan yang juga berfungsi sebagai panduan pelaksanaan. Angka realisasi, misalnya jam aktual atau biaya aktual, belum tersedia pada saat baseline disusun dan harus diisi pada laporan mingguan. Oleh karena itu, contoh perhitungan dalam dokumen ini dimaksudkan untuk menunjukkan cara kerja, bukan menggantikan data aktual.
+[P162|Normal] Nama proyek menggunakan FashionStore sesuai Project Charter. Pada sebagian materi repositori, aplikasi disebut Ruang Mode atau Toko Online Fashion. Kedua nama merujuk pada produk yang sama; dokumen ini menggunakan FashionStore dan mencantumkan alias tersebut pada profil proyek agar tidak menimbulkan kebingungan.
+[P164|Kicker] BAB 2  ·  KONTEKS BISNIS, BASELINE, DAN TIM
+[P165|Heading 1] Bab 2  Profil Proyek FashionStore
+[P166|ProcessSubtitle] Profil, baseline, dan tim
+[P168|Normal] Sebelum membahas proses, pembaca perlu memahami apa yang dibangun, mengapa proyek ini penting, dan batas yang membuat perencanaan harus disiplin.
+[P169|Heading 2] 2.1  Identitas Proyek
+[P170|Normal] Identitas berikut menjadi rujukan tunggal untuk penulisan kode, penamaan artefak, dan penyusunan laporan. Angka pada tabel diambil dari Project Charter dan telah diselaraskan dengan struktur biaya pada dokumen ini.
+[P171|TableCaption] Tabel 2.1 — Identitas proyek FashionStore
+[P172|Heading 2] 2.2  Konteks Bisnis dan Masalah
+[P173|Normal] FashionStore tidak dibangun untuk menambah kanal digital yang sekadar terlihat modern. Aplikasi ini menjawab lima titik gesek operasional yang muncul ketika katalog, stok, pesanan, laporan, dan akses data dikelola secara terpisah.
+[P174|TableCaption] Tabel 2.2 — Masalah bisnis dan respons solusi
+[P175|Heading 2] 2.3  Tujuan, Sasaran, dan Kriteria Keberhasilan
+[P176|Normal] Tujuan proyek dinyatakan dalam hasil yang dapat diamati. Setiap sasaran memiliki indikator dan cara verifikasi agar tidak berhenti sebagai pernyataan normatif.
+[P177|TableCaption] Tabel 2.3 — Sasaran proyek dan kriteria keberhasilan
+[P178|Heading 2] 2.4  Deliverable
+[P179|Normal] Deliverable dikelompokkan menjadi produk, data, dokumentasi, dan materi presentasi. Setiap butir memiliki kriteria penerimaan yang dapat diperiksa pada akhir proyek.
+[P180|TableCaption] Tabel 2.4 — Deliverable dan kriteria penerimaan
+[P181|Heading 2] 2.5  Tim dan Tanggung Jawab
+[P182|Normal] Tim terdiri atas empat anggota dengan peran yang saling melengkapi. Pembagian jam bukan hanya angka anggaran; ia menjadi dasar alokasi kapasitas pada jadwal dan pengendalian biaya.
+[P183|TableCaption] Tabel 2.5 — Tim proyek dan alokasi kapasitas
+[P184|Heading 2] 2.6  Jadwal Makro
+[P185|Normal] Jadwal disusun dalam enam fase dengan dependency yang jelas. Fase backend dan frontend sengaja tumpang tindih pada Minggu 4–5, setelah kontrak data dan desain disepakati, agar tim tidak menunggu satu sama lain tanpa alasan.
+[P187|FigureCaption] Gambar 2.1 — Roadmap enam fase dan enam milestone proyek
+[P188|TableCaption] Tabel 2.6 — Jadwal makro dan milestone
+[P189|Heading 2] 2.7  Anggaran
+[P190|Normal] Anggaran Rp24.343.000 mencakup tenaga kerja, infrastruktur, tools, dan kontingensi 10%. Kontingensi tidak digunakan untuk memperluas lingkup; ia disisihkan untuk risiko yang telah diidentifikasi dan disetujui.
+[P192|FigureCaption] Gambar 2.2 — Komposisi anggaran FashionStore
+[P193|TableCaption] Tabel 2.7 — Rincian anggaran proyek
+[P194|Tiny] Jam ditampilkan hanya untuk komponen tenaga kerja. Infrastruktur, tools, dan kontingensi tidak memiliki alokasi jam terpisah.
+[P195|Heading 2] 2.8  Teknologi dan Arsitektur
+[P196|Normal] Arsitektur mengikuti pola MVC Laravel dengan Blade sebagai lapisan presentasi, controller dan service sebagai lapisan aplikasi, Eloquent sebagai lapisan data, serta PhpSpreadsheet untuk pelaporan. Pemisahan ini memudahkan pengujian dan pembagian kerja antara backend dan frontend.
+[P197|TableCaption] Tabel 2.8 — Teknologi dan perannya
+[P198|Heading 2] 2.9  Asumsi dan Batasan
+[P199|Normal] Asumsi dan batasan dicatat karena keduanya memengaruhi keputusan. Jika asumsi berubah, tim tidak boleh diam-diam mengubah rencana; perubahan harus dinilai melalui proses 1.5.
+[P200|TableCaption] Tabel 2.9 — Asumsi dan batasan proyek
+[P201|Heading 2] 2.10  Faktor Keberhasilan
+[P202|Normal] Faktor keberhasilan berikut menjadi dasar penilaian phase gate dan laporan mingguan. Setiap faktor memiliki baseline, target, dan pemilik sehingga tidak menunggu evaluasi akhir.
+[P203|TableCaption] Tabel 2.10 — Faktor keberhasilan dan pemiliknya
+[P205|Kicker] BAB 3  ·  KERANGKA, MATRIKS, DAN TAILORING
+[P206|Heading 1] Bab 3  Kerangka 47 Proses PMBOK
+[P207|ProcessSubtitle] Framework, matrix, and tailoring
+[P209|Normal] PMBOK menyediakan bahasa bersama untuk menghubungkan pekerjaan teknis dengan tata kelola proyek. Bab ini menjelaskan kerangka yang dipakai, bagaimana 47 proses tersebar, dan cara menyesuaikannya dengan skala proyek.
+[P210|Heading 2] 3.1  Mengapa PMBOK Edisi Kelima
+[P211|Normal] Materi Tugas 4 menggunakan struktur 47 proses yang khas PMBOK Guide edisi kelima. Struktur ini dipilih karena tiga alasan: jumlahnya sesuai permintaan tugas, cakupan area pengetahuannya lengkap untuk proyek aplikasi, dan hubungan input–output–nya cukup eksplisit untuk dijadikan dasar artefak.
+[P212|Normal] PMBOK edisi yang lebih baru memang memperkenalkan pendekatan yang lebih adaptif, tetapi tugas meminta pemetaan 47 proses. Dokumen ini tetap menggunakan semangat adaptif melalui tailoring: proses dijalankan secara proporsional, bukan dijadikan upacara administratif.
+[P213|TableCaption] Tabel 3.1 — Alasan pemilihan kerangka 47 proses
+[P214|Heading 2] 3.2  Lima Kelompok Proses
+[P215|Normal] Kelompok proses menjelaskan kapan pekerjaan dilakukan, bukan siapa yang melakukannya. Satu proses dapat menghasilkan output yang dipakai oleh beberapa area pengetahuan. Distribusi 2–24–8–11–2 menunjukkan bahwa proyek ini berat pada perencanaan, tetapi tetap memiliki ruang pengendalian yang cukup.
+[P217|FigureCaption] Gambar 3.1 — Komposisi 47 proses menurut kelompok proses
+[P218|TableCaption] Tabel 3.2 — Kelompok proses dan output utamanya
+[P219|Heading 2] 3.3  Sepuluh Area Pengetahuan
+[P220|Normal] Area pengetahuan menjelaskan apa yang dikelola. Sepuluh area pada proyek ini tidak berdiri sendiri: requirement menjadi dasar WBS, WBS menjadi dasar jadwal dan biaya, risiko memengaruhi cadangan, dan stakeholder menentukan kriteria penerimaan.
+[P222|FigureCaption] Gambar 3.2 — Distribusi proses menurut area pengetahuan
+[P223|TableCaption] Tabel 3.3 — Area pengetahuan dan fokusnya
+[P225|Kicker] MATRIKS PMBOK
+[P226|Heading 2] 3.4  Matriks 47 Proses
+[P227|ProcessSubtitle] Titik temu kelompok proses dan area pengetahuan
+[P228|Normal] Matriks berikut menunjukkan sebaran seluruh proses. Angka pada setiap sel adalah jumlah proses; total pada kolom dan baris harus tetap 47. Matriks ini membantu melihat di mana proyek paling padat dan area mana yang perlu dijaga agar tidak terlupakan.
+[P229|TableCaption] Tabel 3.4 — Matriks 5 kelompok proses × 10 area pengetahuan
+[P230|Tiny] Legenda: – berarti tidak ada proses; biru muda sampai biru tua menunjukkan kepadatan proses. Baris Pemantauan & Pengendalian mencakup proses 1.4, 1.5, 2.5, 2.6, 3.7, 4.4, 5.3, 7.3, 8.6, 9.3, dan 10.4.
+[P232|Heading 2] 3.5  Tailoring untuk Proyek Delapan Minggu
+[P233|Normal] Tailoring bukan mengurangi proses, melainkan menyesuaikan kedalaman artefak dengan risiko dan skala proyek. Tabel berikut menjelaskan delapan keputusan penyesuaian yang digunakan pada FashionStore.
+[P234|TableCaption] Tabel 3.5 — Tailoring proses untuk FashionStore
+[P235|Heading 2] 3.6  Sistem Artefak dan Register
+[P236|Normal] Satu proses baru bernilai jika output-nya dapat ditemukan kembali. Karena itu seluruh artefak diberi kode, pemilik, dan lokasi penyimpanan. Register utama berikut menjadi indeks induk; daftar lengkap terdapat pada Lampiran B.
+[P237|TableCaption] Tabel 3.6 — Register dan artefak utama
+[P238|Heading 2] 3.7  Cara Membaca Bab Proses
+[P239|Normal] Bab 4 sampai 13 menggunakan struktur yang sama agar pembaca dapat membandingkan proses. Setiap proses dimulai dengan nama resmi, terjemahan, metadata kelompok–area–PIC–waktu, lalu penjelasan mengapa proses itu ada.
+[P240|Normal] ▪  Input, Tools & Techniques, dan Output disajikan dalam satu tabel tiga kolom agar hubungan sebab-akibat terlihat.
+[P241|Normal] ▪  Bagian “Penerapan pada FashionStore” menjelaskan bagaimana proses dijalankan dengan orang, alat, dan konteks nyata.
+[P242|Normal] ▪  Kotak “Kriteria keberhasilan” memberi bukti yang harus ada sebelum proses dianggap selesai.
+[P243|Normal] ▪  Kode proses mengikuti area PMBOK (3.4); lacak ke Bab 14 dan Lampiran A.
+[P245|Kicker] BAB 4  ·  AREA PENGETAHUAN · INTEGRASI
+[P246|Heading 1] Bab 4  Manajemen Integrasi Proyek
+[P247|ProcessSubtitle] Integrasi  ·  6 proses
+[P249|Normal] 6 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian integrasi ke deliverable FashionStore.
+[P250|Normal] Manajemen Integrasi Proyek adalah fungsi yang menyatukan seluruh elemen proyek: tujuan, lingkup, jadwal, biaya, mutu, tim, komunikasi, risiko, pengadaan, dan pemangku kepentingan. Pada proyek FashionStore yang hanya berjalan 8 minggu, integrasi bukan pekerjaan administratif tambahan; integrasi adalah mekanisme agar empat orang dengan peran berbeda tetap bergerak pada baseline yang sama.
+[P251|Normal] Enam proses integrasi membentuk satu siklus: piagam disetujui, rencana terpadu disusun, pekerjaan diarahkan, kinerja dipantau, perubahan dikendalikan, lalu proyek ditutup. Dokumen ini menggunakan satu Project Management Plan (PMP), satu change log, satu issue log, dan satu ritme review mingguan agar integrasi tetap ringan namun dapat diaudit.
+[P252|TableCaption] Tabel 4.1 — Peta 6 proses Manajemen Integrasi Proyek
+[P253|Heading 2] 1.1   Develop Project Charter
+[P254|ProcessSubtitle] Mengembangkan Piagam Proyek
+[P255|Normal] Menetapkan dasar formal proyek FashionStore: tujuan, lingkup tingkat tinggi, batasan, anggaran, jadwal, pemangku kepentingan awal, dan kewenangan ketua tim. Piagam menjadi sumber acuan tunggal sebelum analisis dan desain dimulai.
+[P256|TableCaption] Tabel 4.2 — Input, tools & techniques, dan output proses 1.1
+[P257|SectionHead] Penerapan pada FashionStore
+[P258|Normal] Kick-off dilakukan pada Minggu 1 dengan agenda: konfirmasi masalah bisnis, penetapan ruang lingkup MVP, pembagian peran, dan penyepakatan ritme kerja. Piagam v1.0 bertanggal 31 Oktober 2026 disusun bersamaan dengan Project Charter yang sudah ada di repositori, lalu direview oleh seluruh anggota. Dosen pengampu berperan sebagai sponsor akademik yang menyetujui baseline dan menjadi jalur eskalasi tertinggi.
+[P259|Normal] Piagam tidak berhenti sebagai dokumen seremonial. Setiap phase gate dan setiap change request merujuk kembali ke tujuan, kriteria sukses, serta batasan yang tercantum di dalamnya. Contohnya, permintaan menambahkan payment gateway nyata ditolak bukan karena tim tidak mampu, tetapi karena bertentangan dengan batasan “pembayaran simulasi” dan akan mengganggu jadwal 8 minggu.
+[P261|Heading 2] 1.2   Develop Project Management Plan
+[P262|ProcessSubtitle] Mengembangkan Rencana Manajemen Proyek
+[P263|Normal] Mengintegrasikan seluruh rencana turunan menjadi satu Project Management Plan (PMP) yang konsisten, termasuk tiga baseline utama: lingkup, jadwal, dan biaya. PMP menjadi “peta jalan” tunggal bagi tim FashionStore.
+[P264|TableCaption] Tabel 4.3 — Input, tools & techniques, dan output proses 1.2
+[P265|SectionHead] Penerapan pada FashionStore
+[P266|Normal] PMP disusun bertahap mengikuti rolling wave: rencana lingkup, jadwal, dan biaya diselesaikan pada Minggu 1–2; rencana mutu, risiko, dan pengadaan diperdalam sebelum eksekusi modul terkait. Dokumen yang Anda baca ini berfungsi sebagai narasi integratif PMP, sedangkan detail operasional tersimpan dalam artefak turunan di Google Drive dan repositori GitHub.
+[P267|Normal] Konsistensi diuji melalui “baseline walkthrough” pada akhir Minggu 2. Tim memeriksa apakah setiap fitur di requirements documentation memiliki work package di WBS, estimasi jam di jadwal, biaya di anggaran, test case di rencana mutu, dan risiko terkait. Temuan walkthrough dicatat sebagai action item, bukan dibiarkan menjadi asumsi.
+[P269|Heading 2] 1.3   Direct and Manage Project Work
+[P270|ProcessSubtitle] Mengarahkan dan Mengelola Pekerjaan Proyek
+[P271|Normal] Mengubah rencana menjadi deliverable nyata: kode Laravel, antarmuka Blade, basis data, laporan Excel, dokumentasi, dan build produksi. Proses ini juga mengelola perubahan yang disetujui, issue harian, dan koordinasi tim.
+[P272|TableCaption] Tabel 4.4 — Input, tools & techniques, dan output proses 1.3
+[P273|SectionHead] Penerapan pada FashionStore
+[P274|Normal] Eksekusi dijalankan dalam irama increment mingguan. Minggu 3 fokus pada fondasi Laravel, autentikasi, role middleware, migrasi, dan model; Minggu 4–5 membangun katalog, keranjang, checkout, panel admin, dan laporan secara paralel antara backend dan frontend; Minggu 6–7 digunakan untuk pengujian dan perbaikan. Setiap increment harus melewati definition of done: kode ter-review, test kritis lulus, dan dapat didemokan.
+[P275|Normal] Ketua tim mengelola work in progress agar tidak melebihi kapasitas. GitHub Issues diberi label prioritas P0/P1/P2, estimasi jam, PIC, dan milestone. Pekerjaan P0 (auth, katalog, checkout, stok, laporan) didahulukan; P2 (misalnya penyempurnaan animasi) ditunda bila kapasitas menipis. Perubahan yang disetujui dimasukkan ke backlog dan tidak langsung dieksekusi tanpa analisis dampak.
+[P277|Heading 2] 1.4   Monitor and Control Project Work
+[P278|ProcessSubtitle] Memantau dan Mengendalikan Pekerjaan Proyek
+[P279|Normal] Mengukur kinerja aktual terhadap baseline, mendeteksi penyimpangan lebih awal, dan memutuskan tindakan korektif. Proses ini menjadi “dashboard” proyek yang menyatukan status jadwal, biaya, mutu, risiko, dan stakeholder.
+[P280|TableCaption] Tabel 4.5 — Input, tools & techniques, dan output proses 1.4
+[P281|SectionHead] Penerapan pada FashionStore
+[P282|Normal] Setiap Senin, tim menghitung PV berdasarkan rencana jam mingguan, EV berdasarkan persentase work package yang benar-benar selesai, dan AC dari timesheet. Contoh: bila 60% pekerjaan Minggu 4 selesai tetapi 75% jam sudah terpakai, SPI/CPI di bawah 1,0 menjadi sinyal untuk mengurangi work in progress atau menambah fokus pada critical path. Angka ini dibahas bersama risiko dan mutu, bukan hanya sebagai laporan administratif.
+[P283|Normal] Ambang batas ditetapkan sejak awal: SPI atau CPI <0,95 selama dua minggu berturut-turut memicu rapat korektif; milestone berisiko terlambat >2 hari memicu analisis what-if dan opsi pemulihan. Setiap penyimpangan harus memiliki penjelasan, dampak, tindakan, PIC, dan tenggat. Keputusan penting dicatat di REG-03 agar tidak hilang dalam percakapan chat.
+[P285|Heading 2] 1.5   Perform Integrated Change Control
+[P286|ProcessSubtitle] Melaksanakan Pengendalian Perubahan Terintegrasi
+[P287|Normal] Mengelola seluruh perubahan lingkup, jadwal, biaya, mutu, dan risiko melalui satu jalur keputusan. Tujuannya bukan menolak perubahan, tetapi memastikan setiap perubahan memiliki alasan, dampak yang dianalisis, dan persetujuan yang sah.
+[P288|TableCaption] Tabel 4.6 — Input, tools & techniques, dan output proses 1.5
+[P289|SectionHead] Penerapan pada FashionStore
+[P290|Normal] Semua perubahan harus melewati formulir change request yang memuat deskripsi, alasan, dampak, opsi, dan rekomendasi. Perubahan kecil (≤4 jam, tidak mengubah baseline) dapat disetujui ketua tim; perubahan >4 jam atau berdampak >5% pada jadwal/biaya harus melalui dosen. Contoh perubahan kecil: menambah validasi nomor HP. Contoh perubahan besar: mengganti SQLite dengan MySQL produksi atau menambah integrasi payment gateway.
+[P291|Normal] Setelah scope freeze akhir Minggu 2, permintaan baru tidak langsung dikerjakan. Permintaan dicatat di backlog, dianalisis, lalu diputuskan pada review mingguan. Untuk perubahan darurat (misalnya bug kritis saat UAT), perbaikan boleh dilakukan lebih dulu, tetapi change request retroaktif wajib dibuat dalam 2 hari kerja. Setiap keputusan dikomunikasikan melalui weekly report agar tidak ada pihak yang merasa perubahan “diam-diam”.
+[P293|Heading 2] 1.6   Close Project or Phase
+[P294|ProcessSubtitle] Menutup Proyek atau Fase
+[P295|Normal] Menyelesaikan seluruh aktivitas proyek secara formal: menerima deliverable, menutup kontrak, mengarsipkan dokumen, merekam pembelajaran, dan menyerahkan hasil kepada pemilik proyek/dosen.
+[P296|TableCaption] Tabel 4.7 — Input, tools & techniques, dan output proses 1.6
+[P297|SectionHead] Penerapan pada FashionStore
+[P298|Normal] Penutupan dilakukan bertahap pada Minggu 8: pembekuan kode, build produksi, deployment, seeding data demo, UAT final, lalu demo kepada dosen. Sebelum sign-off, Zalfa memeriksa closure checklist: seluruh deliverable ada, dokumentasi README dapat diikuti, laporan Excel terbuka, akun demo berfungsi, dan tidak ada defect kritis terbuka. Ketua tim menutup kontrak domain/VPS serta memastikan layanan tetap aktif sampai presentasi.
+[P299|Normal] Lessons learned tidak ditulis sebagai formalitas. Tim merekam apa yang berhasil (misalnya parallel frontend-backend menghemat waktu), apa yang tidak berhasil (misalnya estimasi checkout terlalu optimistis), dan rekomendasi untuk proyek berikutnya. Repositori diberi tag rilis v1.0, basis data dibackup, dan seluruh dokumen diarsipkan di folder proyek. Penutupan diakhiri dengan demo 10–15 menit dan penyerahan dokumen kepada dosen.
+[P302|Kicker] BAB 5  ·  AREA PENGETAHUAN · LINGKUP
+[P303|Heading 1] Bab 5  Manajemen Lingkup Proyek
+[P304|ProcessSubtitle] Lingkup  ·  6 proses
+[P306|Normal] 6 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian lingkup ke deliverable FashionStore.
+[P307|Normal] Lingkup adalah batas antara apa yang akan dan tidak akan dikerjakan. Pada proyek akademik, risiko terbesar bukan kekurangan ide, melainkan ide yang terus bertambah setelah jadwal dan anggaran disetujui. Manajemen lingkup menjaga FashionStore tetap fokus pada MVP yang dapat diuji dan didemokan dalam 8 minggu.
+[P308|Normal] Enam proses lingkup bekerja sebagai rantai: rencanakan cara mengelola lingkup, kumpulkan kebutuhan, definisikan batas, pecah menjadi WBS, validasi hasil bersama pengguna, lalu kendalikan penyimpangan. Setiap fitur harus dapat dilacak dari kebutuhan → WBS → kode → test → UAT.
+[P309|TableCaption] Tabel 5.1 — Peta 6 proses Manajemen Lingkup Proyek
+[P310|Heading 2] 2.1   Plan Scope Management
+[P311|ProcessSubtitle] Merencanakan Manajemen Lingkup
+[P312|Normal] Menetapkan bagaimana kebutuhan akan dikumpulkan, dianalisis, diprioritaskan, didokumentasikan, divalidasi, dan dikendalikan. Rencana ini mencegah tim mengumpulkan kebutuhan tanpa aturan prioritas.
+[P313|TableCaption] Tabel 5.2 — Input, tools & techniques, dan output proses 2.1
+[P314|SectionHead] Penerapan pada FashionStore
+[P315|Normal] Rencana lingkup menetapkan enam kategori kebutuhan: katalog, transaksi, operasional admin, laporan, keamanan, dan dokumentasi. Setiap kategori memiliki kriteria penerimaan yang dapat diuji. Prioritas menggunakan MoSCoW: Must-have untuk alur belanja inti dan keamanan; Should-have untuk kenyamanan admin; Could-have untuk penyempurnaan UI; Won’t-have untuk fitur di luar batas akademik.
+[P316|Normal] Proses perubahan disepakati sejak awal: setelah scope freeze, permintaan baru masuk ke backlog dan harus melalui Proses 1.5. Aji bertanggung jawab menjaga RTM tetap mutakhir, sedangkan Zalfa memastikan setiap requirement memiliki test case. Rencana ini juga menetapkan bahwa “selesai” berarti kode terintegrasi, test kritis lulus, dan dapat didemokan—bukan sekadar “sudah dibuat”.
+[P318|Heading 2] 2.2   Collect Requirements
+[P319|ProcessSubtitle] Mengumpulkan Persyaratan
+[P320|Normal] Mengumpulkan kebutuhan fungsional dan nonfungsional dari dosen, admin toko, pelanggan, dan analisis proses bisnis. Hasilnya menjadi dasar lingkup, WBS, desain, dan pengujian.
+[P321|TableCaption] Tabel 5.3 — Input, tools & techniques, dan output proses 2.2
+[P322|SectionHead] Penerapan pada FashionStore
+[P323|Normal] Kebutuhan pelanggan difokuskan pada perjalanan belanja: menemukan produk, memahami varian, memasukkan ke keranjang, checkout, membayar, dan melacak pesanan. Kebutuhan admin difokuskan pada pengelolaan master data, pemrosesan pesanan, otomasi stok, dan laporan. Setiap user story dilengkapi acceptance criteria, misalnya “pengguna hanya dapat melihat pesanannya sendiri; akses pesanan orang lain menghasilkan 403”.
+[P324|Normal] Kebutuhan nonfungsional tidak diabaikan. Tim menetapkan target: halaman utama dan katalog dapat dimuat wajar pada koneksi 10 Mbps, antarmuka responsif pada viewport desktop dan mobile, kompatibel dengan Chrome/Firefox/Edge, serta laporan Excel harus dapat dibuka tanpa error. Kebutuhan yang tidak masuk MVP dicatat di backlog, bukan dihapus, agar keputusan tetap transparan.
+[P326|Heading 2] 2.3   Define Scope
+[P327|ProcessSubtitle] Menentukan Ruang Lingkup
+[P328|Normal] Mengubah daftar kebutuhan menjadi batas proyek yang jelas: apa yang termasuk, apa yang tidak termasuk, kriteria penerimaan, asumsi, dan batasan. Scope statement menjadi kontrak internal tim.
+[P329|TableCaption] Tabel 5.4 — Input, tools & techniques, dan output proses 2.3
+[P330|SectionHead] Penerapan pada FashionStore
+[P331|Normal] In-scope mencakup storefront pelanggan (registrasi, login, katalog, detail varian, keranjang session, checkout, tiga metode pembayaran simulasi, riwayat, profil, ganti password), panel admin (dashboard, CRUD kategori/produk/pelanggan/pesanan, pesanan manual, otomasi stok, update status, laporan, ekspor Excel), keamanan role/ownership, dokumentasi UML, README, dan materi demo. Out-of-scope mencakup payment gateway nyata, API kurir/tracking resi, notifikasi email/SMS/WhatsApp, aplikasi mobile native, marketplace multi-vendor, voucher/loyalty/wishlist/review/live chat, analitik lanjutan, audit keamanan produksi, dan integrasi ERP/pajak.
+[P332|Normal] Batas “simulasi pembayaran” dijelaskan secara eksplisit agar tidak menimbulkan ekspektasi salah. Transfer bank dan e-wallet menghasilkan status paid secara otomatis untuk kebutuhan demo; COD tetap unpaid sampai admin mengubah status. Keputusan ini menjaga proyek tetap etis (tidak memproses uang nyata), aman (tidak menyimpan data kartu/rekening), dan realistis dalam 8 minggu.
+[P334|Heading 2] 2.4   Create WBS
+[P335|ProcessSubtitle] Membuat WBS
+[P336|Normal] Menguraikan lingkup menjadi work package yang dapat dikelola, diestimasi, dijadwalkan, dan dipertanggungjawabkan. WBS menjadi tulang punggung jadwal, biaya, dan pengendalian.
+[P337|TableCaption] Tabel 5.5 — Input, tools & techniques, dan output proses 2.4
+[P338|SectionHead] Penerapan pada FashionStore
+[P339|Normal] WBS FashionStore disusun dua level. Level 1: A. Analisis & Perencanaan (40 jam), B. Desain Sistem & UI/UX (60 jam), C. Pengembangan Backend & Database (140 jam), D. Pengembangan Frontend (100 jam), E. Pengujian & Perbaikan (50 jam), F. Deployment & Dokumentasi (30 jam). Level 2 memecah setiap fase menjadi work package, misalnya 3.3 Keranjang & Checkout (35 jam) dan 3.5 Laporan & Ekspor Excel (20 jam).
+[P340|Normal] Setiap work package memiliki satu akuntabel utama meskipun dikerjakan bersama. Contoh: 3.2 Modul Katalog & Produk dipegang Aji/Hafiz, 4.1 Storefront UI dipegang Rahmat, 5.2 UAT & Bug Fixing dipegang Zalfa. WBS dictionary mencegah pekerjaan “liar” di luar daftar; jika ada aktivitas yang tidak bisa ditempatkan di WBS, aktivitas itu harus ditinjau sebagai perubahan lingkup.
+[P342|FigureCaption] Gambar 5.1 — Struktur WBS FashionStore sampai level work package
+[P344|Heading 2] 2.5   Validate Scope
+[P345|ProcessSubtitle] Memvalidasi Lingkup
+[P346|Normal] Memperoleh penerimaan formal atas deliverable yang telah diverifikasi. Validasi berbeda dari kontrol kualitas: kontrol kualitas memeriksa kebenaran produk, validasi memastikan produk diterima oleh pengguna.
+[P347|TableCaption] Tabel 5.6 — Input, tools & techniques, dan output proses 2.5
+[P348|SectionHead] Penerapan pada FashionStore
+[P349|Normal] UAT dijalankan pada Minggu 6–7 dengan dua kelompok skenario: pelanggan (registrasi, login, cari produk, pilih varian, keranjang, checkout transfer/e-wallet/COD, riwayat, keamanan pesanan) dan admin (login, CRUD, pesanan manual, update status, pengembalian stok, laporan, ekspor Excel). Setiap skenario memiliki expected result dan data uji. Target kelulusan skenario kritis ≥95%; defect kritis harus nol sebelum sign-off.
+[P350|Normal] Validasi tidak hanya mengecek tampilan. Zalfa merekonsiliasi angka laporan dengan basis data, memeriksa pengembalian stok saat pembatalan, dan menguji akses 403 terhadap pesanan milik pengguna lain. Dosen dan representasi admin toko menandatangani berita acara UAT. Jika ada fitur yang belum diterima, fitur tersebut dicatat sebagai open item dengan PIC dan tenggat, bukan langsung dianggap selesai.
+[P352|Heading 2] 2.6   Control Scope
+[P353|ProcessSubtitle] Mengendalikan Lingkup
+[P354|Normal] Memantau apakah pekerjaan yang dilakukan masih sesuai baseline lingkup, mendeteksi scope creep, dan mengelola perubahan melalui jalur yang sah.
+[P355|TableCaption] Tabel 5.7 — Input, tools & techniques, dan output proses 2.6
+[P356|SectionHead] Penerapan pada FashionStore
+[P357|Normal] Setiap Jumat, Aji membandingkan daftar issue yang selesai dengan scope baseline. Jika ada fitur yang dikerjakan tetapi tidak ada di WBS, fitur itu ditandai sebagai “unplanned work” dan harus dijelaskan. Sebaliknya, fitur yang seharusnya selesai tetapi belum ada diperiksa dampaknya terhadap milestone. Audit ini mencegah pekerjaan “kecil-kecil” yang secara kumulatif menghabiskan buffer.
+[P358|Normal] Permintaan baru dari dosen atau admin toko dicatat di backlog dan dinilai dengan skala dampak. Contoh: permintaan menambahkan filter laporan per kategori bisa masuk sebagai Should-have jika tidak mengubah skema; permintaan integrasi kurir tetap out-of-scope. Keputusan disampaikan kepada peminta melalui weekly report atau pesan langsung, sehingga ekspektasi tetap terkelola.
+[P361|Kicker] BAB 6  ·  AREA PENGETAHUAN · WAKTU
+[P362|Heading 1] Bab 6  Manajemen Waktu Proyek
+[P363|ProcessSubtitle] Waktu  ·  7 proses
+[P365|Normal] 7 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian waktu ke deliverable FashionStore.
+[P366|Normal] Manajemen waktu menentukan apakah 420 jam-orang dapat diubah menjadi produk yang siap didemokan dalam 8 minggu. Dengan empat anggota, rata-rata 13 jam per orang per minggu, jadwal tidak boleh disusun sebagai daftar keinginan; jadwal harus realistis, memiliki critical path, dan menyediakan buffer.
+[P367|Normal] Tujuh proses waktu membentuk alur dari kebijakan penjadwalan, definisi aktivitas, urutan, estimasi sumber daya dan durasi, penyusunan baseline, hingga pengendalian. FashionStore menggunakan rolling wave: rencana Minggu 1–2 rinci, Minggu 3–8 cukup pada level work package dan diperdalam menjelang eksekusi.
+[P368|TableCaption] Tabel 6.1 — Peta 7 proses Manajemen Waktu Proyek
+[P369|Heading 2] 3.1   Plan Schedule Management
+[P370|ProcessSubtitle] Merencanakan Manajemen Jadwal
+[P371|Normal] Menetapkan kebijakan, metode, tools, dan aturan pengendalian jadwal. Rencana ini menjawab pertanyaan: bagaimana aktivitas dipecah, diurutkan, diestimasi, dijadwalkan, dan dikendalikan selama 8 minggu.
+[P372|TableCaption] Tabel 6.2 — Input, tools & techniques, dan output proses 3.1
+[P373|SectionHead] Penerapan pada FashionStore
+[P374|Normal] Rencana jadwal menetapkan satuan jam untuk estimasi dan minggu untuk pelaporan. Setiap work package dipecah menjadi aktivitas berdurasi ≤40 jam agar progres dapat diukur mingguan. Tim menggunakan CPM untuk mengidentifikasi jalur kritis dan menyediakan buffer 3 hari kerja pada Minggu 7 untuk bug fixing serta penyesuaian feedback.
+[P375|Normal] Aturan pengendalian disepakati: setiap Senin jadwal dibandingkan dengan realisasi; milestone yang berisiko terlambat >2 hari dibahas dalam rapat korektif; perubahan durasi >10% harus melalui change control. Rencana juga menetapkan bahwa frontend dan backend dapat berjalan paralel pada Minggu 4–5, tetapi integrasi data tetap menunggu kontrak API/model yang disepakati.
+[P377|Heading 2] 3.2   Define Activities
+[P378|ProcessSubtitle] Menentukan Aktivitas
+[P379|Normal] Memecah work package menjadi aktivitas yang cukup kecil untuk diestimasi, dijadwalkan, dan dipantau. Aktivitas menjadi unit dasar progres mingguan.
+[P380|TableCaption] Tabel 6.3 — Input, tools & techniques, dan output proses 3.2
+[P381|SectionHead] Penerapan pada FashionStore
+[P382|Normal] 18 work package dipecah menjadi sekitar 54 aktivitas. Contoh: 3.3 Keranjang & Checkout dipecah menjadi desain session cart, implementasi add/update/remove, validasi stok, halaman checkout, ongkir, tiga metode pembayaran, pembuatan order, dan pengujian alur. Setiap aktivitas diberi ID (misalnya C3.3.4) dan estimasi jam; aktivitas >40 jam dipecah lagi agar tidak menjadi “black box”.
+[P383|Normal] Milestone ditetapkan: M1 Charter & requirements baseline (akhir Minggu 1), M2 desain dan tiga baseline (akhir Minggu 2), M3 fondasi backend & auth (akhir Minggu 3), M4 storefront + admin core (akhir Minggu 5), M5 UAT & rekonsiliasi (akhir Minggu 7), M6 release v1.0 & closure (akhir Minggu 8). Milestone bukan tanggal kosong; masing-masing memiliki kriteria selesai.
+[P385|Heading 2] 3.3   Sequence Activities
+[P386|ProcessSubtitle] Mengurutkan Aktivitas
+[P387|Normal] Menentukan urutan logis aktivitas dan dependency, lalu mengidentifikasi jalur kritis. Urutan yang salah dapat membuat tim menunggu atau mengerjakan hal yang belum siap.
+[P388|TableCaption] Tabel 6.4 — Input, tools & techniques, dan output proses 3.3
+[P389|SectionHead] Penerapan pada FashionStore
+[P390|Normal] Urutan utama mengikuti ketergantungan data: desain ERD dan model harus selesai sebelum katalog, keranjang, checkout, dan laporan. Checkout bergantung pada katalog, keranjang, dan aturan stok. Laporan bergantung pada order dan status pembayaran. UAT bergantung pada integrasi storefront-admin dan data demo yang valid. Deployment bergantung pada UAT sign-off dan build produksi.
+[P391|Normal] Frontend tidak menunggu seluruh backend selesai. Setelah desain UI dan kontrak data disepakati, Rahmat dapat membangun halaman katalog, detail, keranjang, dan admin UI dengan data dummy, lalu mengintegrasikan API/controller pada akhir Minggu 5. Dependency ini dicatat sebagai start-to-start dengan lag, bukan asumsi informal. Jika kontrak data berubah, dampaknya dianalisis melalui change control.
+[P393|Heading 2] 3.4   Estimate Activity Resources
+[P394|ProcessSubtitle] Memperkirakan Sumber Daya Aktivitas
+[P395|Normal] Menentukan jenis dan jumlah sumber daya yang dibutuhkan setiap aktivitas: orang, perangkat, perangkat lunak, dan infrastruktur. Estimasi ini memastikan jadwal tidak mengasumsikan kapasitas yang tidak ada.
+[P396|TableCaption] Tabel 6.5 — Input, tools & techniques, dan output proses 3.4
+[P397|SectionHead] Penerapan pada FashionStore
+[P398|Normal] Alokasi sumber daya manusia mengikuti Project Charter: Hafiz 130 jam (koordinasi, backend, integrasi), Aji 110 jam (analisis, database, laporan), Rahmat 100 jam (UI/UX, frontend), Zalfa 80 jam (QA, dokumentasi, deployment). Setiap anggota menyediakan rata-rata 13 jam/minggu; jam ini tidak boleh dianggap 40 jam/minggu seperti tim penuh waktu.
+[P399|Normal] Perangkat dan software menggunakan milik pribadi serta open source: laptop 4 unit, smartphone 2 unit untuk uji responsif, internet 4 koneksi, VS Code, draw.io, Git/GitHub, Composer/NPM. Infrastruktur berbayar adalah domain, VPS, cloud backup, dan kuota internet. Tidak ada rencana merekrut developer eksternal; jika kapasitas kurang, solusinya adalah mengurangi lingkup P2 atau memakai buffer, bukan menambah orang tanpa onboarding.
+[P401|Heading 2] 3.5   Estimate Activity Durations
+[P402|ProcessSubtitle] Memperkirakan Durasi Aktivitas
+[P403|Normal] Mengestimasi waktu yang dibutuhkan setiap aktivitas berdasarkan resource, produktivitas, dan tingkat ketidakpastian. Estimasi bukan tebakan tunggal; estimasi memiliki basis dan rentang.
+[P404|TableCaption] Tabel 6.6 — Input, tools & techniques, dan output proses 3.5
+[P405|SectionHead] Penerapan pada FashionStore
+[P406|Normal] Aktivitas berisiko diestimasi dengan three-point. Contoh checkout: optimistis 30 jam, most likely 35 jam, pesimistis 45 jam; laporan Excel: 15/20/28 jam; UAT: 20/30/40 jam. Nilai PERT dihitung untuk memperoleh estimasi yang lebih realistis, lalu disesuaikan dengan kapasitas mingguan. Estimasi tidak memakai asumsi “kalau tidak ada bug”; risiko bug sudah dialokasikan melalui buffer dan contingency.
+[P407|Normal] Total estimasi 420 jam mencakup analisis 40, desain 60, backend 140, frontend 100, pengujian 50, dan deployment/dokumentasi 30. Buffer 3 hari ditempatkan pada Minggu 7, bukan disebar tersembunyi di setiap aktivitas. Jika estimasi aktivitas berubah >10%, perubahan dicatat dan dianalisis melalui Proses 1.5 agar baseline tetap terkendali.
+[P409|Heading 2] 3.6   Develop Schedule
+[P410|ProcessSubtitle] Menyusun Jadwal
+[P411|Normal] Menggabungkan aktivitas, durasi, resource, dan dependency menjadi schedule baseline yang dapat dieksekusi. Jadwal ini menjadi acuan pengukuran progres dan milestone.
+[P412|TableCaption] Tabel 6.7 — Input, tools & techniques, dan output proses 3.6
+[P413|SectionHead] Penerapan pada FashionStore
+[P414|Normal] Jadwal baseline disusun per minggu: W1 inisiasi & analisis, W2 desain & baseline, W3 fondasi backend, W4–W5 build storefront/admin, W6–W7 testing & stabilization, W8 deployment & closure. Frontend berjalan paralel pada W4–W5 dengan kontrak data yang disepakati; integration checkpoint dilakukan setiap akhir minggu. Buffer 3 hari berada di W7 dan hanya boleh dipakai untuk bug fixing atau feedback kritis.
+[P415|Normal] Jadwal dipetakan ke GitHub milestones agar status dapat dilihat real-time. Setiap issue memiliki milestone dan due date. Kalender tim mempertimbangkan hari libur, ujian lain, dan kegiatan kampus. Jika ada anggota yang tidak tersedia, beban dialihkan berdasarkan cross-training, bukan dibiarkan menumpuk pada satu orang. Baseline disetujui pada akhir Minggu 2 dan menjadi acuan SPI.
+[P417|Heading 2] 3.7   Control Schedule
+[P418|ProcessSubtitle] Mengendalikan Jadwal
+[P419|Normal] Memantau progres terhadap schedule baseline, memperkirakan dampak keterlambatan, dan mengambil tindakan pemulihan. Pengendalian jadwal harus terjadi sebelum keterlambatan menjadi krisis.
+[P420|TableCaption] Tabel 6.8 — Input, tools & techniques, dan output proses 3.7
+[P421|SectionHead] Penerapan pada FashionStore
+[P422|Normal] Setiap Senin, Hafiz membandingkan progres aktual dengan baseline. SPI dihitung dari EV/PV; jika SPI <0,95 selama dua minggu, tim melakukan rapat korektif. Opsi pemulihan diurutkan berdasarkan dampak: memindahkan anggota dari tugas P2, pair programming pada modul kritis, menunda fitur Should-have, atau memakai buffer W7. Crashing hanya dipakai jika tidak menambah risiko kualitas.
+[P423|Normal] Contoh: pada Minggu 5, integrasi checkout terlambat 2 hari karena bug stok. Tim memindahkan Rahmat sementara ke perbaikan UI checkout, menunda penyempurnaan animasi, dan memakai 1 hari buffer. Keterlambatan tidak dibiarkan menjadi “utang” yang menekan UAT. Setiap tindakan pemulihan dicatat di weekly report dan decision log agar dapat dievaluasi.
+[P426|Kicker] BAB 7  ·  AREA PENGETAHUAN · BIAYA
+[P427|Heading 1] Bab 7  Manajemen Biaya Proyek
+[P428|ProcessSubtitle] Biaya  ·  4 proses
+[P430|Normal] 4 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian biaya ke deliverable FashionStore.
+[P431|Normal] Anggaran FashionStore sebesar Rp24.343.000 sebagian besar berupa nilai jam kerja tim (Rp21.000.000), bukan pembelian barang. Karena itu, pengendalian biaya pada proyek ini terutama berarti mengendalikan jam aktual terhadap estimasi, bukan sekadar memantau pengeluaran tunai.
+[P432|Normal] Empat proses biaya memastikan estimasi disusun bottom-up, anggaran ditetapkan sebagai baseline, dan realisasi dipantau dengan earned value. Kontingensi 10% (Rp2.213.000) bukan “uang bebas”; penggunaannya harus terkait risiko yang disetujui dan dicatat.
+[P433|TableCaption] Tabel 7.1 — Peta 4 proses Manajemen Biaya Proyek
+[P434|Heading 2] 4.1   Plan Cost Management
+[P435|ProcessSubtitle] Merencanakan Manajemen Biaya
+[P436|Normal] Menetapkan cara biaya diestimasi, dianggarkan, dipantau, dan dikendalikan. Rencana ini menyepakati satuan, tingkat akurasi, ambang batas, dan aturan penggunaan kontingensi.
+[P437|TableCaption] Tabel 7.2 — Input, tools & techniques, dan output proses 4.1
+[P438|SectionHead] Penerapan pada FashionStore
+[P439|Normal] Rencana biaya menetapkan bahwa seluruh biaya dinyatakan dalam Rupiah dan dihitung dari jam kerja × Rp50.000. Biaya infrastruktur dianggarkan terpisah untuk domain, VPS, cloud backup, dan kuota internet. Tidak ada biaya lisensi software karena seluruh tools utama open source. Tingkat akurasi estimasi awal adalah ±10%, sesuai karakter proyek akademik yang lingkupnya relatif stabil setelah Minggu 2.
+[P440|Normal] Kontingensi 10% hanya dapat digunakan untuk risiko yang tercatat di risk register atau perubahan yang disetujui. Ketua tim mengajukan penggunaan kontingensi dengan menjelaskan risiko, dampak, alternatif, dan sisa cadangan. Dosen pengampu menyetujui penggunaan yang mengubah baseline. Tanpa aturan ini, kontingensi mudah berubah menjadi “tambahan anggaran” untuk pekerjaan yang seharusnya masuk change control.
+[P442|Heading 2] 4.2   Estimate Costs
+[P443|ProcessSubtitle] Memperkirakan Biaya
+[P444|Normal] Mengestimasi biaya setiap aktivitas/work package secara bottom-up, termasuk tenaga kerja, infrastruktur, dan cadangan. Estimasi harus dapat dilacak ke WBS dan asumsi.
+[P445|TableCaption] Tabel 7.3 — Input, tools & techniques, dan output proses 4.2
+[P446|SectionHead] Penerapan pada FashionStore
+[P447|Normal] Biaya tenaga kerja dihitung dari 420 jam × Rp50.000 = Rp21.000.000, terdiri dari analisis Rp2.000.000, desain Rp3.000.000, backend Rp7.000.000, frontend Rp5.000.000, pengujian Rp2.500.000, dan deployment/dokumentasi Rp1.500.000. Biaya infrastruktur Rp1.130.000 mencakup domain Rp180.000, VPS Rp450.000, kuota internet Rp400.000, cloud backup Rp100.000, dan lisensi open source Rp0. Subtotal langsung Rp22.130.000, ditambah kontingensi 10% Rp2.213.000, menjadi Rp24.343.000.
+[P448|Normal] Setiap estimasi memiliki basis. Contoh: VPS 3 bulan × Rp150.000 = Rp450.000; domain 1 tahun Rp180.000; kuota 4 orang × Rp100.000 = Rp400.000. Untuk aktivitas berisiko seperti checkout dan laporan, estimasi three-point digunakan untuk menguji apakah cadangan cukup. Jika harga vendor berubah >10%, Aji memperbarui estimasi dan melaporkannya sebagai perubahan yang perlu disetujui.
+[P450|Heading 2] 4.3   Determine Budget
+[P451|ProcessSubtitle] Menentukan Anggaran
+[P452|Normal] Menggabungkan estimasi biaya menjadi cost baseline dan anggaran proyek yang disetujui. Anggaran menjadi batas pengeluaran dan dasar pengukuran kinerja biaya.
+[P453|TableCaption] Tabel 7.4 — Input, tools & techniques, dan output proses 4.3
+[P454|SectionHead] Penerapan pada FashionStore
+[P455|Normal] Cost baseline disusun per fase: analisis Rp2.000.000, desain Rp3.000.000, backend Rp7.000.000, frontend Rp5.000.000, pengujian Rp2.500.000, deployment/dokumentasi Rp1.500.000, dan infrastruktur Rp1.130.000. Kontingensi Rp2.213.000 disimpan di luar baseline sebagai cadangan, bukan dimasukkan ke salah satu work package. Dengan demikian, penggunaan cadangan selalu terlihat dan dapat dipertanggungjawabkan.
+[P456|Normal] Anggaran disetujui pada akhir Minggu 2 bersamaan dengan scope dan schedule baseline. Persetujuan mencakup total, komposisi, dan aturan perubahan. Jika ada pekerjaan tambahan, tim tidak boleh langsung “mengambil” dari kontingensi; pekerjaan tersebut harus melalui change control dengan analisis biaya. Review anggaran dilakukan pada akhir Minggu 4 (mid-project) dan Minggu 8 (final).
+[P458|Heading 2] 4.4   Control Cost
+[P459|ProcessSubtitle] Mengendalikan Biaya
+[P460|Normal] Memantau biaya aktual terhadap baseline, menghitung efisiensi (CPI), memperkirakan biaya akhir, dan mengendalikan penggunaan kontingensi.
+[P461|TableCaption] Tabel 7.5 — Input, tools & techniques, dan output proses 4.4
+[P462|SectionHead] Penerapan pada FashionStore
+[P463|Normal] Setiap minggu, Aji mengumpulkan jam aktual dari timesheet dan mengalikannya dengan Rp50.000. CPI dihitung dari EV/AC. Jika CPI <0,95, tim menganalisis penyebab: estimasi terlalu rendah, rework, atau lingkup bertambah. Contoh: bila 60% pekerjaan selesai tetapi 75% jam terpakai, CPI 0,80; tim harus mengurangi pekerjaan P2 atau menambah efisiensi, bukan menutup gap dengan kontingensi tanpa alasan.
+[P464|Normal] Pengeluaran infrastruktur dicatat terpisah: domain, VPS, cloud backup, dan kuota. Setiap invoice diverifikasi terhadap harga yang disetujui. Kontingensi hanya dipakai jika risiko yang diantisipasi benar-benar terjadi, misalnya VPS perlu upgrade karena demo tidak stabil. Penggunaan cadangan dicatat di contingency log dan dilaporkan pada review Minggu 4 dan Minggu 8. Proyek dinyatakan terkendali bila CPI ≥0,95 dan VAC tidak negatif.
+[P467|Kicker] BAB 8  ·  AREA PENGETAHUAN · MUTU
+[P468|Heading 1] Bab 8  Manajemen Mutu Proyek
+[P469|ProcessSubtitle] Mutu  ·  3 proses
+[P471|Normal] 3 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian mutu ke deliverable FashionStore.
+[P472|Normal] Mutu FashionStore bukan sekadar tampilan menarik. Mutu berarti pelanggan dapat menyelesaikan alur belanja tanpa hambatan, admin dapat mengelola data dengan benar, stok tetap akurat, laporan sesuai basis data, dan akses tidak sah ditolak. Kualitas harus dibangun ke dalam proses, bukan hanya diperiksa di akhir.
+[P473|Normal] Tiga proses mutu menetapkan standar dan metrik, menjamin proses dijalankan konsisten, lalu mengendalikan hasil melalui pengujian. Pendekatan ini menggabungkan feature test PHPUnit, code review, UAT, rekonsiliasi data, dan uji keamanan.
+[P474|TableCaption] Tabel 8.1 — Peta 3 proses Manajemen Mutu Proyek
+[P475|Heading 2] 5.1   Plan Quality Management
+[P476|ProcessSubtitle] Merencanakan Manajemen Mutu
+[P477|Normal] Menetapkan standar mutu, metrik, peran, dan aktivitas pengujian yang akan digunakan sepanjang proyek. Rencana mutu menghubungkan kebutuhan pengguna dengan cara pembuktiannya.
+[P478|TableCaption] Tabel 8.2 — Input, tools & techniques, dan output proses 5.1
+[P479|SectionHead] Penerapan pada FashionStore
+[P480|Normal] Rencana mutu menetapkan lima lapis pengujian: unit/feature test PHPUnit untuk logika kritis, code review untuk konsistensi dan keamanan, integration test untuk alur storefront-admin, UAT untuk validasi pengguna, dan smoke test setelah deployment. Setiap fitur Must-have memiliki minimal satu test case bahagia dan satu test case negatif. Contoh: checkout dengan stok habis, akses pesanan orang lain, dan pembatalan pesanan yang harus mengembalikan stok.
+[P481|Normal] Metrik mutu dibuat terukur. “Aplikasi bagus” bukan metrik; yang digunakan adalah “≥95% skenario UAT kritis lulus”, “0 defect kritis”, “100% angka laporan sama dengan query basis data”, “100% akses tanpa role admin ditolak”, dan “tidak ada overflow pada viewport 360 px dan 1440 px”. Setiap metrik memiliki cara pengukuran, PIC, dan waktu verifikasi.
+[P483|Heading 2] 5.2   Perform Quality Assurance
+[P484|ProcessSubtitle] Melaksanakan Penjaminan Mutu
+[P485|Normal] Memastikan proses kerja tim sesuai dengan rencana mutu dan standar yang disepakati. Quality assurance berfokus pada proses untuk mencegah defect, bukan hanya menemukan defect di akhir.
+[P486|TableCaption] Tabel 8.3 — Input, tools & techniques, dan output proses 5.2
+[P487|SectionHead] Penerapan pada FashionStore
+[P488|Normal] Setiap pull request harus melalui checklist: validasi input, otorisasi, penanganan error, konsistensi penamaan, dan test. Zalfa melakukan audit mingguan untuk memastikan tidak ada fitur yang dianggap selesai tanpa test atau review. Audit juga memeriksa apakah migrasi dan seeder idempoten, karena data demo yang tidak konsisten akan merusak UAT dan demo.
+[P489|Normal] Quality assurance tidak menunggu akhir proyek. Pada Minggu 3, tim menemukan bahwa beberapa controller mengulang logika stok; proses diperbaiki dengan memusatkan logika di service/model dan menambahkan test. Pada Minggu 5, audit UI menemukan inkonsistensi badge status; design system diperbarui. Temuan audit dicatat sebagai action item dengan PIC dan tenggat, lalu diverifikasi pada audit berikutnya.
+[P491|Heading 2] 5.3   Control Quality
+[P492|ProcessSubtitle] Mengendalikan Mutu
+[P493|Normal] Mengukur hasil kerja terhadap metrik mutu, memverifikasi deliverable, dan mencatat defect. Proses ini menghasilkan bukti bahwa produk memenuhi standar sebelum divalidasi oleh pengguna.
+[P494|TableCaption] Tabel 8.4 — Input, tools & techniques, dan output proses 5.3
+[P495|SectionHead] Penerapan pada FashionStore
+[P496|Normal] Pengujian difokuskan pada alur kritis: registrasi/login, katalog, detail varian, keranjang, checkout tiga metode, pembuatan order, pengurangan stok, pembatalan/pengembalian stok, update status, laporan per periode, ekspor Excel, dan kontrol akses. Setiap defect diberi severity: blocker (tidak bisa demo), critical (data salah/keamanan), major (fungsi terganggu), minor (tampilan). Blocker dan critical harus nol sebelum UAT sign-off.
+[P497|Normal] Rekonsiliasi data dilakukan dengan query langsung ke basis data. Contoh: total pendapatan laporan “Bulan Ini” dibandingkan dengan SUM(total) pesanan paid pada periode yang sama; stok produk sebelum dan sesudah pembatalan pesanan dibandingkan; jumlah item pada order_items dibandingkan dengan total order. Uji keamanan memastikan customer tidak dapat mengakses route admin dan tidak dapat melihat pesanan milik pengguna lain (403).
+[P500|Kicker] BAB 9  ·  AREA PENGETAHUAN · SDM
+[P501|Heading 1] Bab 9  Manajemen Sumber Daya Manusia Proyek
+[P502|ProcessSubtitle] SDM  ·  4 proses
+[P504|Normal] 4 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian sdm ke deliverable FashionStore.
+[P505|Normal] FashionStore dikerjakan oleh empat mahasiswa dengan peran ganda dan waktu terbatas. Keberhasilan proyek sangat bergantung pada kejelasan peran, keseimbangan beban, kolaborasi, dan penyelesaian konflik. Manajemen SDM memastikan tidak ada pekerjaan yang “semua orang merasa bukan tanggung jawabnya”.
+[P506|Normal] Empat proses SDM mencakup perencanaan organisasi dan RACI, perolehan tim, pengembangan tim, serta pengelolaan kinerja dan konflik. Pendekatannya disesuaikan dengan tim kecil: komunikasi langsung, pair programming, cross-training, dan review mingguan.
+[P507|TableCaption] Tabel 9.1 — Peta 4 proses Manajemen Sumber Daya Manusia Proyek
+[P508|Heading 2] 6.1   Plan Human Resource Management
+[P509|ProcessSubtitle] Merencanakan Manajemen Sumber Daya Manusia
+[P510|Normal] Menentukan struktur tim, peran, tanggung jawab, kebutuhan kompetensi, dan strategi pengelolaan tim. Rencana ini menjadi dasar RACI dan kalender kapasitas.
+[P511|TableCaption] Tabel 9.2 — Input, tools & techniques, dan output proses 6.1
+[P512|SectionHead] Penerapan pada FashionStore
+[P513|Normal] Struktur tim sederhana: Hafiz sebagai ketua/backend, Aji sebagai analis/database, Rahmat sebagai UI/UX/frontend, Zalfa sebagai QA/dokumentasi/deployment. RACI menetapkan satu “A” (accountable) untuk setiap work package, sehingga keputusan tidak menggantung. Misalnya, 3.3 Keranjang & Checkout: Hafiz A/R, Aji C, Rahmat C, Zalfa I; 5.3 Control Quality: Zalfa A/R, Hafiz C, Aji C, Rahmat I.
+[P514|Normal] Rencana SDM mengakui keterbatasan kapasitas. Setiap anggota menyediakan rata-rata 13 jam/minggu; beban tidak boleh diasumsikan 40 jam/minggu. Training ringan disiapkan untuk topik yang kurang dikuasai: Tailwind 4, PhpSpreadsheet, pengujian Laravel, dan deployment VPS. Ground rules mencakup: commit kecil dan sering, review sebelum merge, komunikasi blocker maksimal 4 jam, dan tidak menghilang tanpa kabar.
+[P516|Heading 2] 6.2   Acquire Project Team
+[P517|ProcessSubtitle] Memperoleh Tim Proyek
+[P518|Normal] Memastikan anggota tim yang dibutuhkan tersedia, memahami peran, dan memiliki akses ke lingkungan kerja. Pada proyek ini, “acquire” berarti konfirmasi komitmen dan onboarding, bukan rekrutmen eksternal.
+[P519|TableCaption] Tabel 9.3 — Input, tools & techniques, dan output proses 6.2
+[P520|SectionHead] Penerapan pada FashionStore
+[P521|Normal] Seluruh anggota sudah ditetapkan dalam Project Charter, sehingga proses acquire berfokus pada konfirmasi komitmen dan kesiapan lingkungan. Pada Minggu 1, setiap anggota menyiapkan laptop dengan PHP 8.3, Composer, Node.js, dan Git; Hafiz membagikan akses GitHub; Aji menyiapkan panduan instalasi; Zalfa memeriksa apakah `composer install`, `npm install`, dan `php artisan migrate --seed` berhasil di masing-masing perangkat.
+[P522|Normal] Onboarding juga mencakup pemahaman produk. Setiap anggota menjalankan aplikasi, mencoba alur pelanggan dan admin, lalu mencatat pertanyaan. Tujuannya agar tidak ada anggota yang “buta” terhadap fitur yang akan dikerjakan. Jika ada anggota yang tidak dapat memenuhi kapasitas, ketua tim menyesuaikan beban dan mencatatnya di RACI, bukan menunggu sampai pekerjaan menumpuk.
+[P524|Heading 2] 6.3   Develop Project Team
+[P525|ProcessSubtitle] Mengembangkan Tim Proyek
+[P526|Normal] Meningkatkan kompetensi, kolaborasi, dan motivasi tim agar mampu menyelesaikan pekerjaan dengan kualitas tinggi. Pada tim kecil, pengembangan terjadi melalui kerja bersama dan umpan balik cepat.
+[P527|TableCaption] Tabel 9.4 — Input, tools & techniques, dan output proses 6.3
+[P528|SectionHead] Penerapan pada FashionStore
+[P529|Normal] Pengembangan tim dilakukan melalui pairing: Rahmat belajar struktur data dari Aji saat membangun katalog; Zalfa belajar feature test dari Hafiz saat menguji checkout; Aji belajar Tailwind dari Rahmat saat merapikan tampilan laporan. Setiap akhir minggu, tim melakukan retrospective singkat: apa yang berjalan baik, apa yang menghambat, dan satu perbaikan untuk minggu berikutnya. Hasilnya dicatat di lessons learned register.
+[P530|Normal] Motivasi dijaga melalui recognition kecil dan transparansi progres. Ketua tim mengapresiasi kontribusi di weekly report, bukan hanya mengejar tenggat. Jika ada kesenjangan skill, solusinya adalah belajar bersama atau pair programming, bukan mengalihkan seluruh beban ke satu orang. Pada pertengahan proyek, tim mengevaluasi apakah pembagian peran masih seimbang dan menyesuaikan bila perlu.
+[P532|Heading 2] 6.4   Manage Project Team
+[P533|ProcessSubtitle] Mengelola Tim Proyek
+[P534|Normal] Memantau kinerja anggota, memberikan umpan balik, menyelesaikan konflik, dan menjaga keterlibatan tim. Proses ini memastikan masalah manusia tidak berkembang menjadi risiko jadwal.
+[P535|TableCaption] Tabel 9.5 — Input, tools & techniques, dan output proses 6.4
+[P536|SectionHead] Penerapan pada FashionStore
+[P537|Normal] Ketua tim melakukan 1-on-1 singkat setiap dua minggu untuk membahas beban, blocker, dan motivasi. Timesheet digunakan untuk melihat apakah jam aktual jauh di atas estimasi. Jika ada anggota yang overload, pekerjaan P2 dipindahkan atau tenggat disesuaikan. Jika ada konflik teknis (misalnya perbedaan pendapat tentang struktur database), keputusan diambil berdasarkan kriteria teknis dan dampak proyek, lalu dicatat di decision log.
+[P538|Normal] Konflik tidak dibiarkan menjadi masalah pribadi. Ground rules menetapkan bahwa kritik ditujukan pada pekerjaan, bukan orang; keputusan diambil setelah mendengar argumen; dan jika tidak ada kesepakatan, ketua tim memutuskan dengan mempertimbangkan baseline. Jika masalah menyangkut kapasitas atau komitmen yang tidak dapat diselesaikan internal, ketua tim bereskalasi ke dosen pengampu secara profesional dan terdokumentasi.
+[P541|Kicker] BAB 10  ·  AREA PENGETAHUAN · KOMUNIKASI
+[P542|Heading 1] Bab 10  Manajemen Komunikasi Proyek
+[P543|ProcessSubtitle] Komunikasi  ·  3 proses
+[P545|Normal] 3 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian komunikasi ke deliverable FashionStore.
+[P546|Normal] Tim FashionStore kecil, tetapi pemangku kepentingannya beragam: dosen pengampu, admin toko, pelanggan, penguji, dan penyedia layanan. Komunikasi yang tidak terstruktur membuat keputusan hilang, action item terlupakan, dan ekspektasi tidak selaras. Manajemen komunikasi memastikan informasi yang tepat sampai kepada orang yang tepat pada waktu yang tepat.
+[P547|Normal] Tiga proses komunikasi menetapkan rencana, menjalankan komunikasi, dan mengendalikan efektivitasnya. Proyek ini menggunakan pendekatan async-first: WhatsApp untuk koordinasi cepat, GitHub untuk pekerjaan teknis, Google Drive untuk dokumen, dan pertemuan mingguan untuk keputusan.
+[P548|TableCaption] Tabel 10.1 — Peta 3 proses Manajemen Komunikasi Proyek
+[P549|Heading 2] 7.1   Plan Communications Management
+[P550|ProcessSubtitle] Merencanakan Manajemen Komunikasi
+[P551|Normal] Menentukan kebutuhan informasi setiap pemangku kepentingan, saluran, frekuensi, format, dan pemilik komunikasi. Rencana ini mencegah komunikasi berlebihan sekaligus memastikan tidak ada pihak yang tertinggal.
+[P552|TableCaption] Tabel 10.2 — Input, tools & techniques, dan output proses 7.1
+[P553|SectionHead] Penerapan pada FashionStore
+[P554|Normal] Rencana komunikasi menetapkan empat saluran utama. WhatsApp untuk koordinasi harian dan blocker (respons ≤4 jam pada jam kerja). GitHub Issues/PR untuk pekerjaan teknis, review, dan jejak perubahan. Google Drive untuk dokumen, laporan, dan arsip. Google Meet untuk weekly review, demo, dan konsultasi dosen. Setiap saluran memiliki tujuan yang jelas agar tidak terjadi duplikasi atau informasi hilang.
+[P555|Normal] Frekuensi komunikasi disesuaikan dengan stakeholder. Dosen menerima ringkasan fase dan invitation demo pada M1, M2, M5, dan M6; admin toko dilibatkan pada validasi kebutuhan, UAT, dan demo; pelanggan menerima informasi melalui aplikasi (status pesanan) dan tidak perlu komunikasi proyek. Weekly report terbit setiap Senin dengan format RAG status, capaian, risiko, biaya/jam, dan action item. Format yang konsisten memudahkan pembacaan dan perbandingan antar minggu.
+[P557|Heading 2] 7.2   Manage Communications
+[P558|ProcessSubtitle] Mengelola Komunikasi
+[P559|Normal] Melaksanakan komunikasi sesuai rencana: menyebarkan informasi, mengumpulkan umpan balik, mencatat keputusan, dan memastikan pesan dipahami. Proses ini mengubah rencana komunikasi menjadi arus informasi yang konsisten.
+[P560|TableCaption] Tabel 10.3 — Input, tools & techniques, dan output proses 7.2
+[P561|SectionHead] Penerapan pada FashionStore
+[P562|Normal] Setiap weekly review menghasilkan minutes dengan format: keputusan, action item, PIC, tenggat, dan risiko. Minutes diunggah ke Google Drive maksimal 24 jam setelah meeting; ringkasannya masuk weekly report. Keputusan teknis penting (misalnya struktur order_items atau aturan pengembalian stok) dicatat di decision log dan ditautkan ke issue GitHub. Dengan cara ini, anggota yang tidak hadir tetap dapat mengikuti konteks.
+[P563|Normal] Komunikasi kepada dosen dibuat ringkas dan berbasis bukti: capaian milestone, demo link, kendala, dan permintaan keputusan. Komunikasi kepada admin toko menggunakan bahasa nonteknis dan fokus pada alur kerja. Komunikasi internal tim menggunakan istilah teknis secukupnya. Zalfa memastikan tidak ada action item yang hanya muncul di chat; semua yang memerlukan tindak lanjut dipindahkan ke GitHub Issues atau action item register.
+[P565|Heading 2] 7.3   Control Communications
+[P566|ProcessSubtitle] Mengendalikan Komunikasi
+[P567|Normal] Memantau efektivitas komunikasi dan menyesuaikan saluran, frekuensi, atau format bila diperlukan. Tujuannya memastikan informasi benar-benar dipahami, bukan hanya terkirim.
+[P568|TableCaption] Tabel 10.4 — Input, tools & techniques, dan output proses 7.3
+[P569|SectionHead] Penerapan pada FashionStore
+[P570|Normal] Efektivitas komunikasi diukur dengan indikator sederhana: tingkat kehadiran weekly review, persentase action item yang selesai tepat waktu, waktu respons terhadap blocker, dan feedback dosen. Jika action item closure <90% selama dua minggu, tim mengevaluasi apakah terlalu banyak action item, PIC tidak jelas, atau meeting terlalu panjang. Perbaikan bisa berupa mengurangi jumlah peserta, memperpendek agenda, atau memindahkan diskusi teknis ke GitHub.
+[P571|Normal] Contoh penyesuaian: pada Minggu 3, weekly meeting terlalu padat karena membahas detail kode. Tim memisahkan “status review” (30 menit) dan “technical deep dive” (sesuai kebutuhan, di luar meeting). Akibatnya, meeting lebih fokus dan waktu teknis tidak mengganggu anggota lain. Perubahan ini dicatat di komunikasi plan versi 1.1 dan disosialisasikan melalui WhatsApp.
+[P574|Kicker] BAB 11  ·  AREA PENGETAHUAN · RISIKO
+[P575|Heading 1] Bab 11  Manajemen Risiko Proyek
+[P576|ProcessSubtitle] Risiko  ·  6 proses
+[P578|Normal] 6 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian risiko ke deliverable FashionStore.
+[P579|Normal] Risiko adalah ketidakpastian yang jika terjadi akan memengaruhi lingkup, jadwal, biaya, atau mutu. FashionStore memiliki risiko teknis (bug stok/laporan, kompatibilitas library), risiko manajemen (scope creep, estimasi terlalu optimistis), risiko sumber daya (anggota tidak tersedia), risiko organisasi (feedback dosen terlambat), dan risiko eksternal (hosting gagal).
+[P580|Normal] Enam proses risiko membentuk siklus berulang: menetapkan kebijakan, mengidentifikasi, menganalisis secara kualitatif dan kuantitatif, merencanakan respons, lalu mengendalikan. Risk register hidup dan diperbarui setiap minggu; bukan dokumen sekali jadi.
+[P581|TableCaption] Tabel 11.1 — Peta 6 proses Manajemen Risiko Proyek
+[P582|Heading 2] 8.1   Plan Risk Management
+[P583|ProcessSubtitle] Merencanakan Manajemen Risiko
+[P584|Normal] Menetapkan cara risiko diidentifikasi, dianalisis, ditangani, dan dipantau, termasuk kategori risiko, skala probabilitas/dampak, risk appetite, dan peran.
+[P585|TableCaption] Tabel 11.2 — Input, tools & techniques, dan output proses 8.1
+[P586|SectionHead] Penerapan pada FashionStore
+[P587|Normal] Kategori risiko mengikuti materi perkuliahan: Manajemen Proyek, Teknologi, Sumber Daya, Organisasi, dan Eksternal. Skala probabilitas dan dampak 1–5 digunakan; skor = P × I. Risiko dengan skor ≥15 masuk kategori tinggi dan wajib memiliki response plan serta dipantau mingguan. Risiko 8–14 menengah, dipantau dua mingguan; risiko ≤7 rendah, masuk watchlist.
+[P588|Normal] Risk appetite proyek bersifat konservatif pada area stok, laporan, dan keamanan karena dampaknya langsung ke kepercayaan pengguna, tetapi lebih toleran pada penyempurnaan UI yang tidak menghambat alur. Rencana ini juga menetapkan bahwa risk review dilakukan bersamaan dengan weekly review, sehingga risiko tidak dibahas terpisah dari jadwal dan biaya.
+[P590|Heading 2] 8.2   Identify Risks
+[P591|ProcessSubtitle] Mengidentifikasi Risiko
+[P592|Normal] Mengidentifikasi risiko yang dapat memengaruhi proyek, termasuk penyebab, peristiwa, dan dampaknya. Identifikasi dilakukan sejak awal dan diperbarui ketika ada perubahan lingkup, desain, atau lingkungan.
+[P593|TableCaption] Tabel 11.3 — Input, tools & techniques, dan output proses 8.2
+[P594|SectionHead] Penerapan pada FashionStore
+[P595|Normal] Identifikasi awal menghasilkan R1–R9 dari Project Charter, lalu diperluas melalui brainstorming. Risiko tambahan mencakup: salah paham bahwa pembayaran simulasi adalah gateway nyata, data seeder tidak konsisten, domain/VPS tidak aktif sebelum Minggu 8, ekstensi zip PHP tidak aktif sehingga ekspor Excel gagal, perbedaan tampilan antar-browser, dan ketergantungan pada satu anggota untuk deployment. Setiap risiko ditulis sebagai “cause–event–impact”, bukan sekadar label.
+[P596|Normal] Contoh risk statement: “Karena perubahan kebutuhan dari dosen setelah scope freeze (cause), tim mungkin mengerjakan fitur di luar baseline (event), sehingga jadwal UAT bergeser dan buffer habis (impact).” Risk owner ditetapkan berdasarkan area: R1 scope creep → Hafiz; R2 backend delay → Hafiz; R3 bug stok/laporan → Aji/Zalfa; R4 library → Hafiz; R5 deployment → Zalfa; R6 anggota tidak tersedia → Hafiz; R7 data demo → Aji; R8 akses tidak sah → Hafiz/Aji; R9 feedback terlambat → Hafiz.
+[P598|Heading 2] 8.3   Perform Qualitative Risk Analysis
+[P599|ProcessSubtitle] Melaksanakan Analisis Risiko Kualitatif
+[P600|Normal] Memprioritaskan risiko berdasarkan probabilitas, dampak, urgensi, dan kualitas data. Analisis kualitatif membantu tim memfokuskan perhatian pada risiko yang paling penting.
+[P601|TableCaption] Tabel 11.4 — Input, tools & techniques, dan output proses 8.3
+[P602|SectionHead] Penerapan pada FashionStore
+[P603|Normal] Risiko dinilai pada Minggu 2 dan diperbarui setiap minggu. Hasil awal: R1 scope creep (P=4, I=5, skor 20), R2 keterlambatan backend (4×5=20), R3 bug stok/laporan (4×5=20), R5 deployment gagal (3×4=12), R8 akses tidak sah (2×5=10), R6 anggota tidak tersedia (3×4=12), R4 library (2×3=6), R7 data demo (2×3=6), R9 feedback terlambat (3×3=9). Tiga risiko skor 20 menjadi fokus utama.
+[P604|Normal] Heat map digunakan untuk melihat sebaran risiko. Risiko tinggi ditempatkan di zona merah dan wajib memiliki response plan. Namun, skor tinggi tidak otomatis berarti biaya besar; analisis kuantitatif digunakan untuk menentukan cadangan. Risk owner memvalidasi penilaian dan menetapkan trigger, misalnya “SPI <0,95 selama dua minggu” atau “defect stok ditemukan saat UAT”.
+[P606|FigureCaption] Gambar 11.1 — Heat map risiko berdasarkan probabilitas dan dampak
+[P608|Heading 2] 8.4   Perform Quantitative Risk Analysis
+[P609|ProcessSubtitle] Melaksanakan Analisis Risiko Kuantitatif
+[P610|Normal] Mengukur dampak risiko secara numerik terhadap jadwal dan biaya, lalu menentukan cadangan yang memadai. Pada proyek ini, analisis kuantitatif dilakukan secara proporsional, bukan dengan model yang rumit.
+[P611|TableCaption] Tabel 11.5 — Input, tools & techniques, dan output proses 8.4
+[P612|SectionHead] Penerapan pada FashionStore
+[P613|Normal] EMV dihitung untuk risiko utama. Contoh: R2 keterlambatan backend memiliki probabilitas 40% dan dampak 15 jam (Rp750.000); R3 bug stok/laporan probabilitas 35% dan dampak 20 jam (Rp1.000.000); R5 deployment gagal probabilitas 25% dan dampak 12 jam (Rp600.000). Total ekspektasi dampak menjadi dasar bahwa kontingensi 10% (Rp2.213.000) dan buffer 3 hari adalah cadangan yang wajar, bukan angka asal.
+[P614|Normal] Sensitivity analysis menunjukkan bahwa durasi checkout dan kualitas data adalah variabel paling berpengaruh terhadap jadwal. Decision tree digunakan untuk memilih strategi demo: hosting produksi vs demo lokal. Jika VPS berisiko gagal, tim menyiapkan fallback demo lokal dengan database seeder. Analisis kuantitatif tidak dilakukan untuk semua risiko karena keterbatasan data; fokus pada risiko tinggi yang memiliki dampak signifikan.
+[P615|TableCaption] Tabel 11.6 — Perhitungan EMV tiga risiko utama
+[P617|Heading 2] 8.5   Plan Risk Responses
+[P618|ProcessSubtitle] Merencanakan Respons Risiko
+[P619|Normal] Menentukan tindakan untuk meningkatkan peluang dan mengurangi ancaman, menetapkan owner, trigger, dan cadangan. Respons harus spesifik, dapat dieksekusi, dan sesuai kapasitas.
+[P620|TableCaption] Tabel 11.7 — Input, tools & techniques, dan output proses 8.5
+[P621|SectionHead] Penerapan pada FashionStore
+[P622|Normal] R1 scope creep direspons dengan avoid: scope freeze akhir Minggu 2 dan change control. R2 keterlambatan backend direspons dengan mitigate: pair programming, prioritas P0, dan buffer W7. R3 bug stok/laporan direspons dengan mitigate: feature test, rekonsiliasi data, dan code review. R5 deployment gagal direspons dengan mitigate: staging, checklist deploy, dan fallback demo lokal. R6 anggota tidak tersedia direspons dengan mitigate: cross-training dan dokumentasi. R8 akses tidak sah direspons dengan mitigate: middleware test dan ownership check. R9 feedback terlambat direspons dengan mitigate: jadwal konsultasi awal dan reminder.
+[P623|Normal] Setiap respons memiliki trigger. Contoh: jika SPI <0,95 selama dua minggu, aktifkan rencana pemulihan jadwal; jika VPS tidak dapat diakses H-3 demo, aktifkan fallback demo lokal; jika defect kritis stok ditemukan, hentikan fitur baru dan fokus perbaikan. Residual risk dicatat; misalnya setelah mitigasi, risiko bug stok turun dari skor 20 menjadi 8, tetapi tidak nol. Risiko yang tidak dapat dimitigasi sepenuhnya diterima dengan cadangan yang disetujui.
+[P625|Heading 2] 8.6   Control Risks
+[P626|ProcessSubtitle] Mengendalikan Risiko
+[P627|Normal] Memantau trigger risiko, mengevaluasi efektivitas respons, mengidentifikasi risiko baru, dan mengelola cadangan. Proses ini memastikan risk register tetap relevan hingga proyek ditutup.
+[P628|TableCaption] Tabel 11.8 — Input, tools & techniques, dan output proses 8.6
+[P629|SectionHead] Penerapan pada FashionStore
+[P630|Normal] Setiap Senin, tim meninjau risk register: apakah trigger terjadi, apakah response berjalan, apakah risiko baru muncul. Risiko yang tidak lagi relevan ditutup dengan alasan; risiko yang meningkat naik prioritas. Contoh: pada Minggu 4, risiko R4 (ketidakcocokan library) menurun setelah lock file dan uji setup bersih berhasil; risiko R2 meningkat karena integrasi checkout terlambat, sehingga buffer mulai dipantau ketat.
+[P631|Normal] Risk burndown menunjukkan sisa risiko tinggi dari waktu ke waktu. Jika jumlah risiko tinggi tidak turun menjelang Minggu 7, tim menambah fokus pada response atau mengurangi lingkup P2. Penggunaan kontingensi dicatat pada contingency log; setiap penggunaan harus terkait risiko yang benar-benar terjadi, bukan untuk menutupi estimasi yang buruk. Pada penutupan, risiko yang tidak terjadi didokumentasikan sebagai pembelajaran.
+[P634|Kicker] BAB 12  ·  AREA PENGETAHUAN · PENGADAAN
+[P635|Heading 1] Bab 12  Manajemen Pengadaan Proyek
+[P636|ProcessSubtitle] Pengadaan  ·  4 proses
+[P638|Normal] 4 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian pengadaan ke deliverable FashionStore.
+[P639|Normal] FashionStore dikembangkan sendiri oleh tim (build), sementara beberapa kebutuhan dibeli atau disewa (buy): domain, VPS/hosting, cloud backup, dan kuota internet. Software utama menggunakan open source sehingga tidak ada lisensi berbayar. Manajemen pengadaan memastikan pembelian kecil ini tetap terkendali, sesuai anggaran, dan siap sebelum deployment.
+[P640|Normal] Empat proses pengadaan mencakup perencanaan make-or-buy, pelaksanaan pembelian, pengendalian kinerja vendor, dan penutupan kontrak. Karena nilai transaksi relatif kecil, dokumen pengadaan disederhanakan: perbandingan harga, invoice, dan catatan serah terima layanan.
+[P641|TableCaption] Tabel 12.1 — Peta 4 proses Manajemen Pengadaan Proyek
+[P642|Heading 2] 9.1   Plan Procurement Management
+[P643|ProcessSubtitle] Merencanakan Manajemen Pengadaan
+[P644|Normal] Menentukan apa yang akan dibuat sendiri, apa yang dibeli, bagaimana vendor dipilih, dan bagaimana kontrak dikelola. Proses ini mencegah pembelian mendadak yang membebani anggaran.
+[P645|TableCaption] Tabel 12.2 — Input, tools & techniques, dan output proses 9.1
+[P646|SectionHead] Penerapan pada FashionStore
+[P647|Normal] Make-or-buy analysis menyimpulkan: aplikasi dikembangkan in-house karena merupakan inti tugas akhir dan tidak ada biaya developer eksternal; domain, VPS, cloud backup, dan kuota internet dibeli karena tidak mungkin dibuat sendiri; Laravel, Tailwind, PhpSpreadsheet, PHPUnit, Git, dan draw.io digunakan sebagai open source tanpa biaya lisensi. Keputusan ini menjaga anggaran tetap Rp1.130.000 untuk infrastruktur.
+[P648|Normal] Kriteria vendor mencakup harga sesuai anggaran, keandalan/uptime, dukungan pelanggan, kemudahan pembayaran, dan kompatibilitas dengan PHP 8.3 serta ekstensi zip. Untuk VPS, tim memverifikasi spesifikasi minimal 1 GB RAM dan 20 GB SSD. Tidak ada RFP formal karena nilai pembelian kecil; cukup perbandingan 2–3 penyedia, screenshot harga, dan catatan keputusan. Jadwal pengadaan ditetapkan sebelum Minggu 8 agar tidak menjadi bottleneck deployment.
+[P650|Heading 2] 9.2   Conduct Procurements
+[P651|ProcessSubtitle] Melaksanakan Pengadaan
+[P652|Normal] Memilih vendor, menyepakati harga dan layanan, serta memastikan sumber daya tersedia sesuai kebutuhan proyek.
+[P653|TableCaption] Tabel 12.3 — Input, tools & techniques, dan output proses 9.2
+[P654|SectionHead] Penerapan pada FashionStore
+[P655|Normal] Pengadaan utama: domain .com Rp180.000/tahun, VPS Rp450.000/3 bulan, cloud backup Rp100.000, dan kuota internet Rp400.000. Tim membandingkan penyedia berdasarkan harga, reputasi, dan dukungan. Sebelum membayar VPS, Zalfa memastikan environment mendukung PHP 8.3 dan ekstensi zip, karena keduanya dibutuhkan untuk aplikasi dan ekspor Excel. Jika spesifikasi tidak sesuai, vendor diganti atau paket disesuaikan.
+[P656|Normal] Setiap pembelian dicatat di procurement register: tanggal, vendor, item, harga, masa aktif, bukti bayar, dan PIC. Domain dan VPS diaktifkan lebih awal (Minggu 2–3), tidak menunggu Minggu 8, agar tim dapat melakukan staging dan uji deployment. Untuk tools open source, tidak ada kontrak pembelian; lisensi dan versi dicatat di README. Komunikasi dengan vendor disimpan agar klaim garansi/dukungan dapat dilakukan bila terjadi masalah.
+[P658|Heading 2] 9.3   Control Procurements
+[P659|ProcessSubtitle] Mengendalikan Pengadaan
+[P660|Normal] Memantau kinerja vendor, kesesuaian layanan dengan kontrak, pembayaran, dan perubahan kebutuhan. Proses ini memastikan layanan tetap tersedia sampai demo selesai.
+[P661|TableCaption] Tabel 12.4 — Input, tools & techniques, dan output proses 9.3
+[P662|SectionHead] Penerapan pada FashionStore
+[P663|Normal] Zalfa memeriksa layanan secara berkala: apakah VPS dapat diakses, versi PHP sesuai, ekstensi zip aktif, storage cukup, dan domain mengarah ke server yang benar. Pemeriksaan dilakukan pada Minggu 3 (setelah pembelian), Minggu 6 (sebelum UAT), dan Minggu 8 (sebelum demo). Jika ada masalah, tiket dukungan vendor dibuat dan statusnya dicatat di issue log.
+[P664|Normal] Pembayaran diverifikasi terhadap invoice dan anggaran. Tidak ada pembayaran untuk layanan yang belum aktif atau tidak sesuai spesifikasi. Jika masa aktif domain/VPS hampir habis sebelum demo, Zalfa mengingatkan ketua tim untuk perpanjangan. Perubahan paket, misalnya upgrade RAM karena demo tidak stabil, harus melalui change control dan persetujuan anggaran. Kinerja vendor dievaluasi pada akhir proyek untuk pembelajaran.
+[P666|Heading 2] 9.4   Close Procurements
+[P667|ProcessSubtitle] Menutup Pengadaan
+[P668|Normal] Menyelesaikan kontrak, pembayaran akhir, evaluasi vendor, dan pengarsipan dokumen pengadaan. Penutupan memastikan tidak ada kewajiban yang tertinggal setelah proyek selesai.
+[P669|TableCaption] Tabel 12.5 — Input, tools & techniques, dan output proses 9.4
+[P670|SectionHead] Penerapan pada FashionStore
+[P671|Normal] Pada Minggu 8, Zalfa memastikan semua invoice telah dibayar dan tidak ada tagihan tertunda. Domain dan VPS dipastikan aktif setidaknya sampai tanggal presentasi/demo; jika masa aktif berakhir sebelum itu, perpanjangan dilakukan dan dicatat. Cloud backup digunakan untuk menyimpan salinan basis data dan source code; aksesnya diverifikasi sebelum penutupan.
+[P672|Normal] Evaluasi vendor mencakup harga, keandalan, dukungan, dan kemudahan penggunaan. Hasilnya dicatat di lessons learned: misalnya, penyedia VPS dengan dukungan responsif layak digunakan lagi, sedangkan penyedia dengan setup rumit dihindari. Dokumen pengadaan diarsipkan di Google Drive bersama dokumen proyek lainnya. Penutupan kontrak tidak menghapus layanan secara langsung karena aplikasi masih diperlukan untuk demo dan penilaian.
+[P675|Kicker] BAB 13  ·  AREA PENGETAHUAN · PEMANGKU KEPENTINGAN
+[P676|Heading 1] Bab 13  Manajemen Pemangku Kepentingan Proyek
+[P677|ProcessSubtitle] Pemangku Kepentingan  ·  4 proses
+[P679|Normal] 4 proses pada area ini menghubungkan perencanaan, eksekusi, dan pengendalian pemangku kepentingan ke deliverable FashionStore.
+[P680|Normal] Pemangku kepentingan FashionStore tidak hanya tim. Dosen pengampu menentukan penerimaan akademik, admin toko memvalidasi kebutuhan operasional, pelanggan menggunakan storefront, dan penyedia layanan mendukung deployment. Manajemen stakeholder memastikan kebutuhan, kepentingan, dan ekspektasi mereka dikelola secara aktif.
+[P681|Normal] Empat proses stakeholder mencakup identifikasi, perencanaan keterlibatan, pelaksanaan keterlibatan, dan pengendalian. Pada proyek 8 minggu, keterlibatan yang terlambat—misalnya dosen baru diminta review di Minggu 8—dapat menyebabkan rework yang mahal.
+[P682|TableCaption] Tabel 13.1 — Peta 4 proses Manajemen Pemangku Kepentingan Proyek
+[P683|Heading 2] 10.1   Identify Stakeholders
+[P684|ProcessSubtitle] Mengidentifikasi Pemangku Kepentingan
+[P685|Normal] Mengidentifikasi individu/kelompok yang memengaruhi atau terpengaruh proyek, lalu menganalisis kepentingan, kekuatan, dan sikap mereka. Hasilnya menjadi dasar strategi keterlibatan.
+[P686|TableCaption] Tabel 13.2 — Input, tools & techniques, dan output proses 10.1
+[P687|SectionHead] Penerapan pada FashionStore
+[P688|Normal] Stakeholder utama: dosen pengampu (power tinggi, interest tinggi, supportive namun kritis), ketua tim Hafiz (high/high), anggota tim Aji/Rahmat/Zalfa (high/high), admin toko sebagai representasi pengguna (high/high), pelanggan (low power/high interest), dosen penguji (high/medium), penyedia hosting/domain (low/low), dan komunitas open source (low/low). Setiap stakeholder memiliki owner hubungan: dosen oleh Hafiz, admin toko oleh Rahmat/Zalfa, vendor oleh Zalfa.
+[P689|Normal] Power/interest grid digunakan untuk menentukan strategi: high/high dikelola closely (dosen, admin toko, ketua tim), high power/low interest dijaga satisfied (penguji, pihak kampus), low power/high interest dijaga informed (pelanggan), low/low dimonitor (vendor pendukung). Sikap awal dicatat: dosen supportive tetapi menuntut bukti; admin toko antusias namun sibuk; pelanggan belum mengenal aplikasi. Data ini menjadi input engagement plan.
+[P691|FigureCaption] Gambar 13.1 — Peta kekuatan dan kepentingan pemangku kepentingan
+[P693|Heading 2] 10.2   Plan Stakeholder Management
+[P694|ProcessSubtitle] Merencanakan Manajemen Pemangku Kepentingan
+[P695|Normal] Menyusun strategi untuk melibatkan stakeholder pada tingkat yang diinginkan, dengan pesan, saluran, frekuensi, dan penanggung jawab yang sesuai.
+[P696|TableCaption] Tabel 13.3 — Input, tools & techniques, dan output proses 10.2
+[P697|SectionHead] Penerapan pada FashionStore
+[P698|Normal] Dosen ditargetkan berada pada level “leading/supportive”: dilibatkan pada kick-off, review baseline M1/M2, UAT, dan demo akhir. Admin toko ditargetkan “supportive”: dilibatkan pada validasi kebutuhan, review UI, UAT, dan demo. Pelanggan ditargetkan “supportive”: dilibatkan melalui UAT skenario belanja dan feedback singkat. Vendor cukup “neutral”: dihubungi saat layanan bermasalah atau perpanjangan.
+[P699|Normal] Setiap engagement memiliki pesan kunci. Kepada dosen: bukti capaian milestone, kepatuhan metodologi, dan kualitas hasil. Kepada admin toko: kemudahan operasional, akurasi stok, dan laporan. Kepada pelanggan: kemudahan belanja dan kejelasan status. Engagement tidak dilakukan serentak; dijadwalkan pada titik keputusan agar waktu stakeholder tidak terbuang dan feedback dapat segera diimplementasikan.
+[P701|Heading 2] 10.3   Manage Stakeholder Engagement
+[P702|ProcessSubtitle] Mengelola Keterlibatan Pemangku Kepentingan
+[P703|Normal] Melaksanakan strategi keterlibatan: berkomunikasi, mendengarkan, mengelola ekspektasi, dan menyelesaikan concerns. Proses ini mengubah rencana menjadi hubungan kerja yang produktif.
+[P704|TableCaption] Tabel 13.4 — Input, tools & techniques, dan output proses 10.3
+[P705|SectionHead] Penerapan pada FashionStore
+[P706|Normal] Kick-off menjadi titik awal engagement: tim mempresentasikan tujuan, lingkup, jadwal, dan cara memberi feedback. Setiap phase gate, tim mendemokan increment kepada dosen/admin toko dan meminta keputusan tertulis. Contoh: pada M2, dosen menyetujui baseline dengan catatan bahwa laporan harus dapat diekspor; catatan ini masuk RTM dan test case. Pada M5, admin toko mencoba alur pesanan manual dan memberikan feedback tentang label status.
+[P707|Normal] Ekspektasi dikelola dengan transparansi. Jika ada permintaan di luar scope, tim menjelaskan dampaknya dan menawarkan alternatif. Jika ada bug yang ditemukan stakeholder, tim mencatat di issue log, memberi estimasi perbaikan, dan mengabari setelah selesai. Zalfa memastikan loop komunikasi tertutup: tidak ada feedback yang masuk lalu hilang. Pada akhir proyek, dosen dan admin toko menerima undangan demo serta dokumentasi.
+[P709|Heading 2] 10.4   Control Stakeholder Engagement
+[P710|ProcessSubtitle] Mengendalikan Keterlibatan Pemangku Kepentingan
+[P711|Normal] Memantau efektivitas keterlibatan, mengukur perubahan sikap, dan menyesuaikan strategi bila stakeholder tidak terlibat seperti yang diharapkan.
+[P712|TableCaption] Tabel 13.5 — Input, tools & techniques, dan output proses 10.4
+[P713|SectionHead] Penerapan pada FashionStore
+[P714|Normal] Setelah setiap phase gate, tim menilai apakah stakeholder berada pada level yang diharapkan. Contoh: jika dosen hanya memberi feedback singkat tanpa keputusan, tim menjadwalkan sesi khusus dengan agenda keputusan. Jika admin toko tidak sempat mengikuti UAT, tim menawarkan sesi demo alternatif atau video singkat. Penilaian tidak hanya berdasarkan kehadiran, tetapi pada kualitas feedback dan keputusan yang dihasilkan.
+[P715|Normal] Indikator engagement: tingkat kehadiran pada review, waktu respons feedback, jumlah issue yang terselesaikan, dan skor kepuasan stakeholder (target ≥4/5). Jika ada stakeholder yang resisten, tim mencari akar penyebabnya: kurang informasi, kepentingan yang tidak terpenuhi, atau pengalaman buruk. Strategi disesuaikan, misalnya menambah demo, menyediakan ringkasan nonteknis, atau melibatkan mereka lebih awal pada keputusan berikutnya.
+[P716|TableCaption] Tabel 13.6 — Indikator efektivitas engagement
+[P719|Kicker] BAB 14  ·  RITME EKSEKUSI DAN PENGENDALIAN
+[P720|Heading 1] Bab 14  Menyatukan 47 Proses dalam 8 Minggu
+[P721|ProcessSubtitle] Integrated delivery rhythm
+[P723|Normal] 47 proses tidak dijalankan sebagai daftar berurutan. Mereka disatukan oleh satu kalender, satu set baseline, satu forum keputusan, dan satu kebiasaan mencatat bukti.
+[P724|Heading 2] 14.1  Lima Prinsip Integrasi
+[P725|Normal] Integrasi tidak berarti semua orang mengerjakan semua hal. Integrasi berarti keputusan, data, dan ritme kerja memiliki satu arah. Lima prinsip berikut menjadi aturan main tim.
+[P726|TableCaption] Tabel 14.1 — Prinsip integrasi eksekusi
+[P727|Heading 2] 14.2  Peta Proses per Minggu
+[P728|Normal] Peta berikut menunjukkan proses yang dominan pada setiap minggu. Proses yang tidak dominan tetap berjalan sebagai latar, misalnya issue log, risk review, dan komunikasi harian. Tujuannya agar tim tidak merasa harus menyelesaikan satu area pengetahuan sebelum menyentuh area lain.
+[P729|TableCaption] Tabel 14.2 — Peta 47 proses menurut minggu pelaksanaan
+[P730|Tiny] Peta ini memastikan seluruh 47 kode proses muncul minimal satu kali. Proses pengendalian berulang setiap minggu dan tidak dihitung ulang sebagai proses baru.
+[P732|FigureCaption] Gambar 14.1 — Alur perubahan terintegrasi dari request sampai penutupan
+[P733|Heading 2] 14.3  Phase Gate dan Keputusan
+[P734|Normal] Phase gate adalah titik henti yang disengaja. Tanpa gate, tim dapat terus bekerja tanpa memeriksa apakah hasilnya masih sesuai tujuan. Setiap gate memiliki bukti minimum dan keputusan eksplisit: lanjut, lanjut dengan syarat, atau kembali ke perbaikan.
+[P735|TableCaption] Tabel 14.3 — Phase gate dan kriteria keputusan
+[P736|Heading 2] 14.4  Siklus Pengendalian Mingguan
+[P737|Normal] Ritme mingguan dibuat sederhana agar dapat dijalankan oleh tim kecil. Setiap forum memiliki input, output, dan peserta yang jelas; tidak ada rapat tanpa keputusan atau action item.
+[P738|TableCaption] Tabel 14.4 — Siklus pengendalian mingguan
+[P740|Heading 2] 14.5  Ambang Pengendalian dan Eskalasi
+[P741|Normal] Ambang berikut mencegah perdebatan yang tidak perlu. Jika indikator berada di zona kuning, pemilik proses harus menyusun tindakan; jika merah, keputusan dieskalasi. Angka ini adalah titik pemicu, bukan target kinerja.
+[P742|TableCaption] Tabel 14.5 — Ambang status RAG per dimensi
+[P743|TableCaption] Tabel 14.6 — Jalur eskalasi
+[P744|Heading 2] 14.6  Contoh Review Mingguan
+[P745|Normal] Agenda review dibatasi 60 menit: 10 menit status RAG dan milestone, 15 menit lingkup–jadwal–biaya, 15 menit mutu dan risiko, 10 menit keputusan/perubahan, dan 10 menit action item. Setiap angka pada slide status harus dapat dilacak ke GitHub, timesheet, atau test report.
+[P746|Normal] Jika sebuah pekerjaan dilaporkan selesai, tim memeriksa definition of done: kode ter-review, test kritis lulus, dokumentasi diperbarui, dan hasil dapat didemokan. Status “hampir selesai” tidak diterima sebagai bukti penyelesaian karena tidak dapat diverifikasi.
+[P748|Kicker] BAB 15  ·  OUTCOME DAN LANGKAH BERIKUTNYA
+[P749|Heading 1] Bab 15  Manfaat, Pembelajaran, dan Keberlanjutan
+[P750|ProcessSubtitle] Outcomes and next steps
+[P752|Normal] Keberhasilan proyek tidak berhenti pada daftar deliverable. Yang dinilai adalah apakah aplikasi menyelesaikan masalah, apakah tim dapat mempertanggungjawabkan keputusan, dan apakah hasilnya dapat dilanjutkan.
+[P753|Heading 2] 15.1  Dari Deliverable ke Outcome
+[P754|Normal] Deliverable menjawab “apa yang dibuat”, sedangkan outcome menjawab “apa yang berubah”. FashionStore berhasil jika pelanggan dapat bertransaksi dengan jelas, admin dapat menjaga stok dan pesanan, serta pemilik toko dapat membaca kinerja penjualan tanpa menunggu rekap manual.
+[P755|TableCaption] Tabel 15.1 — Outcome yang diharapkan per penerima manfaat
+[P756|Heading 2] 15.2  Manfaat Penerapan 47 Proses
+[P757|Normal] Manfaat berikut bersifat langsung dan dapat diperiksa. Dokumen tidak menjanjikan proyek bebas masalah; yang ditawarkan adalah cara mendeteksi masalah lebih awal dan mengambil keputusan dengan bukti.
+[P758|Normal] ▪  Bagi tim. Peran, tenggat, dan definisi selesai menjadi jelas; scope creep dan duplikasi pekerjaan berkurang.
+[P759|Normal] ▪  Bagi dosen. Penerapan metodologi dapat dinilai dari artefak dan jejak keputusan, bukan hanya dari demo.
+[P760|Normal] ▪  Bagi pengguna. Alur belanja dan operasional admin lebih konsisten, stok lebih akurat, dan laporan lebih dipercaya.
+[P761|Normal] ▪  Bagi pengembang berikutnya. README, diagram, seed data, dan keputusan teknis mempercepat onboarding.
+[P762|Heading 2] 15.3  Pembelajaran dari Perencanaan
+[P763|Normal] Pembelajaran berikut muncul dari penyusunan baseline, walkthrough desain, dan simulasi alur kritis. Butir-butir ini menjadi komitmen perbaikan yang dipantau pada retrospective, bukan sekadar catatan di akhir proyek.
+[P764|TableCaption] Tabel 15.2 — Pembelajaran dan tindakan perbaikan
+[P765|Heading 2] 15.4  Keberlanjutan dan Serah Terima
+[P766|Normal] Keberlanjutan berarti hasil proyek tetap dapat dijalankan setelah masa tugas berakhir. Karena itu penutupan tidak hanya berhenti pada demo, tetapi mencakup dokumentasi, data demo, akses, backup, dan rekomendasi pengembangan.
+[P767|Normal] ▪  Repositori diberi tag rilis v1.0, README diperbarui, dan data demo disiapkan melalui seeder idempoten.
+[P768|Normal] ▪  Basis data dibackup dan disimpan di cloud; kredensial serta masa aktif domain/VPS dicatat.
+[P769|Normal] ▪  Laporan Excel diuji dengan data berbeda untuk memastikan rumus dan format tidak bergantung pada satu periode.
+[P770|Normal] ▪  Rekomendasi lanjutan: payment gateway nyata, notifikasi, API kurir, dan analitik—semuanya di luar lingkup v1.0.
+[P771|Normal] ▪  Serah terima mencakup akses repositori, akun demo, dokumentasi deployment, dan daftar kontak vendor.
+[P772|Heading 2] 15.5  Rekomendasi Lanjutan
+[P773|Normal] Fitur di luar lingkup v1.0 sebaiknya tidak langsung dikerjakan tanpa analisis. Rekomendasi berikut disusun berdasarkan nilai bisnis dan kompleksitasnya.
+[P774|TableCaption] Tabel 15.3 — Rekomendasi pengembangan lanjutan
+[P776|Kicker] PERSETUJUAN AKHIR
+[P777|Heading 1] Pengesahan Dokumen
+[P778|Normal] Lembar persetujuan ini mengesahkan dokumen sebagai baseline perencanaan proyek.
+[P780|Normal] Dengan menandatangani lembar ini, pihak-pihak di bawah menyatakan bahwa dokumen 47 Proses PMBOK untuk Proyek FashionStore telah ditelaah, disepakati sebagai baseline pelaksanaan, dan akan digunakan sebagai rujukan pengendalian serta penutupan proyek. Perubahan terhadap baseline hanya dilakukan melalui proses 1.5 Perform Integrated Change Control.
+[P781|Tiny] Seluruh anggota tim menandatangani lembar ini. Dokumen dinyatakan berlaku setelah persetujuan dosen pengampu dan ketua tim pada tanggal yang tercantum.
+[P783|AppendixLabel] DOKUMEN PENDUKUNG
+[P784|Heading 1] Lampiran A  Master Process Register
+[P785|ProcessSubtitle] 47 proses, satu sumber rujukan
+[P787|Normal] Register ini menggabungkan seluruh proses menurut area pengetahuan. Kolom PIC dan waktu merujuk pada baseline; jika terjadi perubahan, nilai aktual dicatat pada laporan mingguan.
+[P788|TableCaption] Tabel A.1 — Master register 47 proses PMBOK
+[P789|TableCaption] Tabel A.2 — Rekap proses per kelompok
+[P790|Tiny] Porsi dibulatkan ke satu angka desimal. Jumlah seluruh baris tetap 47 proses; proses pengendalian berulang setiap minggu dan tidak dihitung sebagai proses baru.
+[P792|AppendixLabel] DOKUMEN PENDUKUNG
+[P793|Heading 1] Lampiran B  Artifact Register
+[P794|ProcessSubtitle] Dokumen, register, laporan, dan bukti
+[P796|Normal] Setiap artefak memiliki kode, proses penghasil, pemilik, waktu, dan lokasi. Register ini mencegah duplikasi dan memudahkan pencarian bukti saat penilaian atau audit.
+[P797|TableCaption] Tabel B.1 — Register artefak proyek
+[P799|AppendixLabel] DOKUMEN PENDUKUNG
+[P800|Heading 1] Lampiran C  Matriks RACI
+[P801|ProcessSubtitle] Responsible, Accountable, Consulted, Informed
+[P803|Normal] RACI digunakan untuk memperjelas siapa yang mengerjakan, siapa yang bertanggung jawab akhir, siapa yang diajak berkonsultasi, dan siapa yang perlu diberi informasi. Satu aktivitas hanya boleh memiliki satu Accountable.
+[P804|TableCaption] Tabel C.1 — Matriks RACI aktivitas utama
+[P805|Tiny] R = Responsible, A = Accountable, C = Consulted, I = Informed. Pada beberapa aktivitas, satu orang memegang A/R karena tim berukuran kecil dan kepemilikan akhir tidak dapat dipecah.
+[P807|AppendixLabel] DOKUMEN PENDUKUNG
+[P808|Heading 1] Lampiran D  Risk Register
+[P809|ProcessSubtitle] Probabilitas, dampak, respons, dan pemicu
+[P811|Normal] Register risiko memakai skala probabilitas 1–5 dan dampak 1–5. Skor adalah hasil kali keduanya; skor ≥ 15 memerlukan respons aktif dan pemantauan mingguan.
+[P812|TableCaption] Tabel D.1 — Risk register proyek FashionStore
+[P813|Tiny] P = probabilitas, D = dampak, Skor = P × D. Risiko dengan skor 20 (R1, R2, R3) masuk kategori tinggi dan wajib memiliki response plan serta trigger yang dipantau pada weekly review.
+[P814|TableCaption] Tabel D.2 — Rencana respons risiko prioritas
+[P816|AppendixLabel] DOKUMEN PENDUKUNG
+[P817|Heading 1] Lampiran E  Formulir Permintaan Perubahan
+[P818|ProcessSubtitle] Change request dan analisis dampak
+[P820|Normal] Formulir ini digunakan untuk setiap permintaan yang berpotensi mengubah baseline. Permintaan tidak diimplementasikan sebelum keputusan tercatat dan pemilik pekerjaan ditetapkan.
+[P821|TableCaption] Tabel E.1 — Formulir change request
+[P823|AppendixLabel] DOKUMEN PENDUKUNG
+[P824|Heading 1] Lampiran F  Glosarium
+[P825|ProcessSubtitle] Istilah manajemen proyek dan teknis
+[P827|Normal] Glosarium ini menjelaskan istilah yang muncul dalam dokumen agar pembaca dari latar belakang teknis maupun manajemen dapat menggunakan bahasa yang sama.
+[P828|TableCaption] Tabel F.1 — Glosarium istilah
+[P830|AppendixLabel] DOKUMEN PENDUKUNG
+[P831|Heading 1] Lampiran G  Daftar Referensi
+[P832|ProcessSubtitle] Sumber yang digunakan dan diverifikasi
+[P834|Normal] Referensi disusun dalam gaya APA. Sumber primer proyek adalah Project Charter, README, repositori, dan materi Tugas 4; sumber eksternal digunakan untuk kerangka dan dokumentasi teknologi.
+[P835|Normal] 1.  Project Management Institute. (2013). A Guide to the Project Management Body of Knowledge (PMBOK® Guide) — Fifth Edition. Newtown Square, PA: PMI.
+[P836|Normal] 2.  Project Management Institute. (2021). A Guide to the Project Management Body of Knowledge (PMBOK® Guide) — Seventh Edition. Newtown Square, PA: PMI.
+[P837|Normal] 3.  Kelompok 2. (2026). Project Charter & Project Overview Statement — FashionStore. Dokumen proyek v1.0, 31 Oktober 2026.
+[P838|Normal] 4.  Kelompok 2. (2026). README — FashionStore/Ruang Mode: Toko Online Fashion. Repositori proyek.
+[P839|Normal] 5.  Universitas Bina Sarana Informatika. (2026). Materi “47 Processes PMBOK” — Tugas 4. Mata kuliah Manajemen Proyek Sistem Informasi.
+[P840|Normal] 6.  Laravel. (2026). Laravel 13.x Documentation. https://laravel.com/docs
+[P841|Normal] 7.  PHP Group. (2026). PHP 8.3 Manual. https://www.php.net/docs.php
+[P842|Normal] 8.  Tailwind Labs. (2026). Tailwind CSS v4 Documentation. https://tailwindcss.com/docs
+[P843|Normal] 9.  PhpSpreadsheet. (2026). PhpSpreadsheet Documentation. https://phpspreadsheet.readthedocs.io
+[P844|Normal] 10.  PHPUnit. (2026). PHPUnit 12 Documentation. https://phpunit.de/documentation.html
+[P845|TableCaption] Tabel G.1 — Dokumen proyek yang dirujuk
+[P847|AppendixLabel] DOKUMEN PENDUKUNG
+[P848|Heading 1] Lampiran H  Checklist Penutupan dan Serah Terima
+[P849|ProcessSubtitle] Bukti minimum sebelum proyek dinyatakan selesai
+[P851|Normal] Checklist ini digunakan pada proses 1.6 Close Project or Phase. Proyek tidak boleh ditutup jika butir wajib belum terpenuhi atau belum memiliki penjelasan tertulis.
+[P852|TableCaption] Tabel H.1 — Checklist penutupan proyek
+[P853|TableCaption] Tabel H.2 — Dokumen serah terima
