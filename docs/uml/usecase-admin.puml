@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+!pragma layout smetana
+left to right direction
+actor "Admin" as Admin
+rectangle "Sistem E-Commerce Ruang Mode — Panel Admin" {
+  usecase "UC-05 Login / Logout" as UC5
+  usecase "UC-09 Melihat Dashboard" as UC9
+  usecase "UC-10 Mengelola Kategori" as UC10
+  usecase "UC-11 Mengelola Produk" as UC11
+  usecase "UC-12 Mengelola Pelanggan" as UC12
+  usecase "UC-13 Mengelola Pesanan" as UC13
+  usecase "UC-14 Melihat Laporan\nPenjualan" as UC14
+  usecase "Mengunggah Gambar" as UCimg
+  usecase "Membuat Pesanan Manual" as UC13a
+  usecase "Mengubah Status Pesanan" as UC13b
+  usecase "Mengubah Status Pembayaran" as UC13c
+  usecase "Mengekspor Excel (.xlsx)" as UC14a
+}
+Admin --> UC5
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+UC10 <.. UCimg : <<extend>>
+UC11 <.. UCimg : <<extend>>
+UC13 <.. UC13a : <<extend>>
+UC13 <.. UC13b : <<extend>>
+UC13 <.. UC13c : <<extend>>
+UC14 <.. UC14a : <<extend>>
+@enduml

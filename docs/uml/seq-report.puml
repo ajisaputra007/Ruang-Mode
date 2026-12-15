@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+autonumber
+hide footbox
+actor Admin
+participant "ReportView\n(Vue)" as V
+participant "Admin\\ReportController" as C
+participant "SalesReport" as S
+participant "SalesReport\nSpreadsheet" as X
+database "PostgreSQL" as DB
+Admin -> V : pilih periode (Hari ini/Bulan ini/Tahun ini)
+V -> C : GET /admin/reports?period=monthly
+C -> S : new SalesReport(ReportPeriod)
+C -> S : summary(), topProducts(),\ntopCategories(), orders(10)
+S -> DB : query pesanan Sudah Bayar\ndalam rentang periode
+DB --> S : agregat
+C -> S : lowStockProducts(10)
+S -> DB : produk aktif stok <= 10
+C --> V : 200 {summary, top_products, ...}
+V --> Admin : kartu ringkasan & tabel laporan
+opt Ekspor Excel
+  Admin -> V : klik Ekspor Excel
+  V -> C : GET /admin/reports/export?period=monthly
+  C -> X : new SalesReportSpreadsheet(report)
+  X -> S : ambil ringkasan, produk terlaris, pesanan
+  X --> C : StreamedResponse (.xlsx)
+  C --> V : file laporan-penjualan.xlsx
+  V --> Admin : file terunduh
+end
+@enduml

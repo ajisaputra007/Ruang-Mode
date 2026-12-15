@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+!pragma layout smetana
+skinparam defaultFontSize 12
+node "Perangkat Pengguna" as client {
+  component "Browser\n(Chrome/Firefox/Edge)" as browser
+  artifact "Vue 3 SPA\n(Vue Router, Tailwind CSS 4)" as spa
+  database "localStorage\n(token, keranjang)" as ls
+}
+node "Web Server Frontend" as fe {
+  artifact "frontend/dist\n(HTML, JS, CSS statis)" as dist
+}
+node "Server Aplikasi (PHP 8.3–8.5)" as be {
+  component "Laravel 13 REST API\n/api/v1" as api
+  component "Sanctum\n(token Bearer)" as sanctum
+  component "OrderService\nSalesReport" as svc
+  component "PhpSpreadsheet" as xls
+  folder "storage/app/public\n(gambar upload)" as storage
+}
+node "Server Basis Data" as dbnode {
+  database "PostgreSQL 16\nruang_mode" as pg
+}
+browser --> dist : HTTPS (unduh SPA)
+browser ..> spa
+spa ..> ls
+spa --> api : HTTPS + JSON\nAuthorization: Bearer
+api --> sanctum
+api --> svc
+svc --> xls
+api --> storage
+svc --> pg : PDO pgsql
+@enduml

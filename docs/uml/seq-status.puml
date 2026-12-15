@@ -1,0 +1,34 @@
+@startuml
+!include _style.iuml
+autonumber
+hide footbox
+actor Admin
+participant "OrderDetailView\n(Vue)" as V
+participant "Admin\\OrderController" as C
+participant "OrderService" as S
+participant "OrderStatus\n(enum)" as E
+database "PostgreSQL" as DB
+Admin -> V : klik tombol status (mis. "Dibatalkan")
+V -> C : PATCH /admin/orders/{id}/status {status}
+C -> S : changeStatus(order, next)
+S -> DB : BEGIN; SELECT order ... FOR UPDATE
+S -> E : canTransitionTo(next)?
+alt transisi tidak sah
+  E --> S : false
+  S --> C : BusinessRuleViolation
+  C --> V : 409 {message}
+  V --> Admin : toast pesan kesalahan
+else transisi sah
+  E --> S : true
+  opt next = Dibatalkan
+    S -> DB : UPDATE products SET stock = stock + qty
+  end
+  opt next = Selesai dan metode COD
+    S -> S : payment_status = Sudah Bayar
+  end
+  S -> DB : UPDATE orders; COMMIT
+  S --> C : Order
+  C --> V : 200 {data: order, allowed_statuses}
+  V --> Admin : badge & timeline diperbarui
+end
+@enduml

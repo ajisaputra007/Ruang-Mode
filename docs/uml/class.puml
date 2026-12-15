@@ -1,0 +1,133 @@
+@startuml
+!include _style.iuml
+!pragma layout smetana
+hide empty members
+skinparam defaultFontSize 12
+
+class User {
+  - id : bigint
+  - name : string
+  - email : string
+  - password : string
+  - role : UserRole
+  - phone : string
+  - address : text
+  + orders() : HasMany
+  + isAdmin() : bool
+  + createToken(name) : Token
+}
+class Category {
+  - id : bigint
+  - name : string
+  - slug : string
+  - description : text
+  - image : string
+  - is_active : bool
+  + products() : HasMany
+  + scopeActive()
+}
+class Product {
+  - id : bigint
+  - category_id : bigint
+  - name, slug, sku : string
+  - price : int
+  - sale_price : int
+  - stock : int
+  - sizes, colors : json
+  - material, image : string
+  - is_active, is_featured : bool
+  + category() : BelongsTo
+  + scopeAvailable()
+  + isOnSale() : bool
+  + effectivePrice() : int
+}
+class Order {
+  - id : bigint
+  - order_number : string
+  - user_id : bigint
+  - subtotal, shipping_cost : int
+  - discount, total : int
+  - status : OrderStatus
+  - payment_method : PaymentMethod
+  - payment_status : PaymentStatus
+  - payment_reference : string
+  - shipping_address, notes : text
+  + items() : HasMany
+  + allowedPaymentStatuses() : array
+}
+class OrderItem {
+  - id : bigint
+  - order_id, product_id : bigint
+  - product_name : string
+  - price, quantity, subtotal : int
+  - size, color : string
+  + order() : BelongsTo
+  + product() : BelongsTo
+}
+enum UserRole {
+  Admin
+  Customer
+}
+enum OrderStatus {
+  Pending
+  Processing
+  Shipped
+  Completed
+  Cancelled
+  + nextStatuses() : array
+  + canTransitionTo(s) : bool
+}
+enum PaymentStatus {
+  Unpaid
+  Paid
+  Refunded
+  + nextStatuses() : array
+}
+enum PaymentMethod {
+  Transfer
+  EWallet
+  Cod
+  + isOnline() : bool
+  + referencePrefix() : string
+}
+enum ReportPeriod {
+  Today
+  Monthly
+  Yearly
+  + range() : array
+}
+class OrderService <<service>> {
+  + quote(items, lock) : array
+  + checkout(user, data) : Order
+  + createManual(user, data) : Order
+  + changeStatus(order, s) : Order
+  + changePaymentStatus(order, s) : Order
+  + delete(order) : void
+  - restoreStock(order) : void
+}
+class SalesReport <<service>> {
+  - period : ReportPeriod
+  + summary() : array
+  + topProducts(limit) : Collection
+  + topCategories() : Collection
+  + orders(limit) : Collection
+  + lowStockProducts(limit) : Collection
+}
+class SalesReportSpreadsheet <<export>> {
+  + download() : StreamedResponse
+}
+
+User "1" -- "0..*" Order : memiliki >
+Category "1" -- "0..*" Product : mengelompokkan >
+Order "1" *-- "1..*" OrderItem : berisi >
+Product "1" -- "0..*" OrderItem : dipesan pada >
+User ..> UserRole
+Order ..> OrderStatus
+Order ..> PaymentStatus
+Order ..> PaymentMethod
+OrderService ..> Order : membuat/mengubah
+OrderService ..> Product : cek & ubah stok
+SalesReport ..> ReportPeriod
+SalesReport ..> Order : membaca
+SalesReportSpreadsheet --> SalesReport
+@enduml

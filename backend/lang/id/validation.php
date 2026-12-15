@@ -1,0 +1,45 @@
+<?php
+
+return [
+    'required' => 'Isi :attribute terlebih dahulu.',
+    'string' => 'Masukkan teks untuk :attribute.',
+    'array' => 'Kirim :attribute sebagai daftar.',
+    'boolean' => 'Pilih nilai aktif atau nonaktif untuk :attribute.',
+    'integer' => 'Masukkan bilangan bulat untuk :attribute.',
+    'email' => 'Periksa kembali format alamat email.',
+    'lowercase' => 'Gunakan huruf kecil untuk :attribute.',
+    'unique' => ':Attribute sudah digunakan.',
+    'exists' => 'Pilihan :attribute sudah tidak tersedia.',
+    'in' => 'Pilih :attribute dari pilihan yang tersedia.',
+    'enum' => 'Pilih :attribute dari pilihan yang tersedia.',
+    'confirmed' => 'Ulangi kata sandi yang sama.',
+    'current_password' => 'Kata sandi saat ini belum sesuai.',
+    'different' => 'Gunakan :attribute yang berbeda dari :other.',
+    'digits_between' => 'Gunakan :min sampai :max digit untuk :attribute.',
+    'password' => [
+        'letters' => 'Sertakan huruf dalam kata sandi.',
+        'numbers' => 'Sertakan angka dalam kata sandi.',
+    ],
+    'image' => 'Pilih berkas gambar.',
+    'mimes' => 'Pilih berkas dengan format :values.',
+    'min' => [
+        'numeric' => 'Nilai minimum untuk :attribute adalah :min.',
+        'string' => 'Isi :attribute dengan sedikitnya :min karakter.',
+        'array' => 'Pilih sedikitnya :min item.',
+    ],
+    'max' => [
+        'numeric' => 'Nilai maksimum untuk :attribute adalah :max.',
+        'string' => 'Batasi :attribute hingga :max karakter.',
+        'array' => 'Batasi :attribute hingga :max item.',
+        'file' => 'Ukuran maksimum berkas adalah :max KB.',
+    ],
+    'attributes' => [
+        'name' => 'nama', 'password' => 'kata sandi', 'current_password' => 'kata sandi saat ini',
+        'phone' => 'nomor telepon', 'address' => 'alamat', 'shipping_address' => 'alamat pengiriman',
+        'payment_method' => 'metode pembayaran', 'payment_status' => 'status pembayaran',
+        'notes' => 'catatan', 'category_id' => 'kategori', 'user_id' => 'pelanggan',
+        'price' => 'harga', 'stock' => 'stok', 'shipping_cost' => 'ongkir', 'discount' => 'diskon',
+        'description' => 'deskripsi', 'items' => 'isi keranjang', 'items.*.quantity' => 'jumlah barang',
+        'items.*.product_id' => 'produk', 'colors' => 'warna', 'sizes' => 'ukuran', 'image' => 'gambar',
+    ],
+];

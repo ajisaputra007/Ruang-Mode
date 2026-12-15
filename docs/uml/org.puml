@@ -1,0 +1,13 @@
+@startwbs
+<style>
+wbsDiagram {
+  node { BackgroundColor #FFFFFF; LineColor #374151; FontSize 13; RoundCorner 6; Padding 8 }
+  arrow { LineColor #374151 }
+  :depth(0) { BackgroundColor #EEF2F7; FontStyle bold }
+}
+</style>
+* Pemilik / Manajer Toko
+** Admin Operasional\ndan Penjualan Online
+** Staf Gudang\ndan Pengemasan
+** Customer Service
+@endwbs

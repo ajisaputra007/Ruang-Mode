@@ -1,0 +1,29 @@
+@startuml
+!include _style.iuml
+autonumber
+hide footbox
+actor Pengguna
+participant "LoginView\n(Vue)" as V
+participant "auth store\n+ http.js" as A
+participant "AuthController" as C
+participant "LoginRequest" as R
+database "PostgreSQL" as DB
+Pengguna -> V : isi email & password, klik Masuk
+V -> A : login(email, password)
+A -> C : POST /api/v1/auth/login
+C -> R : validasi + throttle 10/menit
+R --> C : data valid
+C -> DB : cari user berdasarkan email
+DB --> C : user
+alt password cocok
+  C -> DB : simpan personal_access_token
+  C --> A : 200 {data: user, token}
+  A -> A : simpan token di localStorage
+  A --> V : user (role)
+  V --> Pengguna : arahkan ke Dashboard (admin)\natau Beranda (pelanggan)
+else salah
+  C --> A : 422 "Email atau password salah."
+  A --> V : ApiError
+  V --> Pengguna : tampilkan pesan di bawah field
+end
+@enduml

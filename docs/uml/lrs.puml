@@ -1,0 +1,72 @@
+@startuml
+!include _style.iuml
+!pragma layout smetana
+left to right direction
+hide methods
+hide circle
+skinparam defaultFontSize 12
+entity "users" as users {
+  **id** (PK)
+  --
+  name
+  email (UQ)
+  password
+  role
+  phone
+  address
+  remember_token
+  created_at, updated_at
+}
+entity "categories" as categories {
+  **id** (PK)
+  --
+  name
+  slug (UQ)
+  description
+  image
+  is_active
+  created_at, updated_at
+}
+entity "products" as products {
+  **id** (PK)
+  --
+  //category_id// (FK)
+  name, slug (UQ)
+  sku (UQ)
+  description
+  price, sale_price
+  stock
+  sizes, colors
+  material, image
+  is_active, is_featured
+  created_at, updated_at
+}
+entity "orders" as orders {
+  **id** (PK)
+  --
+  order_number (UQ)
+  //user_id// (FK)
+  subtotal, shipping_cost
+  discount, total
+  status
+  payment_method
+  payment_status
+  payment_reference (UQ)
+  shipping_address, notes
+  created_at, updated_at
+}
+entity "order_items" as items {
+  **id** (PK)
+  --
+  //order_id// (FK)
+  //product_id// (FK)
+  product_name
+  price, quantity, subtotal
+  size, color
+  created_at, updated_at
+}
+users "1" -- "N" orders
+categories "1" -- "N" products
+orders "1" -- "N" items
+products "1" -- "N" items
+@enduml

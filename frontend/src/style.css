@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+
+  /* Mawar lembut, krem, dan tinta hangat */
+  --color-stone-50: #fbf9f6;
+  --color-stone-800: #483f3b;
+  --color-stone-900: #393330;
+  --color-brand-50: #faf5f4;
+  --color-brand-100: #f2e6e5;
+  --color-brand-200: #e4cccf;
+  --color-brand-500: #9a7281;
+  --color-brand-600: #805c69;
+  --color-brand-700: #644855;
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-800 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn border border-brand-200 bg-brand-100 text-brand-700 hover:bg-brand-200;
+}
+@utility btn-secondary {
+  @apply btn border border-stone-300 bg-white text-stone-700 hover:bg-stone-100;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+}
+@utility btn-sm {
+  @apply px-3 py-1.5 text-xs;
+}
+
+@layer components {
+  .input {
+    @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-800
+      placeholder:text-stone-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none
+      disabled:bg-stone-50 disabled:text-stone-500 aria-[invalid=true]:border-red-400;
+  }
+  .card { @apply rounded-xl border border-stone-200 bg-white; }
+  .page-title { @apply font-display text-2xl font-semibold text-stone-900 sm:text-3xl; }
+  .table-base { @apply w-full text-left text-sm; }
+  .table-base th { @apply px-4 py-3 text-xs font-semibold tracking-wide text-stone-500 uppercase; }
+  .table-base td { @apply border-t border-stone-100 px-4 py-3 align-middle; }
+}
+
+/* Lookbook */
+.lookbook { --paper: #eef2f5; --ink: #4e6476; --tint: #d5e1e9; background: var(--paper); overflow: clip; transition: background-color .4s; }
+.lookbook[data-look="Rajut"] { --paper: #f0f3ea; --ink: #54644f; --tint: #dce5d5; }
+.lookbook[data-look="Floral"] { --paper: #faf0f1; --ink: #785965; --tint: #efdbdf; }
+.lookbook-inner { max-width: 80rem; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3%; padding: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 4vw, 4rem); }
+.lookbook-copy { padding-block: 1rem; }
+.collection-label { color: var(--ink); font-weight: 650; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; }
+.lookbook h1 { margin: 1.15rem 0; font: 500 clamp(3rem, 5.8vw, 5.8rem)/1.02 var(--font-display); letter-spacing: -.055em; color: #463e3b; }
+.lookbook h1 em { color: var(--ink); font-family: Georgia, serif; }
+.lookbook-intro { max-width: 27rem; color: #554c46; line-height: 1.65; }
+.look-picker,.catalog-categories { display: flex; flex-wrap: wrap; gap: .45rem; }
+.look-picker { margin-block: 1.5rem 1rem; }
+.look-picker button,.catalog-categories button { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; padding: .35rem .85rem; border: 1px solid #ac9e91; border-radius: 3rem; font-size: .875rem; cursor: pointer; transition: background .18s, color .18s, transform .18s; }
+.look-picker button { padding-left: .38rem; }
+.look-picker img { width: 1.75rem; height: 1.75rem; object-fit: cover; object-position: center 25%; border-radius: 50%; }
+.look-picker button[aria-pressed=true],.catalog-categories button[aria-pressed=true] { background: var(--tint, var(--color-brand-100)); border-color: var(--ink, var(--color-brand-600)); color: var(--ink, var(--color-brand-700)); font-weight: 650; }
+.lookbook-action { display: inline-flex; align-items: center; gap: 2rem; padding: .85rem 1.3rem; background: var(--tint); color: var(--ink); border-radius: .45rem; font-weight: 600; }
+.lookbook-action span { transition: transform .2s; }
+.lookbook-action:hover span { transform: translateX(4px); }
+.lookbook-photos { position: relative; margin-left: 6%; }
+.lookbook-frame { position: relative; height: clamp(24rem, 37vw, 31rem); overflow: hidden; border-radius: 46% 46% .6rem .6rem / 29% 29% .6rem .6rem; }
+.lookbook-cover { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; animation: look-in .45s ease-out; }
+.lookbook-story { animation: look-in .3s ease-out; }
+@keyframes look-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.lookbook-preview { position: absolute; width: 30%; bottom: 4%; left: -10%; padding: .4rem; background: #fffaf2; transform: rotate(-6deg); box-shadow: 0 .35rem 1.2rem #51433c24; transition: transform .22s; cursor: pointer; }
+.lookbook-preview img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.lookbook-preview span { display: flex; align-items: center; justify-content: space-between; padding: .3rem .2rem 0; font: italic 1rem Georgia, serif; color: #493b35; }
+.lookbook-preview b { font: 1rem var(--font-sans); }
+.category-index { border-bottom: 1px solid #d9d2ca; padding-bottom: 1.8rem; }
+.category-index div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.category-index a { display: inline-flex; align-items: center; gap: .65rem; padding: .35rem .9rem .35rem .35rem; border: 1px solid #d9d2ca; border-radius: 2rem; font-size: .9rem; transition: background .2s, transform .2s; }
+.category-index img { width: 2.4rem; height: 2.4rem; border-radius: 50%; object-fit: cover; }
+.category-index a span { color: var(--color-brand-600); }
+.catalog-categories { margin-top: 1.5rem; border-block: 1px solid #ded7cf; padding: 1rem 0; }
+.photo-open { position: absolute; right: 1rem; bottom: 1rem; border-radius: 3rem; background: #fffaf4; color: #352b27; padding: .65rem 1rem; font-size: .875rem; font-weight: 600; cursor: zoom-in; }
+.photo-dialog { position: fixed; margin: auto; background: transparent; max-height: 98dvh; max-width: 96vw; color: white; }
+.photo-dialog[open] { display: grid; justify-items: center; gap: .6rem; padding: .5rem; }
+.photo-dialog img { max-height: 83dvh; max-width: 90vw; object-fit: contain; }
+.photo-dialog::backdrop { background: rgb(27 22 20 / 90%); }
+@media (hover: hover) {
+  .lookbook-preview:hover,.lookbook-preview:focus-visible { transform: translateY(-4px) rotate(-2deg); }
+  .category-index a:hover,.catalog-categories button:hover,.look-picker button:hover { transform: translateY(-2px); border-color: #73565e; }
+}
+@media (max-width: 640px) {
+  .lookbook-inner { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 1.4rem 1.6rem; }
+  .lookbook-copy { padding: 0; }
+  .look-picker { margin-block: 1rem .85rem; }
+  .lookbook-photos { margin-left: 9%; }
+  .lookbook-frame { height: clamp(14rem, 63vw, 19rem); border-radius: 5rem .7rem .7rem .7rem; }
+  .lookbook-preview { width: min(30%, 7rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

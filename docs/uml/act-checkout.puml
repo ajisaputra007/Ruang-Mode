@@ -1,0 +1,48 @@
+@startuml
+!include _style.iuml
+|Pelanggan|
+start
+:Mencari / memfilter produk di Katalog;
+:Membuka detail produk;
+:Memilih ukuran, warna, jumlah;
+:Klik "Tambah ke keranjang";
+|Sistem|
+:Simpan item di keranjang browser
+(kunci: produk + ukuran + warna);
+:POST /cart/quote — hitung ulang
+harga, stok, varian, ongkir;
+|Pelanggan|
+:Membuka Keranjang lalu
+"Lanjut ke checkout";
+|Sistem|
+if (Sudah login sebagai pelanggan?) then (Belum)
+  :Arahkan ke halaman Masuk
+  dengan redirect ke checkout;
+  stop
+else (Sudah)
+endif
+|Pelanggan|
+:Mengisi alamat, catatan,
+memilih metode pembayaran;
+:Klik "Buat pesanan";
+|Sistem|
+:Mulai transaksi DB, kunci baris produk
+(SELECT ... FOR UPDATE);
+if (Semua item valid & stok cukup?) then (Tidak)
+  :Batalkan transaksi, tampilkan
+  error per item (422);
+  stop
+else (Ya)
+endif
+:Simpan orders + order_items (snapshot);
+:Kurangi stok produk;
+if (Metode online (transfer/e-wallet)?) then (Ya)
+  :Status Diproses / Sudah Bayar
+  + referensi VA-/TRX-;
+else (COD)
+  :Status Menunggu / Belum Bayar;
+endif
+:Kosongkan keranjang, tampilkan
+detail pesanan baru;
+stop
+@enduml

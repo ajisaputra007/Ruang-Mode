@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+|Admin|
+start
+:Membuka menu Produk,
+Kategori, atau Pelanggan;
+|Sistem|
+:Tampilkan daftar
++ pencarian & filter;
+|Admin|
+if (Aksi?) then (Tambah / Edit)
+  :Mengisi form data;
+  |Sistem|
+  :Validasi Form Request;
+  if (Valid?) then (Ya)
+    :Simpan data, slug,
+    dan gambar;
+      else (Tidak)
+    :Tampilkan error (422);
+  endif
+else (Hapus)
+  |Admin|
+  :Konfirmasi penghapusan;
+  |Sistem|
+  if (Masih dipakai\ndata lain?) then (Ya)
+    :Tolak dengan pesan 409
+    (sarankan nonaktifkan);
+  else (Tidak)
+    :Hapus data;
+  endif
+endif
+stop
+@enduml

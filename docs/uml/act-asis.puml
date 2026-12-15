@@ -1,0 +1,45 @@
+@startuml
+!include _style.iuml
+|Pelanggan|
+start
+:Melihat katalog produk
+di media sosial / katalog;
+:Memilih produk dan
+menanyakan ketersediaan;
+:Melakukan pemesanan
+melalui chat / telepon;
+:Melakukan transfer
+pembayaran manual;
+
+|Admin|
+:Menerima pesanan
+melalui chat / telepon;
+:Cek stok dan harga
+secara manual;
+if (Stok tersedia?) then (Ya)
+  :Mengirim informasi
+nomor rekening;
+  :Memverifikasi bukti
+transfer secara manual;
+  :Mencatat pesanan di
+buku / spreadsheet;
+  :Menyiapkan dan
+mengirim barang;
+else (Tidak)
+  :Menginformasikan
+stok habis;
+  stop
+endif
+
+|Pelanggan|
+:Menerima barang;
+:Memberikan konfirmasi
+penerimaan;
+
+|Admin|
+:Mengubah status catatan
+secara manual;
+:Menyusun laporan
+penjualan manual;
+stop
+@enduml

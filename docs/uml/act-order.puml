@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+|Admin|
+start
+:Membuka menu Pesanan;
+:Mencari / memfilter;
+if (Aksi?) then (Buat pesanan manual)
+  :Mengisi form
+  pesanan manual;
+  |Sistem|
+  :Validasi stok
+  dan varian;
+  :Simpan pesanan
+  (Menunggu/Belum Bayar),
+  kurangi stok;
+else (Proses pesanan)
+  |Admin|
+  :Membuka detail pesanan;
+  |Sistem|
+  :Tampilkan detail dan
+  tombol status sah;
+  |Admin|
+  :Memilih status baru;
+  |Sistem|
+  if (Transisi sah?) then (Tidak)
+    :Tolak (409);
+    stop
+  else (Ya)
+  endif
+  if (Status baru = Dibatalkan?) then (Ya)
+    :Kembalikan stok;
+  else (Tidak)
+    if (Selesai & COD?) then (Ya)
+      :Tandai lunas;
+    else (Tidak)
+    endif
+  endif
+  :Simpan perubahan;
+endif
+stop
+@enduml

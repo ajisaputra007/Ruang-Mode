@@ -1,0 +1,40 @@
+@startuml
+!include _style.iuml
+|Pengunjung|
+start
+if (Sudah punya akun?) then (Belum)
+  :Membuka halaman Daftar;
+  :Mengisi form registrasi;
+  |Sistem|
+  :Validasi data
+  (email unik, password);
+  if (Valid?) then (Tidak)
+    :Tampilkan error (422);
+    stop
+  else (Ya)
+    :Simpan user
+    role customer;
+  endif
+else (Sudah)
+  |Pengunjung|
+  :Membuka halaman Masuk;
+  :Mengisi email dan password;
+  |Sistem|
+    if (Kredensial cocok?) then (Tidak)
+    :Tampilkan pesan
+    login gagal;
+    stop
+  else (Ya)
+  endif
+endif
+:Buat token Sanctum dan
+kirim data user + token;
+:Frontend simpan token
+di localStorage;
+if (Role = admin?) then (Ya)
+  :Arahkan ke Dashboard Admin;
+else (Tidak)
+  :Arahkan ke Beranda;
+endif
+stop
+@enduml

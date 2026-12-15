@@ -1,0 +1,57 @@
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 13
+skinparam ArrowColor #374151
+skinparam ArrowFontSize 11
+skinparam TitleFontSize 15
+skinparam RoundCorner 8
+skinparam wrapWidth 190
+skinparam maxMessageSize 190
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  FontColor #111827
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #B45309
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  TitleFontStyle bold
+  TitleBackgroundColor #EEF2F7
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+}
+skinparam actorStyle awesome
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+  HeaderBackgroundColor #EEF2F7
+}
+skinparam classAttributeIconSize 0
+skinparam sequence {
+  ParticipantBackgroundColor #EEF2F7
+  ParticipantBorderColor #374151
+  LifeLineBorderColor #9CA3AF
+  ActorBorderColor #374151
+  ActorBackgroundColor #FFFFFF
+  GroupBackgroundColor #F9FAFB
+}
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+}
+skinparam node {
+  BackgroundColor #F9FAFB
+  BorderColor #374151
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #374151
+}

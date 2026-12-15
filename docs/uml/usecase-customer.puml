@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+!pragma layout smetana
+left to right direction
+skinparam bottomMargin 10
+actor "Pengunjung" as Guest
+actor "Pelanggan" as Cust
+Guest <|-- Cust
+rectangle "Sistem E-Commerce Ruang Mode — Sisi Toko" {
+  usecase "UC-05 Login / Logout" as UC5
+  usecase "UC-01 Melihat Katalog\ndan Mencari Produk" as UC1
+  usecase "UC-02 Melihat Detail Produk" as UC2
+  usecase "UC-03 Mengelola Keranjang" as UC3
+  usecase "UC-04 Registrasi Akun" as UC4
+  usecase "UC-06 Checkout\ndan Pembayaran" as UC6
+  usecase "UC-07 Melihat Riwayat\ndan Detail Pesanan" as UC7
+  usecase "UC-08 Mengelola Profil\ndan Password" as UC8
+  usecase "Menghitung Ulang\nHarga, Stok, Ongkir" as UCQ
+}
+Cust --> UC5
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Guest --> UC4
+Cust --> UC6
+Cust --> UC7
+Cust --> UC8
+UC3 ..> UCQ : <<include>>
+UC6 ..> UCQ : <<include>>
+@enduml

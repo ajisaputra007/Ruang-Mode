@@ -1,0 +1,24 @@
+@startuml
+!include _style.iuml
+!pragma layout smetana
+skinparam defaultFontSize 12
+state "Status Pesanan" as SP {
+  [*] --> Menunggu : checkout COD /\npesanan manual
+  [*] --> Diproses : checkout transfer /\ne-wallet (langsung lunas)
+  Menunggu --> Diproses : admin proses
+  Menunggu --> Dibatalkan : admin batalkan\n/ stok dikembalikan
+  Diproses --> Dikirim : admin kirim
+  Diproses --> Dibatalkan : admin batalkan\n/ stok dikembalikan
+  Dikirim --> Selesai : admin selesaikan\n[sudah bayar atau COD]
+  Selesai --> [*]
+  Dibatalkan --> [*]
+}
+state "Status Pembayaran" as PB {
+  state "Belum Bayar" as BelumBayar
+  state "Sudah Bayar" as SudahBayar
+  [*] --> BelumBayar
+  BelumBayar --> SudahBayar : admin konfirmasi\n[pesanan tidak batal]
+  SudahBayar --> Dikembalikan : refund\n[pesanan dibatalkan]
+  Dikembalikan --> [*]
+}
+@enduml

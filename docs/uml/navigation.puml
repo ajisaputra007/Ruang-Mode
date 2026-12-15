@@ -1,0 +1,34 @@
+@startwbs
+<style>
+wbsDiagram {
+  node { BackgroundColor #FFFFFF; LineColor #374151; FontSize 12; RoundCorner 6 }
+  arrow { LineColor #374151 }
+  :depth(0) { BackgroundColor #EEF2F7; FontStyle bold }
+  :depth(1) { BackgroundColor #F9FAFB; FontStyle bold }
+}
+</style>
+* Ruang Mode
+** Toko (StoreLayout)
+*** Beranda /
+*** Katalog /produk
+**** Detail Produk\n/produk/:slug
+*** Keranjang /keranjang
+**** Checkout /checkout*
+***** Detail Pesanan\n/akun/pesanan/:id*
+*** Masuk /masuk
+*** Daftar /daftar
+*** Pesanan Saya\n/akun/pesanan*
+*** Profil /akun/profil*
+** Panel Admin /admin**
+*** Dashboard
+*** Kategori
+**** Tambah / Edit
+*** Produk
+**** Tambah / Edit
+*** Pelanggan
+**** Tambah / Edit
+*** Pesanan
+**** Buat Pesanan
+**** Detail Pesanan
+*** Laporan
+@endwbs

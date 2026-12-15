@@ -1,0 +1,20 @@
+# PostgreSQL untuk pengembangan lokal: `docker compose up -d`
+# Kredensial sama dengan backend/.env.example.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ruang_mode
+      POSTGRES_USER: ruang_mode
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "55432:5432"   # port host 55432 agar tidak bentrok dengan PostgreSQL lain di 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ruang_mode"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

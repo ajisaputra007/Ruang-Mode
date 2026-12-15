@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+|Admin|
+start
+:Membuka menu Laporan;
+:Memilih periode: Hari ini,
+Bulan ini, atau Tahun ini;
+|Sistem|
+:Tentukan rentang waktu
+periode, zona Asia/Jakarta;
+:Ambil pesanan berstatus Sudah Bayar
+dalam rentang periode;
+:Hitung pendapatan, jumlah pesanan,
+rata-rata nilai pesanan;
+:Susun produk terlaris, kategori terlaris,
+pesanan lunas terbaru, stok menipis;
+:Tampilkan laporan;
+|Admin|
+if (Ekspor Excel?) then (Ya)
+  |Sistem|
+  :Buat workbook PhpSpreadsheet
+  (Ringkasan, Produk Terlaris, Pesanan);
+  :Kirim file .xlsx untuk diunduh;
+else (Tidak)
+endif
+stop
+@enduml

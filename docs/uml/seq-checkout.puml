@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+autonumber
+hide footbox
+actor Pelanggan
+participant "CheckoutView\n(Vue)" as V
+participant "Account\\OrderController" as C
+participant "CheckoutRequest" as R
+participant "OrderService" as S
+database "PostgreSQL" as DB
+Pelanggan -> V : isi alamat & metode bayar, klik Buat pesanan
+V -> C : POST /account/orders (Bearer token)\n{items[], shipping_address, payment_method, notes}
+C -> R : validasi input
+R --> C : data valid
+C -> S : checkout(user, data)
+S -> DB : BEGIN TRANSACTION
+S -> DB : SELECT produk ... FOR UPDATE
+S -> S : quote(): cek aktif, varian, stok,\nhitung harga efektif & ongkir
+alt ada item tidak valid
+  S --> C : ValidationException
+  C --> V : 422 error per item
+  V --> Pelanggan : tampilkan item bermasalah
+else semua valid
+  S -> DB : INSERT orders (status & pembayaran\nsesuai metode, referensi VA-/TRX-)
+  S -> DB : INSERT order_items (snapshot)
+  S -> DB : UPDATE products SET stock = stock - qty
+  S -> DB : COMMIT
+  S --> C : Order
+  C --> V : 201 {data: order}
+  V -> V : kosongkan keranjang
+  V --> Pelanggan : halaman detail pesanan baru
+end
+@enduml

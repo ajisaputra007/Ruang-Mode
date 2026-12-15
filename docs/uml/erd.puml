@@ -1,0 +1,61 @@
+@startchen
+!pragma layout smetana
+left to right direction
+entity USERS {
+  id <<key>>
+  name
+  email
+  role
+  phone
+  address
+}
+entity CATEGORIES {
+  id <<key>>
+  name
+  slug
+  is_active
+}
+entity PRODUCTS {
+  id <<key>>
+  sku
+  name
+  price
+  sale_price
+  stock
+  sizes
+  colors
+}
+entity ORDERS {
+  id <<key>>
+  order_number
+  total
+  status
+  payment_method
+  payment_status
+}
+entity ORDER_ITEMS {
+  id <<key>>
+  product_name
+  price
+  quantity
+  subtotal
+  size
+  color
+}
+relationship MEMBUAT {
+}
+relationship MEMILIKI {
+}
+relationship BERISI {
+}
+relationship DIPESAN {
+}
+USERS -1- MEMBUAT
+MEMBUAT -N- ORDERS
+CATEGORIES -1- MEMILIKI
+MEMILIKI -N- PRODUCTS
+ORDERS -1- BERISI
+BERISI -N- ORDER_ITEMS
+PRODUCTS -1- DIPESAN
+DIPESAN -N- ORDER_ITEMS
+@endchen
