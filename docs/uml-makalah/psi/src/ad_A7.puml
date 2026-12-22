@@ -1,0 +1,41 @@
+@startuml ad_A7
+!include style.iuml
+' merge a: A B
+|Admin|
+start
+:Membuka form
+Buat Pesanan;
+|Sistem|
+:Memuat pelanggan dan
+produk aktif;
+|Admin|
+(a)
+:Memilih pelanggan, produk,
+jumlah, ongkir, diskon, metode;
+|Sistem|
+:Menghitung pratinjau harga
+dan stok (/cart/quote);
+if (Semua item\nvalid?) then ([ya])
+else ([tidak])
+  :Menampilkan kesalahan
+  per item;
+  (A)
+  detach
+endif
+|Admin|
+:Menekan "Buat
+pesanan";
+|Sistem|
+:Mengunci baris produk, lalu
+memeriksa stok dan diskon;
+if (Item dan diskon\nvalid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan (HTTP 422);
+  (B)
+  detach
+endif
+:Menyimpan pesanan (Menunggu,
+Belum Bayar), mengurangi stok;
+stop
+@enduml

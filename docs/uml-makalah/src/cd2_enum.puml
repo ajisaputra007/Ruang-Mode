@@ -1,0 +1,53 @@
+@startuml cd2_enum
+!include style.iuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam roundCorner 0
+hide empty members
+
+enum OrderStatus <<enumeration>> {
+  Pending
+  Processing
+  Shipped
+  Completed
+  Cancelled
+  --
+  + label() : string
+  + nextStatuses() : OrderStatus [*]
+  + canTransitionTo(next : OrderStatus) : bool
+}
+enum PaymentStatus <<enumeration>> {
+  Unpaid
+  Paid
+  Refunded
+  --
+  + label() : string
+  + nextStatuses() : PaymentStatus [*]
+  + canTransitionTo(next : PaymentStatus) : bool
+}
+enum PaymentMethod <<enumeration>> {
+  Transfer
+  EWallet
+  Cod
+  --
+  + label() : string
+  + isOnline() : bool
+  + referencePrefix() : string [0..1]
+}
+enum UserRole <<enumeration>> {
+  Admin
+  Customer
+}
+enum ReportPeriod <<enumeration>> {
+  Today
+  Monthly
+  Yearly
+  --
+  + label() : string
+  + range() : DateTime [2]
+}
+OrderStatus -[hidden]right- PaymentStatus
+OrderStatus -[hidden]down- PaymentMethod
+PaymentMethod -[hidden]right- ReportPeriod
+PaymentStatus -[hidden]down- UserRole
+@enduml

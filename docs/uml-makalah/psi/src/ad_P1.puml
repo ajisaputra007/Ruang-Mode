@@ -1,0 +1,43 @@
+@startuml ad_P1
+!include style.iuml
+' merge a: A
+|Pelanggan|
+start
+:Membuka halaman Masuk
+atau dialihkan dari
+halaman yang perlu login;
+(a)
+:Mengisi email dan
+password, lalu menekan
+"Masuk";
+|Sistem|
+if (Lebih dari 10 percobaan\ndalam 1 menit?) then ([tidak])
+else ([ya])
+  :Menolak (HTTP 429);
+  stop
+endif
+if (Email dan password\ncocok?) then ([ya])
+else ([tidak])
+  :Menampilkan "Email
+  atau password salah."
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Membuat token akses,
+menyimpannya di
+localStorage;
+if (Ada redirect\ninternal?) then ([ya])
+  :Membuka halaman
+  asal, mis. Checkout;
+else ([tidak])
+  if (Peran?) then ([pelanggan])
+    :Membuka
+    Beranda;
+  else ([admin])
+    :Membuka
+    Dashboard;
+  endif
+endif
+stop
+@enduml

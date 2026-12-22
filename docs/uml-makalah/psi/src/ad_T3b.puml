@@ -1,0 +1,39 @@
+@startuml ad_T3b
+!include style.iuml
+' merge a: A
+|Tamu|
+start
+:Membuka halaman
+Keranjang;
+|Sistem|
+if (Keranjang kosong?) then ([tidak])
+else ([ya])
+  :Menampilkan
+  "Keranjang masih
+  kosong";
+  stop
+endif
+(a)
+:Menghitung ulang harga,
+stok, varian, dan ongkir
+(POST /cart/quote);
+if (Semua item\nvalid?) then ([ya])
+  :Menampilkan ringkasan
+  dan tombol checkout;
+else ([tidak])
+  :Menampilkan pesan
+  per item;
+endif
+|Tamu|
+if (Mengubah jumlah\natau menghapus item?) then ([tidak])
+  stop
+else ([ya])
+endif
+:Mengubah jumlah atau
+menekan "Hapus";
+|Sistem|
+:Memperbarui keranjang
+di localStorage;
+(A)
+detach
+@enduml

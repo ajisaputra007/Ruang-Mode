@@ -1,0 +1,28 @@
+@startuml sd_A8a
+!include seq.iuml
+actor Admin as U
+boundary ":OrderDetail\nView" as V
+control ":Admin\\Order\nController" as C
+control ":Order\nService" as S
+entity ":Order" as O
+U -> V ++ : klik tombol\nstatus tujuan
+V -> V : confirm("Ubah\nstatus ...?")
+opt dikonfirmasi
+  V -> C ++ : PATCH .../status
+  C -> S ++ : changeStatus(\norder, next)
+  S -> S : DB::transaction()
+  S -> O ++ : lockForUpdate()\n->findOrFail(id)
+  O -->> S -- : order
+  S -> S : canTransition\nTo(next)
+  break transisi tidak diizinkan
+    S -->> C : BusinessRule\nViolation
+    C -->> V : 409 "Status ...\ntidak dapat diubah\nmenjadi ..."
+    V -->> U : toast galat
+  end
+  ref over S, O : Efek perubahan\nstatus (lanjutan)
+  S -->> C -- : order
+  C -->> V -- : 200
+  V -->> U : "Pesanan diperbarui."
+end
+deactivate V
+@enduml

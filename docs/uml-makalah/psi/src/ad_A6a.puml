@@ -1,0 +1,32 @@
+@startuml ad_A6a
+!include style.iuml
+' merge a: A
+|Admin|
+start
+:Membuka menu
+Pelanggan;
+|Sistem|
+:Menampilkan daftar
+pelanggan (cari nama,
+email, No. HP);
+|Admin|
+:Menekan "Tambah" atau
+"Edit" pada daftar;
+(a)
+:Mengisi nama, email,
+No. HP, alamat, password,
+lalu menekan "Simpan";
+|Sistem|
+if (Data valid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan per kolom
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Menyimpan pelanggan
+(peran pelanggan),
+kembali ke daftar;
+stop
+@enduml

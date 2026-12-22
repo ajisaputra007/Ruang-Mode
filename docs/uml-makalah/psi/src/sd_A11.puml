@@ -1,0 +1,29 @@
+@startuml sd_A11
+!include seq.iuml
+actor Admin as U
+boundary ":ReportView" as V
+control ":Report\nController" as C
+control ":SalesReport" as R
+control ":SalesReport\nSpreadsheet" as X
+entity ":Order" as O
+U -> V ++ : pilih periode
+V -> C ++ : GET\n/admin/reports
+C -> R ** : new(period)
+C -> R ++ : summary(),\ntopProducts(),\ntopCategories(),\norders(10)
+R -> O ++ : Sudah Bayar,\ndalam periode
+O -->> R --
+R -->> C --
+C -->> V -- : 200 {data}
+V -->> U : ringkasan\ndan tabel
+opt klik "Ekspor Excel"
+  V -> C ++ : GET .../export
+  C -> X ** : new(report)
+  C -> X ++ : download()
+  X -> R ++ : summary(),\ntopProducts(),\norders()
+  R -->> X --
+  X -->> C -- : Streamed\nResponse
+  C -->> V -- : file .xlsx
+  V -->> U : unduh\nLaporan_Penjualan\n_{periode}_{tgl}.xlsx
+end
+deactivate V
+@enduml

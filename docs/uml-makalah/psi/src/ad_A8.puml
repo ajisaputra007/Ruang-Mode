@@ -1,0 +1,36 @@
+@startuml ad_A8
+!include style.iuml
+|Admin|
+start
+:Menekan tombol status di
+detail pesanan, konfirmasi;
+|Sistem|
+:Mengunci baris
+pesanan;
+if (Transisi\ndiizinkan?) then ([ya])
+else ([tidak])
+  :Menolak (HTTP 409) "Status
+  ... tidak dapat diubah";
+  stop
+endif
+if (Status baru\nDibatalkan?) then ([ya])
+  :Mengembalikan stok
+  semua item;
+else ([tidak])
+endif
+if (Status baru Selesai\ndan belum lunas?) then ([tidak])
+else ([ya])
+  if (Metode\nCOD?) then ([ya])
+    :Menandai
+    Sudah Bayar;
+  else ([tidak])
+    :Menolak (HTTP 409)
+    "Konfirmasi pembayaran...";
+    stop
+  endif
+endif
+:Menyimpan status baru,
+menampilkan "Pesanan
+diperbarui.";
+stop
+@enduml

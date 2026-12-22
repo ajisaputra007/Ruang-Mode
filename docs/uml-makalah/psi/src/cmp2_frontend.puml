@@ -1,0 +1,26 @@
+@startuml cmp2_frontend
+!include cmp.iuml
+component "Frontend SPA" <<Vue 3>> as FE {
+  component "Router\n(router.js)" as R
+  component "Layouts" as L
+  component "Views" as V
+  component "Components" as C
+  component "Composables" as K
+  component "Stores\n(auth, cart, toast)" as S
+  component "API Client\n(api/index.js,\napi/http.js)" as A
+}
+interface "REST API /api/v1" as API
+interface "localStorage" as LS
+R ..> L : <<use>>
+R ..> V : <<use>>
+L ..> C : <<use>>
+V ..> C : <<use>>
+V ..> K : <<use>>
+V ..> A : <<use>>
+K ..> S : <<use>>
+K ..> A : <<use>>
+L ..> S : <<use>>
+S ..> A : <<use>>
+A ..> API : <<use>>
+S ..> LS : <<use>>
+@enduml

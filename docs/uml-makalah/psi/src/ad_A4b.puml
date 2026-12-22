@@ -1,0 +1,31 @@
+@startuml ad_A4b
+!include style.iuml
+|Admin|
+start
+:Membuka menu
+Kategori;
+|Sistem|
+:Menampilkan daftar
+kategori (cari, 10
+per halaman);
+|Admin|
+:Menekan "Hapus" pada
+baris kategori;
+if (Mengonfirmasi?) then ([ya])
+else ([tidak])
+  stop
+endif
+|Sistem|
+if (Masih berisi\nproduk?) then ([tidak])
+  :Menghapus file
+gambar dan data
+kategori;
+  :Menampilkan "... dihapus."
+  dan memuat ulang daftar;
+else ([ya])
+  :Menolak (HTTP 409),
+menampilkan "Kategori
+masih memiliki produk...";
+endif
+stop
+@enduml

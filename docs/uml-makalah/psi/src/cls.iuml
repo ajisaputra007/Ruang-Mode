@@ -1,0 +1,19 @@
+!include style.iuml
+!pragma layout elk
+skinparam roundCorner 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #000000
+skinparam ClassHeaderBackgroundColor #FFFFFF
+skinparam ClassFontSize 13
+skinparam ClassFontStyle bold
+skinparam ClassAttributeFontSize 13
+skinparam ClassStereotypeFontSize 13
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #000000
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageFontSize 13
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam InterfaceBorderColor #000000
+hide circle
+hide empty members
+skinparam linetype ortho

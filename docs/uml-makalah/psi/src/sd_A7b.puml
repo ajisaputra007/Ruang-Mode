@@ -1,0 +1,32 @@
+@startuml sd_A7b
+!include seq.iuml
+actor Admin as U
+boundary ":OrderCreate\nView" as V
+control ":Admin\\Order\nController" as C
+entity ":User" as E
+control ":Order\nService" as S
+entity ":Product" as P
+U -> V ++ : klik "Buat\npesanan"
+V -> C ++ : POST\n/admin/orders
+C -> C : validasi Store\nOrderRequest
+break tidak valid
+  C -->> V : 422 errors
+  V -->> U : pesan galat
+end
+C -> E ++ : findOrFail(\nuser_id)
+E -->> C --
+C -> S ++ : createManual():\nMenunggu, Belum Bayar
+S -> S : DB::transaction():\nquote(items, lock\nProducts: true)
+S -> P ++ : lockForUpdate()\n->get()
+P -->> S --
+S -> S : ensureOrderable();\ncek diskon
+break item bermasalah atau\ndiskon > subtotal + ongkir
+  S -->> C : Validation\nException
+  C -->> V : 422
+  V -->> U : pesan galat
+end
+ref over S, P : Menyimpan pesanan\n(seperti checkout)
+S -->> C -- : order
+C -->> V -- : 201
+V -->> U -- : "Pesanan dibuat\ndan stok dikurangi."
+@enduml

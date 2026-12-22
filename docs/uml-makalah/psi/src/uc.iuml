@@ -1,0 +1,15 @@
+!include style.iuml
+!pragma layout elk
+skinparam UsecaseBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #000000
+skinparam UsecaseFontSize 13
+skinparam ActorBorderColor #000000
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontSize 13
+skinparam RectangleBorderColor #000000
+skinparam RectangleBackgroundColor #FFFFFF
+skinparam RectangleFontStyle bold
+skinparam PackageBorderColor #000000
+hide stereotype
+top to bottom direction
+skinparam linetype ortho

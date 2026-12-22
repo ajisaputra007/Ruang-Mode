@@ -1,0 +1,26 @@
+@startuml sd_A3
+!include seq.iuml
+actor Admin as U
+boundary ":Dashboard\nView" as V
+control ":Dashboard\nController" as C
+entity ":Category" as K
+entity ":Product" as P
+entity ":Order" as O
+entity ":User" as E
+U -> V ++ : buka Dashboard
+V -> C ++ : GET /admin/dashboard
+C -> K ++ : withCount(products)\n->limit(5)
+K -->> C -- : kategori teratas
+C -> P ++ : count()
+P -->> C --
+C -> O ++ : count(); sum(total)\nyang Sudah Bayar
+O -->> C --
+C -> E ++ : customers()->count()
+E -->> C --
+C -> O ++ : latest()->limit(5)
+O -->> C -- : pesanan terbaru
+C -> P ++ : SalesReport::\nlowStockProducts(5)
+P -->> C -- : stok menipis
+C -->> V -- : 200 {stats, ...}
+V -->> U -- : kartu statistik\ndan tabel
+@enduml

@@ -1,0 +1,30 @@
+@startuml cmp3_backend
+!include cmp.iuml
+interface "REST API /api/v1" as API
+component "Backend API" <<Laravel 13>> as BE {
+  component "Routes\n(routes/api.php)" as RT
+  component "Middleware\n(auth:sanctum,\nthrottle, role)" as MW
+  component "Controllers" as C
+  component "Form Requests" as FR
+  component "Resources" as RS
+  component "Services\n(OrderService,\nSalesReport)" as SV
+  component "Export\n(SalesReport\nSpreadsheet)" as EX
+  component "Models\n(Eloquent)" as M
+}
+component "Laravel Sanctum" <<library>> as SC
+interface "SQL" as SQL
+interface "Berkas Gambar" as IMG
+API -- RT
+RT ..> MW : <<use>>
+RT ..> C : <<use>>
+MW ..> SC : <<use>>
+C ..> FR : <<use>>
+C ..> RS : <<use>>
+C ..> SV : <<use>>
+C ..> EX : <<use>>
+EX ..> SV : <<use>>
+SV ..> M : <<use>>
+C ..> M : <<use>>
+M ..> SQL : <<use>>
+M ..> IMG : <<use>>
+@enduml

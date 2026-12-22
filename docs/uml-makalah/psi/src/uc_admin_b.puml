@@ -1,0 +1,22 @@
+@startuml uc_admin_b
+!include uc.iuml
+actor Admin as A
+rectangle "Ruang Mode" {
+  usecase "Melihat daftar\ndan detail\npesanan" as V
+  usecase "Membuat pesanan\nmanual" as M
+  usecase "Melihat laporan\npenjualan" as R
+  usecase "Mengubah\nstatus pesanan" as S
+  usecase "Mengubah\nstatus\npembayaran" as Y
+  usecase "Menghapus\npesanan" as D
+  usecase "Memeriksa\nharga dan stok" as Q
+  usecase "Mengekspor\nlaporan\nExcel" as X
+}
+A -- V
+A -- M
+A -- R
+V <.. S : <<extend>>
+V <.. Y : <<extend>>
+V <.. D : <<extend>>
+M ..> Q : <<include>>
+R <.. X : <<extend>>
+@enduml

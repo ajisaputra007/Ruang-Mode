@@ -1,0 +1,29 @@
+@startuml ad_A3
+!include style.iuml
+|Admin|
+start
+:Membuka menu
+Dashboard;
+|Sistem|
+if (Token valid dan\nperan admin?) then ([ya])
+else ([tidak])
+  :Menolak
+  (HTTP 401 / 403);
+  stop
+endif
+:Menghitung total produk,
+pesanan, pelanggan, dan
+pendapatan lunas;
+:Mengambil 5 pesanan
+terbaru;
+:Mengambil 5 kategori
+dengan produk terbanyak;
+:Mengambil 5 produk aktif
+dengan stok menipis;
+:Menampilkan kartu
+statistik dan tabel;
+|Admin|
+:Memantau ringkasan
+toko;
+stop
+@enduml

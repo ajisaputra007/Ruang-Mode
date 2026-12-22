@@ -1,0 +1,24 @@
+@startuml sd_P3b
+!include seq.iuml
+control ":Order\nService" as S
+entity ":Order" as O
+entity ":Product" as P
+database "PostgreSQL" as D
+[-> S ++ : semua item valid (lanjutan checkout)
+S -> O ++ : orders()->create() nomor ORD-...
+O -> D ++ : INSERT orders
+D -->> O --
+O -->> S --
+loop setiap item
+  S -> O ++ : items()->create() salinan nama, harga, varian
+  O -> D ++ : INSERT order_items
+  D -->> O --
+  O -->> S --
+  S -> P ++ : decrement(stock, quantity)
+  P -> D ++ : UPDATE products
+  D -->> P --
+  P -->> S --
+end
+S -> S : commit transaksi
+[<<-- S -- : order
+@enduml

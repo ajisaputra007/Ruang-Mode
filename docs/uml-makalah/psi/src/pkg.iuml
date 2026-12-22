@@ -1,0 +1,9 @@
+!include style.iuml
+!pragma layout elk
+skinparam roundCorner 0
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #000000
+skinparam PackageFontSize 13
+skinparam PackageFontStyle bold
+skinparam PackageStyle folder
+skinparam linetype ortho

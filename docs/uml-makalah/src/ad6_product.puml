@@ -1,0 +1,40 @@
+@startuml ad6_product
+!include style.iuml
+skinparam swimlaneWidth 230
+|Admin|
+start
+:Membuka menu Produk;
+if (Aksi?) then ([tambah / ubah])
+  (A)
+  :Mengisi data produk,
+  varian, dan gambar;
+  |Sistem|
+  :Memvalidasi
+  data produk;
+  if (Data valid?) then ([tidak])
+    :Menampilkan
+    pesan validasi;
+    (A)
+    detach
+  else ([ya])
+  endif
+  :Menyimpan gambar
+  (bila ada) dan data
+  produk;
+else ([hapus])
+  |Sistem|
+  if (Pernah\ndipesan?) then ([ya])
+    :Menolak (HTTP 409),
+    sarankan
+    nonaktifkan;
+    stop
+  else ([tidak])
+    :Menghapus gambar
+    dan data produk;
+  endif
+endif
+|Admin|
+:Melihat daftar
+produk terbaru;
+stop
+@enduml

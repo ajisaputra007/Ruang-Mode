@@ -1,0 +1,29 @@
+@startuml sd_T4
+!include seq.iuml
+actor Tamu as U
+boundary ":Register\nView" as V
+control ":auth" as A
+control ":Auth\nController" as C
+entity ":User" as E
+U -> V ++ : isi form;\nklik "Daftar"
+V -> A ++ : register(data)
+A -> C ++ : POST /auth/register
+break lebih dari 10 percobaan/menit
+  C -->> A : 429 (throttle:auth)
+  A -->> V : ApiError
+  V -->> U : pesan galat
+end
+break data tidak lolos RegisterRequest
+  C -->> A : 422 errors
+  A -->> V : ApiError
+  V -->> U : pesan per kolom
+end
+C -> E ++ : new User(data);\nrole = Customer;\nsave()
+E -->> C --
+C -> E ++ : createToken("spa")
+E -->> C -- : token
+C -->> A -- : 201 {data, token}
+A -> A : setSession():\ntoken ke localStorage
+A -->> V --
+V -->> U -- : "Akun berhasil\ndibuat...", buka\nhalaman tujuan
+@enduml

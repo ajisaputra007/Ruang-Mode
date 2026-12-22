@@ -1,0 +1,26 @@
+@startuml ad_A2
+!include style.iuml
+|Admin|
+start
+:Menekan "Keluar"
+di header panel
+admin;
+|Sistem|
+:Mengirim permintaan
+logout (POST
+/auth/logout);
+if (Server menerima\npermintaan?) then ([ya])
+  :Menghapus token
+  akses yang sedang
+  dipakai;
+else ([tidak])
+endif
+:Menghapus token dan
+data pengguna dari
+browser;
+:Mengosongkan
+keranjang;
+:Membuka halaman
+Masuk;
+stop
+@enduml

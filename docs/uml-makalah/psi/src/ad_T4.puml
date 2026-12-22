@@ -1,0 +1,39 @@
+@startuml ad_T4
+!include style.iuml
+' merge a: A
+|Tamu|
+start
+:Membuka halaman
+Daftar;
+(a)
+:Mengisi nama lengkap,
+email, No. HP, alamat,
+password, lalu menekan
+"Daftar";
+|Sistem|
+if (Lebih dari 10 percobaan\ndalam 1 menit?) then ([tidak])
+else ([ya])
+  :Menolak (HTTP 429)
+  "Terlalu banyak
+  percobaan...";
+  stop
+endif
+if (Data valid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan per kolom
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Membuat akun dengan
+peran pelanggan;
+:Membuat token akses,
+menyimpannya di
+localStorage;
+:Menampilkan "Akun
+berhasil dibuat...";
+:Mengarahkan ke Beranda
+atau halaman asal;
+stop
+@enduml

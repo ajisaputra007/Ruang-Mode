@@ -1,0 +1,31 @@
+@startuml sd_P1
+!include seq.iuml
+actor Pelanggan as U
+boundary ":LoginView" as V
+control ":auth" as A
+control ":Auth\nController" as C
+entity ":User" as E
+U -> V ++ : isi email, password;\nklik "Masuk"
+V -> A ++ : login(credentials)
+A -> C ++ : POST /auth/login
+break lebih dari 10 percobaan/menit
+  C -->> A : 429 (throttle:auth)
+  A -->> V : ApiError
+  V -->> U : pesan galat
+end
+C -> E ++ : where(email)->first()
+E -->> C -- : user / null
+C -> C : Hash::check(password)
+break user tidak ada / password salah
+  C -->> A : 422 "Email atau\npassword salah."
+  A -->> V : ApiError
+  V -->> U : pesan di kolom email
+end
+C -> E ++ : createToken("spa")
+E -->> C -- : token
+C -->> A -- : 200 {data, token}
+A -> A : setSession():\ntoken ke localStorage
+A -->> V --
+V -> V : router.replace(\nredirect / halaman\nsesuai peran)
+V -->> U -- : halaman tujuan
+@enduml

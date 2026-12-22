@@ -1,0 +1,415 @@
+{
+  "label": "Siklus 2 · PHP 8.3",
+  "base_url": "http://127.0.0.1:8078",
+  "timestamp": "2026-12-16T11:23:08",
+  "total": 45,
+  "passed": 45,
+  "failed": 0,
+  "results": [
+    {
+      "id": "TC-AUT-01",
+      "module": "Autentikasi dan Registrasi",
+      "scenario": "Registrasi akun valid",
+      "testcase": "Nama, email baru, No. HP, alamat, password",
+      "expected": "201, role customer, token terbit",
+      "actual": "HTTP 201, role customer",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-AUT-02",
+      "module": "Autentikasi dan Registrasi",
+      "scenario": "Registrasi email terdaftar",
+      "testcase": "Email rina@email.com",
+      "expected": "422, error pada field email",
+      "actual": "HTTP 422, \"Email sudah digunakan.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-AUT-03",
+      "module": "Autentikasi dan Registrasi",
+      "scenario": "No. HP bukan angka",
+      "testcase": "phone = 08abc",
+      "expected": "422, pesan No. HP 8–14 digit",
+      "actual": "HTTP 422, \"No. HP harus berupa angka 8–14 digit.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-AUT-04",
+      "module": "Autentikasi dan Registrasi",
+      "scenario": "Login password salah",
+      "testcase": "rina@email.com / salah",
+      "expected": "422 \"Email atau password salah.\"",
+      "actual": "HTTP 422, \"Email atau password salah.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-AUT-05",
+      "module": "Autentikasi dan Registrasi",
+      "scenario": "Akses profil tanpa token",
+      "testcase": "GET /auth/me tanpa Authorization",
+      "expected": "401 Unauthenticated",
+      "actual": "HTTP 401",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-AUT-06",
+      "module": "Autentikasi dan Registrasi",
+      "scenario": "Logout mencabut token",
+      "testcase": "POST /auth/logout lalu GET /auth/me",
+      "expected": "204, lalu 401",
+      "actual": "HTTP 204 lalu HTTP 401",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-AUT-07",
+      "module": "Autentikasi dan Registrasi",
+      "scenario": "Login admin",
+      "testcase": "admin@fashionstore.id",
+      "expected": "200, role admin (diarahkan ke panel)",
+      "actual": "HTTP 200, role admin",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-01",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Pencarian tidak peka huruf besar",
+      "testcase": "search = KEMEJA",
+      "expected": "Hanya produk bernama kemeja",
+      "actual": "3 produk: Kemeja Wanita Casual, Kemeja Batik Pria, Kemeja Lengan Pendek",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-02",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Pencarian tanpa hasil",
+      "testcase": "search = zzzznothing",
+      "expected": "200, daftar kosong",
+      "actual": "HTTP 200, 0 produk",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-03",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Filter kategori",
+      "testcase": "category = dress",
+      "expected": "Semua produk berkategori Dress",
+      "actual": "2 produk, kategori ['dress']",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-04",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Urutkan harga termurah",
+      "testcase": "sort = price_asc",
+      "expected": "Harga efektif naik",
+      "actual": "Rp95.000 … Rp520.000",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-05",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Detail produk",
+      "testcase": "GET /products/blouse-floral-premium",
+      "expected": "Harga, stok, SKU, varian tampil",
+      "actual": "HTTP 200, SKU BW-001, ukuran S, M, L",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-06",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Jumlah melebihi stok",
+      "testcase": "qty = stok + 5",
+      "expected": "Baris diberi error, valid = false",
+      "actual": "valid=False, \"Stok tersisa 25.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-07",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Varian tidak tersedia",
+      "testcase": "size = XXL",
+      "expected": "Error pilihan ukuran",
+      "actual": "\"Pilih ukuran yang tersedia: S, M, L.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CAT-08",
+      "module": "Katalog dan Keranjang",
+      "scenario": "Hitung ulang total",
+      "testcase": "3 × harga efektif",
+      "expected": "Subtotal = 3 × harga, ongkir Rp15.000",
+      "actual": "Subtotal Rp684.000; ongkir Rp15.000; total Rp699.000",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CHK-01",
+      "module": "Checkout dan Pesanan",
+      "scenario": "Checkout transfer bank",
+      "testcase": "2 item, metode transfer",
+      "expected": "201, Diproses/Sudah Bayar, referensi VA-, stok berkurang 2",
+      "actual": "HTTP 201; ORD-20261216-66HENG; processing/paid; VA-20261216-LWHEUYGL; stok 25→23",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CHK-02",
+      "module": "Checkout dan Pesanan",
+      "scenario": "Checkout COD",
+      "testcase": "1 item, metode cod",
+      "expected": "201, Menunggu/Belum Bayar, tanpa referensi",
+      "actual": "HTTP 201; ORD-20261216-A2GWJI; pending/unpaid",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CHK-03",
+      "module": "Checkout dan Pesanan",
+      "scenario": "Alamat terlalu pendek",
+      "testcase": "shipping_address = \"pendek\"",
+      "expected": "422 pada field alamat",
+      "actual": "HTTP 422, \"Isi alamat pengiriman dengan sedikitnya 10 karakter.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CHK-04",
+      "module": "Checkout dan Pesanan",
+      "scenario": "Riwayat pesanan",
+      "testcase": "GET /account/orders",
+      "expected": "Pesanan milik sendiri tampil",
+      "actual": "HTTP 200, 4 pesanan, pesanan baru tercantum: True",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CHK-05",
+      "module": "Checkout dan Pesanan",
+      "scenario": "Detail pesanan sendiri",
+      "testcase": "GET /account/orders/{id}",
+      "expected": "200, item dan timeline tampil",
+      "actual": "HTTP 200, 1 item",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRO-01",
+      "module": "Profil, Validasi, dan Keamanan",
+      "scenario": "Memperbarui profil",
+      "testcase": "Ubah nama, No. HP, alamat",
+      "expected": "200, data tersimpan",
+      "actual": "HTTP 200",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRO-02",
+      "module": "Profil, Validasi, dan Keamanan",
+      "scenario": "Password lama salah",
+      "testcase": "current_password = salah",
+      "expected": "422 pada field password lama",
+      "actual": "HTTP 422, \"Kata sandi saat ini belum sesuai.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRO-03",
+      "module": "Profil, Validasi, dan Keamanan",
+      "scenario": "Membuka pesanan pelanggan lain",
+      "testcase": "Ahmad membuka pesanan milik Rina",
+      "expected": "404 (data tidak bocor)",
+      "actual": "HTTP 404",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRO-04",
+      "module": "Profil, Validasi, dan Keamanan",
+      "scenario": "Admin memakai checkout pelanggan",
+      "testcase": "POST /account/orders dengan token admin",
+      "expected": "403",
+      "actual": "HTTP 403",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRO-05",
+      "module": "Profil, Validasi, dan Keamanan",
+      "scenario": "Pelanggan membuka panel admin",
+      "testcase": "GET /admin/dashboard dengan token pelanggan",
+      "expected": "403",
+      "actual": "HTTP 403",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-DSH-01",
+      "module": "Dashboard dan Kategori",
+      "scenario": "Membuka dashboard",
+      "testcase": "GET /admin/dashboard",
+      "expected": "200, statistik, pesanan terbaru, stok menipis",
+      "actual": "HTTP 200, bagian: low_stock_products, recent_orders, stats, top_categories",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-DSH-02",
+      "module": "Dashboard dan Kategori",
+      "scenario": "Menambah kategori",
+      "testcase": "Nama Kategori Uji 112303",
+      "expected": "201, slug dibuat otomatis",
+      "actual": "HTTP 201, slug kategori-uji-112303",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-DSH-03",
+      "module": "Dashboard dan Kategori",
+      "scenario": "Hapus kategori berisi produk",
+      "testcase": "DELETE kategori Aksesoris",
+      "expected": "409",
+      "actual": "HTTP 409, \"Kategori masih memiliki produk. Pindahkan atau hapus produknya terlebih dahulu, atau nonaktifkan kategori.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-DSH-04",
+      "module": "Dashboard dan Kategori",
+      "scenario": "Hapus kategori kosong",
+      "testcase": "DELETE kategori uji",
+      "expected": "204",
+      "actual": "HTTP 204",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRD-01",
+      "module": "Produk",
+      "scenario": "Tambah produk valid",
+      "testcase": "SKU UJI-112303, harga 100.000, diskon 90.000",
+      "expected": "201, slug dibuat otomatis",
+      "actual": "HTTP 201, slug \"produk-uji\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRD-02",
+      "module": "Produk",
+      "scenario": "Harga diskon ≥ harga normal",
+      "testcase": "price 100.000, sale_price 120.000",
+      "expected": "422 pesan harga diskon",
+      "actual": "HTTP 422, \"Harga diskon harus lebih kecil dari harga normal.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRD-03",
+      "module": "Produk",
+      "scenario": "Mengubah produk",
+      "testcase": "Harga menjadi 110.000",
+      "expected": "200, harga tersimpan",
+      "actual": "HTTP 200, harga 110000",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-PRD-04",
+      "module": "Produk",
+      "scenario": "Hapus produk yang pernah dipesan",
+      "testcase": "DELETE Blouse Floral Premium",
+      "expected": "409, sarankan nonaktifkan",
+      "actual": "HTTP 409, \"Produk sudah pernah dipesan sehingga tidak dapat dihapus. Nonaktifkan produk agar tidak tampil di toko.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CUS-01",
+      "module": "Pelanggan",
+      "scenario": "Tambah pelanggan",
+      "testcase": "cust.112303@example.test",
+      "expected": "201, role customer",
+      "actual": "HTTP 201, ID 11",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CUS-02",
+      "module": "Pelanggan",
+      "scenario": "Email pelanggan duplikat",
+      "testcase": "email yang sama",
+      "expected": "422 pada field email",
+      "actual": "HTTP 422, \"Email sudah digunakan.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-CUS-03",
+      "module": "Pelanggan",
+      "scenario": "Hapus pelanggan yang punya pesanan",
+      "testcase": "DELETE Rina",
+      "expected": "409",
+      "actual": "HTTP 409, \"Pelanggan memiliki riwayat pesanan sehingga tidak dapat dihapus.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-ORD-01",
+      "module": "Pesanan",
+      "scenario": "Pesanan manual",
+      "testcase": "2 unit untuk Ahmad",
+      "expected": "201, Menunggu, stok berkurang 2",
+      "actual": "HTTP 201; ORD-20261216-DZVQNK; pending; stok 22→20",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-ORD-02",
+      "module": "Pesanan",
+      "scenario": "Status melompati tahapan",
+      "testcase": "Menunggu → Dikirim",
+      "expected": "409",
+      "actual": "HTTP 409, \"Status \"Menunggu\" tidak dapat diubah menjadi \"Dikirim\".\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-ORD-03",
+      "module": "Pesanan",
+      "scenario": "Membatalkan pesanan",
+      "testcase": "Menunggu → Dibatalkan",
+      "expected": "Stok kembali sebanyak item",
+      "actual": "HTTP 200; stok 20→22",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-ORD-04",
+      "module": "Pesanan",
+      "scenario": "Refund pesanan yang tidak batal",
+      "testcase": "Sudah Bayar → Dikembalikan",
+      "expected": "409",
+      "actual": "HTTP 409, \"Dana hanya dapat dikembalikan untuk pesanan yang dibatalkan.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-ORD-05",
+      "module": "Pesanan",
+      "scenario": "Menyelesaikan pesanan COD",
+      "testcase": "Menunggu → Diproses → Dikirim → Selesai",
+      "expected": "Selesai, pembayaran otomatis Sudah Bayar",
+      "actual": "HTTP [200, 200, 200]; completed/paid",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-ORD-06",
+      "module": "Pesanan",
+      "scenario": "Hapus pesanan aktif",
+      "testcase": "DELETE pesanan berstatus Diproses",
+      "expected": "409",
+      "actual": "HTTP 409, \"Batalkan pesanan terlebih dahulu sebelum menghapusnya.\"",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-REP-01",
+      "module": "Laporan",
+      "scenario": "Laporan bulan ini",
+      "testcase": "period = monthly",
+      "expected": "200, ringkasan pesanan Sudah Bayar",
+      "actual": "HTTP 200; total_revenue 3740000; total_orders 8; average_order_value 467500",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-REP-02",
+      "module": "Laporan",
+      "scenario": "Periode tidak dikenal",
+      "testcase": "period = weekly",
+      "expected": "422",
+      "actual": "HTTP 422",
+      "status": "Lulus"
+    },
+    {
+      "id": "TC-REP-03",
+      "module": "Laporan",
+      "scenario": "Ekspor Excel",
+      "testcase": "GET /admin/reports/export?period=monthly",
+      "expected": "200, file .xlsx (signature PK)",
+      "actual": "HTTP 200; 7.500 byte; signature b'PK'",
+      "status": "Lulus"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+@startuml ad4_checkout
+!include style.iuml
+|Pelanggan|
+start
+:Mengisi alamat pengiriman,
+catatan, dan metode
+pembayaran;
+:Menekan "Buat pesanan";
+|Sistem|
+:Mengunci data produk dan
+memvalidasi ulang stok
+serta varian;
+if (Semua item dapat\ndipesan?) then ([tidak])
+  :Menampilkan kesalahan
+  per item (HTTP 422);
+  stop
+else ([ya])
+endif
+:Menyimpan pesanan dan
+item pesanan;
+:Mengurangi stok produk;
+if (Metode\npembayaran?) then ([Transfer /\nE-Wallet])
+  :Status "Diproses",
+  "Sudah Bayar", dan
+  referensi VA-/TRX-;
+else ([COD])
+  :Status "Menunggu",
+  "Belum Bayar";
+endif
+:Mengosongkan keranjang;
+:Menampilkan detail
+pesanan;
+|Pelanggan|
+:Menerima nomor pesanan;
+stop
+@enduml

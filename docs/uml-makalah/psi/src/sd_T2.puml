@@ -1,0 +1,27 @@
+@startuml sd_T2
+!include seq.iuml
+actor Tamu as U
+boundary ":Product\nView" as V
+control ":Product\nController" as C
+entity ":Product" as P
+database "PostgreSQL" as D
+U -> V ++ : pilih produk (slug)
+V -> C ++ : GET /products/{slug}
+C -> P ++ : available()\n->where(slug)\n->firstOrFail()
+P -> D ++ : SELECT products
+D -->> P -- : baris / kosong
+P -->> C -- : produk
+alt produk tidak ditemukan
+  C -->> V : 404 "Data atau endpoint\ntidak ditemukan."
+  V -->> U : pesan galat +\n"Coba lagi"
+else produk ditemukan
+  C -> P ++ : kategori sama,\nlimit(4)
+  P -> D ++ : SELECT products
+  D -->> P -- : baris
+  P -->> C -- : produk terkait
+  C -->> V : 200 ProductResource\n+ related
+  V -->> U : foto, harga, stok,\nukuran, warna,\nproduk terkait
+end
+deactivate C
+deactivate V
+@enduml

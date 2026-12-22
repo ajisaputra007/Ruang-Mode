@@ -1,0 +1,44 @@
+@startuml cd3_service
+!include cls.iuml
+class CartController {
+  +quote(QuoteRequest,\n  OrderService): JsonResponse
+}
+class "Account\\OrderController" as AOC {
+  +store(CheckoutRequest,\n  OrderService): JsonResponse
+}
+class "Admin\\OrderController" as DOC {
+  +store(StoreOrderRequest): JsonResponse
+  +updateStatus(Request, Order):\n  OrderResource
+  +updatePayment(Request, Order):\n  OrderResource
+  +destroy(Order): Response
+}
+class OrderService {
+  +quote(items: array, lockProducts: bool = false): array
+  +checkout(customer: User, data: array): Order
+  +createManual(customer: User, data: array): Order
+  +changeStatus(order: Order, next: OrderStatus): Order
+  +changePaymentStatus(order: Order,\n  next: PaymentStatus): Order
+  +delete(order: Order): void
+  -create(customer: User, items: array,\n  attributes: array): Order
+  -ensureOrderable(quote: array): void
+  -restoreStock(order: Order): void
+  -variantError(product: Product,\n  size: ?string, color: ?string): ?string
+  -normalizeOption(value: ?string): ?string
+  -paymentReference(method: PaymentMethod): ?string
+}
+class Order
+class OrderItem
+class Product
+class BusinessRuleViolation <<exception>>
+class ValidationException <<exception>>
+CartController ..> OrderService : <<use>>
+AOC ..> OrderService : <<use>>
+DOC "0..*" --> "1" OrderService : -orders
+OrderService ..> Order : <<create>>
+OrderService ..> OrderItem : <<create>>
+OrderService ..> Product : <<use>>
+OrderService ..> BusinessRuleViolation : <<create>>
+OrderService ..> ValidationException : <<create>>
+Order -[hidden]-> BusinessRuleViolation
+Product -[hidden]-> ValidationException
+@enduml

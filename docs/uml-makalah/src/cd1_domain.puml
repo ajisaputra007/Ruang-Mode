@@ -1,0 +1,87 @@
+@startuml cd1_domain
+!include style.iuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam roundCorner 0
+hide empty members
+skinparam nodesep 40
+skinparam ranksep 50
+
+class User {
+  + id : int
+  + name : string
+  + email : string
+  - password : string
+  + phone : string [0..1]
+  + address : string [0..1]
+  + role : UserRole
+  --
+  + orders() : Order [*]
+  + isAdmin() : bool
+}
+
+class Order {
+  + id : int
+  + order_number : string
+  + subtotal : int
+  + shipping_cost : int
+  + discount : int
+  + total : int
+  + status : OrderStatus
+  + payment_method : PaymentMethod
+  + payment_status : PaymentStatus
+  + payment_reference : string [0..1]
+  + shipping_address : string
+  + notes : string [0..1]
+  --
+  + items() : OrderItem [1..*]
+  + allowedPaymentStatuses() : PaymentStatus [*]
+}
+
+class OrderItem {
+  + id : int
+  + product_name : string
+  + price : int
+  + quantity : int
+  + subtotal : int
+  + size : string [0..1]
+  + color : string [0..1]
+}
+
+class Product {
+  + id : int
+  + name : string
+  + slug : string
+  + sku : string
+  + price : int
+  + sale_price : int [0..1]
+  + stock : int
+  + sizes : string [*]
+  + colors : string [*]
+  + material : string [0..1]
+  + image : string [0..1]
+  + is_active : bool
+  + is_featured : bool
+  --
+  + isOnSale() : bool
+  + effectivePrice() : int
+  + sizeOptions() : string [*]
+  + colorOptions() : string [*]
+}
+
+class Category {
+  + id : int
+  + name : string
+  + slug : string
+  + description : string [0..1]
+  + image : string [0..1]
+  + is_active : bool
+  --
+  + products() : Product [*]
+}
+
+User "1" -- "0..*" Order : memesan >
+Order *-- "1..*" OrderItem : berisi >
+OrderItem "0..*" -- "1" Product : merujuk >
+Category "1" -- "0..*" Product : mengelompokkan >
+@enduml

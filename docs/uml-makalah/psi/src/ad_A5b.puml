@@ -1,0 +1,31 @@
+@startuml ad_A5b
+!include style.iuml
+|Admin|
+start
+:Membuka menu
+Produk;
+|Sistem|
+:Menampilkan daftar
+produk (cari nama/SKU,
+kategori, status);
+|Admin|
+:Menekan "Hapus" pada
+baris produk;
+if (Mengonfirmasi?) then ([ya])
+else ([tidak])
+  stop
+endif
+|Sistem|
+if (Pernah\ndipesan?) then ([tidak])
+  :Menghapus file
+gambar dan data
+produk;
+  :Menampilkan "... dihapus."
+  dan memuat ulang daftar;
+else ([ya])
+  :Menolak (HTTP 409),
+menyarankan produk
+dinonaktifkan;
+endif
+stop
+@enduml

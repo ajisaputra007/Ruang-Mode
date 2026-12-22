@@ -1,0 +1,42 @@
+@startuml cd4_report
+!include style.iuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam roundCorner 0
+hide empty members
+skinparam nodesep 35
+skinparam ranksep 50
+
+class "Admin::ReportController" as RC {
+  + index(request) : JsonResponse
+  + export(request) : StreamedResponse
+  - report(request) : SalesReport
+}
+class "Admin::DashboardController" as DC {
+  + __invoke() : JsonResponse
+}
+class SalesReportSpreadsheet {
+  - report : SalesReport
+  + download() : StreamedResponse
+}
+class SalesReport <<service>> {
+  + period : ReportPeriod
+  + summary() : array
+  + topProducts(limit : int) : Collection
+  + topCategories() : Collection
+  + orders(limit : int [0..1]) : Collection
+  + {static} lowStockProducts(limit : int) : Collection
+}
+enum ReportPeriod <<enumeration>> {
+  Today
+  Monthly
+  Yearly
+}
+
+RC -[hidden]right- DC
+RC ..> SalesReportSpreadsheet : <<create>>
+RC ..> SalesReport : <<create>>
+DC ..> SalesReport : <<use>>
+SalesReportSpreadsheet --> SalesReport
+SalesReport --> ReportPeriod
+@enduml

@@ -1,0 +1,33 @@
+@startuml cd5_ctrl_store
+!include cls.iuml
+class AuthController {
+  +register(RegisterRequest): JsonResponse
+  +login(LoginRequest): JsonResponse
+  +me(Request): UserResource
+  +logout(Request): Response
+  -tokenResponse(user: User,\n  status: int = 200): JsonResponse
+}
+class CategoryController {
+  +index(): AnonymousResourceCollection
+}
+class ProductController {
+  +index(Request):\n  AnonymousResourceCollection
+  +show(slug: string): ProductResource
+}
+class CartController {
+  +quote(QuoteRequest,\n  OrderService): JsonResponse
+}
+class "Account\\OrderController" as AOC {
+  +index(Request):\n  AnonymousResourceCollection
+  +show(Request, order: int):\n  OrderResource
+  +store(CheckoutRequest,\n  OrderService): JsonResponse
+}
+class "Account\\ProfileController" as APC {
+  +update(ProfileRequest): UserResource
+  +updatePassword(PasswordRequest):\n  Response
+}
+AuthController -[hidden]-> CategoryController
+CategoryController -[hidden]-> ProductController
+CartController -[hidden]-> AOC
+AOC -[hidden]-> APC
+@enduml

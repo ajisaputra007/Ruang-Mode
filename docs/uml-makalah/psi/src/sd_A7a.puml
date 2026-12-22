@@ -1,0 +1,22 @@
+@startuml sd_A7a
+!include seq.iuml
+actor Admin as U
+boundary ":OrderCreate\nView" as V
+control ":Cart\nController" as CC
+control ":Order\nService" as S
+entity ":Product" as P
+U -> V ++ : pilih pelanggan
+V -> V : isi alamat dari\nalamat pelanggan
+loop setiap baris produk berubah
+  U -> V : pilih produk, ukuran,\nwarna, jumlah
+  V -> CC ++ : POST /cart/quote
+  CC -> S ++ : quote(items)
+  S -> P ++ : whereIn(id)->get()
+  P -->> S -- : produk
+  S -> S : cek aktif, varian,\nstok; hitung subtotal
+  S -->> CC -- : lines, subtotal, valid
+  CC -->> V -- : 200 {data}
+  V -->> U : pratinjau harga, galat\nper baris; tombol\n"Buat pesanan" aktif\nbila valid
+end
+deactivate V
+@enduml

@@ -1,0 +1,23 @@
+@startuml sd_A6b
+!include seq.iuml
+actor Admin as U
+boundary ":Customer\nListView" as V
+control ":Customer\nController" as C
+entity ":User" as E
+U -> V ++ : klik "Hapus" (aktif bila\nbelum ada pesanan)
+V -> V : confirm("Hapus\npelanggan ...?")
+opt dikonfirmasi
+  V -> C ++ : DELETE /admin/customers/{id}
+  C -> E ++ : orders()->exists()
+  E -->> C -- : true / false
+  break memiliki riwayat pesanan
+    C -->> V : 409 "Pelanggan memiliki\nriwayat pesanan..."
+    V -->> U : toast galat
+  end
+  C -> E ++ : tokens()->delete();\ndelete()
+  E -->> C --
+  C -->> V -- : 204
+  V -->> U : "Pelanggan dihapus.";\nmuat ulang daftar
+end
+deactivate V
+@enduml

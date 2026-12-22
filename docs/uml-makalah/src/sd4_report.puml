@@ -1,0 +1,51 @@
+@startuml sd4_report
+!include seqstyle.iuml
+actor Admin as A
+boundary ":ReportView" as V
+control ":ReportController" as C
+participant "r :SalesReport" as R
+participant ":SalesReport\nSpreadsheet" as X
+database "Basis Data" as DB
+
+A -> V : pilih periode
+activate V
+V -> C : GET /admin/reports\n?period=...
+activate C
+C -> C : validasi periode
+create R
+C -> R : <<create>>
+C -> R : summary(),\ntopProducts(),\ntopCategories()
+activate R
+R -> DB : agregasi pesanan\n"Sudah Bayar"
+DB --> R : hasil agregasi
+R --> C : ringkasan &\nterlaris
+deactivate R
+C -> R : orders(10),\nlowStockProducts(10)
+activate R
+R -> DB : SELECT
+R --> C : pesanan &\nstok menipis
+deactivate R
+C --> V : 200 data\nlaporan
+deactivate C
+V --> A : tampilkan laporan
+opt admin mengekspor ke Excel
+  A -> V : klik "Ekspor Excel"
+  V -> C : GET /admin/reports\n/export?period=...
+  activate C
+  create X
+  C -> X : <<create>>
+  C -> X : download()
+  activate X
+  X -> R : ambil data\nlaporan
+  activate R
+  R -> DB : agregasi
+  R --> X : data laporan
+  deactivate R
+  X --> C : berkas .xlsx\n(stream)
+  deactivate X
+  C --> V : berkas .xlsx
+  deactivate C
+  V --> A : unduh berkas
+end
+deactivate V
+@enduml

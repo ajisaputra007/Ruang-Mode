@@ -1,0 +1,23 @@
+@startuml sd_A5b
+!include seq.iuml
+actor Admin as U
+boundary ":Product\nListView" as V
+control ":Product\nController" as C
+entity ":Product" as E
+U -> V ++ : klik "Hapus"
+V -> V : confirm("Hapus\nproduk ...?")
+opt dikonfirmasi
+  V -> C ++ : DELETE /admin/products/{id}
+  C -> E ++ : orderItems()->exists()
+  E -->> C -- : true / false
+  break sudah pernah dipesan
+    C -->> V : 409 "Produk sudah\npernah dipesan..."
+    V -->> U : toast galat
+  end
+  C -> E ++ : deleteUploadedImage();\ndelete()
+  E -->> C --
+  C -->> V -- : 204
+  V -->> U : "Produk dihapus.";\nmuat ulang daftar
+end
+deactivate V
+@enduml

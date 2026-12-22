@@ -1,0 +1,32 @@
+@startuml sd_T3b
+!include seq.iuml
+actor Tamu as U
+boundary ":CartView" as CV
+control ":cart" as K
+control ":Cart\nController" as CC
+control ":Order\nService" as S
+entity ":Product" as P
+U -> CV ++ : buka "Keranjang"
+loop setiap isi keranjang berubah
+  CV -> K ++ : payload()
+  K -->> CV -- : items
+  CV -> CC ++ : POST /cart/quote
+  CC -> S ++ : quote(items)
+  S -> P ++ : whereIn(id)->get()
+  P -->> S -- : produk
+  S -> S : cek aktif, varian,\nstok; hitung total
+  S -->> CC -- : lines, total, valid
+  CC -->> CV -- : 200 {data}
+  alt valid = false
+    CV -->> U : pesan per item
+  else valid = true
+    CV -->> U : ringkasan +\ntombol checkout
+  end
+  opt ubah jumlah / "Hapus"
+    U -> CV : ubah item
+    CV -> K ++ : setQuantity() /\nremove()
+    K -->> CV --
+  end
+end
+deactivate CV
+@enduml

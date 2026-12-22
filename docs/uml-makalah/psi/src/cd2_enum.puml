@@ -1,0 +1,47 @@
+@startuml cd2_enum
+!include cls.iuml
+enum OrderStatus <<enumeration>> {
+  Pending = "pending"
+  Processing = "processing"
+  Shipped = "shipped"
+  Completed = "completed"
+  Cancelled = "cancelled"
+  --
+  +label(): string
+  +nextStatuses(): OrderStatus[0..*]
+  +canTransitionTo(next: OrderStatus): bool
+}
+enum PaymentStatus <<enumeration>> {
+  Unpaid = "unpaid"
+  Paid = "paid"
+  Refunded = "refunded"
+  --
+  +label(): string
+  +nextStatuses(): PaymentStatus[0..*]
+  +canTransitionTo(next: PaymentStatus): bool
+}
+enum PaymentMethod <<enumeration>> {
+  Transfer = "transfer"
+  EWallet = "e-wallet"
+  Cod = "cod"
+  --
+  +label(): string
+  +isOnline(): bool
+  +referencePrefix(): ?string
+}
+enum ReportPeriod <<enumeration>> {
+  Today = "today"
+  Monthly = "monthly"
+  Yearly = "yearly"
+  --
+  +label(): string
+  +range(): CarbonImmutable[2]
+}
+enum UserRole <<enumeration>> {
+  Admin = "admin"
+  Customer = "customer"
+}
+OrderStatus -[hidden]-> PaymentMethod
+PaymentStatus -[hidden]-> ReportPeriod
+PaymentMethod -[hidden]-> UserRole
+@enduml

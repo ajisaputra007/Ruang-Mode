@@ -1,0 +1,86 @@
+@startuml erd2_infra
+!include erd.iuml
+entity users {
+  id : bigint <<PK>>
+  --
+  ...
+}
+entity personal_access_tokens {
+  id : bigint <<PK>>
+  --
+  tokenable_type : varchar
+  tokenable_id : bigint
+  name : text
+  token : varchar(64) <<UK>>
+  abilities : text NULL
+  last_used_at : timestamp NULL
+  expires_at : timestamp NULL
+  created_at, updated_at : timestamp
+}
+entity password_reset_tokens {
+  email : varchar <<PK>>
+  --
+  token : varchar
+  created_at : timestamp NULL
+}
+entity sessions {
+  id : varchar <<PK>>
+  --
+  user_id : bigint NULL
+  ip_address : varchar(45) NULL
+  user_agent : text NULL
+  payload : longtext
+  last_activity : integer
+}
+entity cache {
+  key : varchar <<PK>>
+  --
+  value : mediumtext
+  expiration : bigint
+}
+entity cache_locks {
+  key : varchar <<PK>>
+  --
+  owner : varchar
+  expiration : bigint
+}
+entity jobs {
+  id : bigint <<PK>>
+  --
+  queue : varchar
+  payload : longtext
+  attempts : smallint
+  reserved_at : integer NULL
+  available_at : integer
+  created_at : integer
+}
+entity job_batches {
+  id : varchar <<PK>>
+  --
+  name : varchar
+  total_jobs : integer
+  pending_jobs : integer
+  failed_jobs : integer
+  failed_job_ids : longtext
+  options : mediumtext NULL
+  cancelled_at : integer NULL
+  created_at : integer
+  finished_at : integer NULL
+}
+entity failed_jobs {
+  id : bigint <<PK>>
+  --
+  uuid : varchar <<UK>>
+  connection : varchar
+  queue : varchar
+  payload : longtext
+  exception : longtext
+  failed_at : timestamp
+}
+users ||..o{ personal_access_tokens
+password_reset_tokens -[hidden]-> jobs
+sessions -[hidden]-> job_batches
+personal_access_tokens -[hidden]-> failed_jobs
+jobs -[hidden]-> cache
+job_batches -[hidden]-> cache_locks
+@enduml

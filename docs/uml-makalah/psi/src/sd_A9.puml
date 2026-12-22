@@ -1,0 +1,29 @@
+@startuml sd_A9
+!include seq.iuml
+actor Admin as U
+boundary ":OrderDetail\nView" as V
+control ":Admin\\Order\nController" as C
+control ":Order\nService" as S
+entity ":Order" as O
+U -> V ++ : klik status\npembayaran
+V -> V : confirm("Ubah\npembayaran ...?")
+opt dikonfirmasi
+  V -> C ++ : PATCH .../payment
+  C -> S ++ : changePayment\nStatus(order, next)
+  S -> O ++ : lockForUpdate()\n->findOrFail(id)
+  O -->> S -- : order
+  S -> O ++ : allowedPayment\nStatuses()
+  O -->> S -- : daftar
+  break next tidak diizinkan
+    S -->> C : BusinessRule\nViolation
+    C -->> V : 409
+    V -->> U : toast galat
+  end
+  S -> O ++ : update(\npayment_status)
+  O -->> S --
+  S -->> C -- : order
+  C -->> V -- : 200
+  V -->> U : "Pesanan diperbarui."
+end
+deactivate V
+@enduml

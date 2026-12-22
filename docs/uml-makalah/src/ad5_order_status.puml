@@ -1,0 +1,38 @@
+@startuml ad5_order_status
+!include style.iuml
+|Admin|
+start
+:Membuka detail pesanan
+dari daftar pesanan;
+:Memilih status berikutnya;
+|Sistem|
+:Mengunci data pesanan;
+if (Transisi status\ndiizinkan?) then ([tidak])
+  :Menolak perubahan
+  (HTTP 409);
+  stop
+else ([ya])
+endif
+if (Status baru\n"Dibatalkan"?) then ([ya])
+  :Mengembalikan stok
+  setiap item;
+else ([tidak])
+endif
+if (Status baru "Selesai"\ndan belum lunas?) then ([ya])
+  if (Metode COD?) then ([ya])
+    :Menandai pembayaran
+    "Sudah Bayar";
+  else ([tidak])
+    :Menolak: konfirmasi
+    pembayaran dahulu
+    (HTTP 409);
+    stop
+  endif
+else ([tidak])
+endif
+:Menyimpan status baru;
+|Admin|
+:Melihat status pesanan
+yang diperbarui;
+stop
+@enduml

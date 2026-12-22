@@ -1,0 +1,38 @@
+@startuml cd6_ctrl_admin
+!include cls.iuml
+class "Admin\\CategoryController" as K {
+  +index(Request):\n  AnonymousResourceCollection
+  +store(CategoryRequest): JsonResponse
+  +show(Category): CategoryResource
+  +update(CategoryRequest, Category):\n  CategoryResource
+  +destroy(Category): Response
+  -save(Category, CategoryRequest):\n  Category
+}
+class "Admin\\ProductController" as P {
+  +index(Request):\n  AnonymousResourceCollection
+  +store(ProductRequest): JsonResponse
+  +show(Product): ProductResource
+  +update(ProductRequest, Product):\n  ProductResource
+  +destroy(Product): Response
+  -save(Product, ProductRequest):\n  Product
+}
+class "Admin\\CustomerController" as C {
+  +index(Request):\n  AnonymousResourceCollection
+  +store(CustomerRequest): JsonResponse
+  +show(User): UserResource
+  +update(CustomerRequest, User):\n  UserResource
+  +destroy(User): Response
+}
+class EnsureUserHasRole {
+  +handle(request: Request,\n  next: Closure, role: string):\n  Response
+}
+class Category
+class Product
+class User
+K ..> Category : <<use>>
+P ..> Product : <<use>>
+C ..> User : <<use>>
+EnsureUserHasRole ..> User : <<use>>
+Category -[hidden]-> C
+Product -[hidden]-> EnsureUserHasRole
+@enduml

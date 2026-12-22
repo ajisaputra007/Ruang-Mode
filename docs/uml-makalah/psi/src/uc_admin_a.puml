@@ -1,0 +1,26 @@
+@startuml uc_admin_a
+!include uc.iuml
+actor Admin as A
+rectangle "Ruang Mode" {
+  usecase "Masuk (login)" as L
+  usecase "Keluar (logout)" as O
+  usecase "Melihat\ndashboard" as B
+  usecase "Mengubah\nprofil" as P
+  usecase "Mengelola\nkategori" as K
+  usecase "Mengelola\nproduk" as R
+  usecase "Mengelola\npelanggan" as C
+  usecase "Mengubah\npassword" as W
+}
+A -- L
+A -- O
+A -- B
+A -- P
+A -- K
+A -- R
+A -- C
+A -- W
+L -[hidden]-> K
+O -[hidden]-> R
+B -[hidden]-> C
+P -[hidden]-> W
+@enduml

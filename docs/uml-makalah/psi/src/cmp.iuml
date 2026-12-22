@@ -1,0 +1,19 @@
+!include style.iuml
+!pragma layout elk
+skinparam roundCorner 0
+skinparam componentStyle uml2
+skinparam ComponentBackgroundColor #FFFFFF
+skinparam ComponentBorderColor #000000
+skinparam ComponentFontSize 13
+skinparam ComponentStereotypeFontSize 13
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam InterfaceBorderColor #000000
+skinparam NodeBackgroundColor #FFFFFF
+skinparam NodeBorderColor #000000
+skinparam ArtifactBackgroundColor #FFFFFF
+skinparam ArtifactBorderColor #000000
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #000000
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #000000
+skinparam linetype ortho

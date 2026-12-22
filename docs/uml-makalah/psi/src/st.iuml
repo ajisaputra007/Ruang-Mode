@@ -1,0 +1,10 @@
+!include style.iuml
+!pragma layout elk
+skinparam StateBackgroundColor #FFFFFF
+skinparam StateBorderColor #000000
+skinparam StateFontSize 13
+skinparam StateFontStyle bold
+skinparam StateStartColor #000000
+skinparam StateEndColor #000000
+skinparam linetype ortho
+hide empty description

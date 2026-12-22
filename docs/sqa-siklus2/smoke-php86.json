@@ -1,0 +1,45 @@
+{
+  "label": "Smoke test · PHP 8.6",
+  "timestamp": "2026-12-16T11:22:37",
+  "total": 6,
+  "passed": 0,
+  "failed": 6,
+  "results": [
+    {
+      "request": "GET /categories",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 500, JSON tidak valid; awal body: '<br /> <b>Deprecated</b>:  Function spl_'",
+      "status": "Gagal"
+    },
+    {
+      "request": "GET /products",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 500, JSON tidak valid; awal body: '<br /> <b>Deprecated</b>:  Function spl_'",
+      "status": "Gagal"
+    },
+    {
+      "request": "GET /products/blouse-floral-premium",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 500, JSON tidak valid; awal body: '<br /> <b>Deprecated</b>:  Function spl_'",
+      "status": "Gagal"
+    },
+    {
+      "request": "POST /auth/login",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 500, JSON tidak valid; awal body: '<br /> <b>Deprecated</b>:  Function spl_'",
+      "status": "Gagal"
+    },
+    {
+      "request": "GET /auth/me",
+      "expected": "HTTP 401, body JSON valid",
+      "actual": "HTTP 500, JSON tidak valid; awal body: '<br /> <b>Deprecated</b>:  Function spl_'",
+      "status": "Gagal"
+    },
+    {
+      "request": "POST /cart/quote",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 500, JSON tidak valid; awal body: '<br /> <b>Deprecated</b>:  Function spl_'",
+      "status": "Gagal"
+    }
+  ]
+}

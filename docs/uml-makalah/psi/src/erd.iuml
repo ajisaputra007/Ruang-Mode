@@ -1,0 +1,14 @@
+!include style.iuml
+!pragma layout elk
+skinparam roundCorner 0
+skinparam EntityBackgroundColor #FFFFFF
+skinparam EntityBorderColor #000000
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #000000
+skinparam ClassFontSize 13
+skinparam ClassFontStyle bold
+skinparam ClassAttributeFontSize 13
+skinparam ClassAttributeIconSize 0
+skinparam linetype ortho
+hide circle
+hide empty members

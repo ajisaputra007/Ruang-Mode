@@ -1,0 +1,34 @@
+!include style.iuml
+skinparam style strictuml
+skinparam roundCorner 0
+hide footbox
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ParticipantBorderColor #000000
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorBorderColor #000000
+skinparam BoundaryBackgroundColor #FFFFFF
+skinparam BoundaryBorderColor #000000
+skinparam ControlBackgroundColor #FFFFFF
+skinparam ControlBorderColor #000000
+skinparam EntityBackgroundColor #FFFFFF
+skinparam EntityBorderColor #000000
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #000000
+skinparam SequenceLifeLineBorderColor #000000
+skinparam SequenceLifeLineBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #000000
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupHeaderFontStyle bold
+skinparam SequenceGroupFontSize 13
+skinparam SequenceGroupHeaderFontSize 13
+skinparam SequenceMessageAlign left
+skinparam ParticipantFontSize 13
+skinparam ActorFontSize 13
+skinparam maxMessageSize 130
+autonumber "0."
+skinparam SequenceReferenceBackgroundColor #FFFFFF
+skinparam SequenceReferenceHeaderBackgroundColor #FFFFFF
+skinparam SequenceReferenceBorderColor #000000
+skinparam SequenceReferenceFontSize 13
+skinparam NoteFontSize 13

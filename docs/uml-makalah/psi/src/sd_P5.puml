@@ -1,0 +1,27 @@
+@startuml sd_P5
+!include seq.iuml
+actor Pelanggan as U
+boundary ":Profile\nView" as V
+control ":auth" as A
+control ":Profile\nController" as C
+entity ":User" as E
+database "PostgreSQL" as D
+U -> V ++ : ubah nama, No. HP, alamat; klik "Simpan profil"
+V -> C ++ : PUT /account/profile
+C -> C : validasi ProfileRequest
+alt tidak valid
+  C -->> V : 422 errors per kolom
+  V -->> U : pesan per kolom
+else valid
+  C -> E ++ : update(data)
+  E -> D ++ : UPDATE users
+  D -->> E --
+  E -->> C --
+  C -->> V : 200 UserResource
+  V -> A ++ : setUser(data)
+  A -->> V --
+  V -->> U : "Profil diperbarui."
+end
+deactivate C
+deactivate V
+@enduml

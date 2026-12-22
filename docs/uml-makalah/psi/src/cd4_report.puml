@@ -1,0 +1,47 @@
+@startuml cd4_report
+!include cls.iuml
+class ReportController {
+  +index(Request): JsonResponse
+  +export(Request): StreamedResponse
+  -report(Request): SalesReport
+}
+class DashboardController {
+  +__invoke(): JsonResponse
+}
+class SalesReport {
+  +period: ReportPeriod {readOnly}
+  --
+  +__construct(period: ReportPeriod)
+  +summary(): array
+  +topProducts(limit: int = 10): Collection
+  +topCategories(): Collection
+  +orders(limit: ?int = null): Collection
+  +{static} lowStockProducts(limit: int): Collection
+  -paidOrders(): Builder
+  -paidItems(): Builder
+}
+class SalesReportSpreadsheet {
+  -report: SalesReport {readOnly}
+  --
+  +__construct(report: SalesReport)
+  +download(): StreamedResponse
+  -fill(sheet: Worksheet): void
+  -table(sheet: Worksheet, row: int, title: string,\n  headers: array, rows: array): int
+}
+enum ReportPeriod <<enumeration>> {
+  Today
+  Monthly
+  Yearly
+}
+class Order
+class OrderItem
+class Product
+ReportController ..> SalesReport : <<create>>
+ReportController ..> SalesReportSpreadsheet : <<create>>
+DashboardController ..> SalesReport : <<use>>
+SalesReportSpreadsheet "0..*" --> "1" SalesReport : -report
+SalesReport "0..*" --> "1" ReportPeriod : +period
+SalesReport ..> Order : <<use>>
+SalesReport ..> OrderItem : <<use>>
+SalesReport ..> Product : <<use>>
+@enduml

@@ -1,0 +1,43 @@
+@startuml ad3_cart
+!include style.iuml
+|Pelanggan|
+start
+:Menelusuri katalog dan
+membuka detail produk;
+:Memilih ukuran, warna,
+jumlah, lalu menekan
+"Tambah ke keranjang";
+|Sistem|
+:Menyimpan item ke
+keranjang di browser;
+|Pelanggan|
+(A)
+:Membuka atau menyesuaikan
+isi keranjang;
+|Sistem|
+:Menghitung ulang harga,
+stok, dan ongkos kirim;
+if (Ada item\ntidak valid?) then ([ya])
+  :Menampilkan kesalahan
+  per item dan menonaktifkan
+  tombol checkout;
+  (A)
+  detach
+else ([tidak])
+endif
+|Pelanggan|
+:Menekan "Lanjut
+ke checkout";
+|Sistem|
+if (Sudah login sebagai\npelanggan?) then ([belum])
+  :Mengarahkan ke
+  halaman Masuk;
+  |Pelanggan|
+  :Login;
+  |Sistem|
+else ([sudah])
+endif
+:Menampilkan halaman
+Checkout;
+stop
+@enduml

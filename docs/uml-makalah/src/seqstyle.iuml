@@ -1,0 +1,7 @@
+!include style.iuml
+skinparam style strictuml
+hide footbox
+skinparam maxMessageSize 95
+skinparam roundCorner 0
+skinparam SequenceMessageAlign left
+autonumber "0."

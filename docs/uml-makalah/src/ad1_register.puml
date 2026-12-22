@@ -1,0 +1,31 @@
+@startuml ad1_register
+!include style.iuml
+|Pengunjung|
+start
+:Membuka halaman Daftar;
+(A)
+:Mengisi nama, email,
+telepon, alamat, dan
+password;
+|Sistem|
+:Memvalidasi data
+registrasi;
+if (Data valid dan email\nbelum terdaftar?) then ([tidak])
+  :Menampilkan
+  pesan validasi;
+  (A)
+  detach
+else ([ya])
+endif
+:Menyimpan akun baru
+dengan peran pelanggan;
+:Menerbitkan token akses
+dan menyimpannya
+di browser;
+:Menampilkan Beranda toko
+dalam keadaan login;
+|Pengunjung|
+:Mulai berbelanja
+sebagai pelanggan;
+stop
+@enduml

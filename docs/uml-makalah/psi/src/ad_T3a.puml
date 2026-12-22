@@ -1,0 +1,37 @@
+@startuml ad_T3a
+!include style.iuml
+' merge a: A
+|Tamu|
+start
+:Membuka halaman
+detail produk;
+(a)
+:Memilih ukuran, warna,
+dan jumlah;
+|Sistem|
+if (Ukuran dan warna\nsudah dipilih?) then ([ya])
+else ([tidak])
+  :Menonaktifkan tombol,
+  menampilkan "Pilih ...
+  terlebih dahulu.";
+  (A)
+  detach
+endif
+|Tamu|
+:Menekan "Tambah ke
+keranjang" atau "Beli
+sekarang";
+|Sistem|
+if (Item dengan varian\nsama sudah ada?) then ([ya])
+  :Menambah jumlah
+  item tersebut;
+else ([tidak])
+  :Menambah baris
+  item baru;
+endif
+:Menyimpan keranjang
+di localStorage;
+:Menampilkan "... ditambahkan
+ke keranjang.";
+stop
+@enduml

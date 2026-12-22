@@ -1,0 +1,51 @@
+@startuml cd3_order_service
+!include style.iuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam roundCorner 0
+hide empty members
+skinparam nodesep 35
+skinparam ranksep 45
+
+class CartController {
+  + quote(request, orders) : JsonResponse
+}
+class "Account::OrderController" as AOC {
+  + index(request) : ResourceCollection
+  + show(request, order : int) : OrderResource
+  + store(request, orders) : JsonResponse
+}
+class "Admin::OrderController" as ADOC {
+  - orders : OrderService
+  + index(request) : ResourceCollection
+  + store(request) : JsonResponse
+  + show(order : Order) : OrderResource
+  + updateStatus(request, order : Order) : OrderResource
+  + updatePayment(request, order : Order) : OrderResource
+  + destroy(order : Order) : Response
+}
+class OrderService <<service>> {
+  + quote(items : array, lockProducts : bool) : array
+  + checkout(customer : User, data : array) : Order
+  + createManual(customer : User, data : array) : Order
+  + changeStatus(order : Order, next : OrderStatus) : Order
+  + changePaymentStatus(order : Order, next : PaymentStatus) : Order
+  + delete(order : Order) : void
+  - create(customer : User, items : array, attrs : array) : Order
+  - ensureOrderable(quote : array) : void
+  - restoreStock(order : Order) : void
+  - paymentReference(method : PaymentMethod) : string [0..1]
+}
+class BusinessRuleViolation <<exception>>
+class Order
+class Product
+
+CartController -[hidden]right- AOC
+CartController -[hidden]down- ADOC
+CartController ..> OrderService : <<use>>
+AOC ..> OrderService : <<use>>
+ADOC --> OrderService
+OrderService ..> BusinessRuleViolation : <<throw>>
+OrderService ..> Order : <<create>>
+OrderService ..> Product : <<update>>
+@enduml

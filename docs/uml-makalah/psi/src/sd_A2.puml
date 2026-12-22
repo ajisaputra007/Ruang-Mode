@@ -1,0 +1,20 @@
+@startuml sd_A2
+!include seq.iuml
+actor Admin as U
+boundary ":Admin\nLayout" as L
+control ":auth" as A
+control ":cart" as K
+control ":Auth\nController" as C
+entity ":Personal\nAccessToken" as T
+U -> L ++ : klik "Keluar"
+L -> A ++ : logout()
+A -> C ++ : POST /auth/logout
+C -> T ++ : currentAccessToken()\n->delete()
+T -->> C --
+C -->> A -- : 204 (galat diabaikan)
+A -> A : clearSession()
+A -> K ++ : clear()
+K -->> A --
+A -->> L --
+L -->> U -- : halaman Masuk
+@enduml

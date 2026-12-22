@@ -1,0 +1,27 @@
+@startuml sd_T1
+!include seq.iuml
+actor Tamu as U
+boundary ":Catalog\nView" as V
+control ":Category\nController" as CC
+control ":Product\nController" as PC
+entity ":Category" as K
+entity ":Product" as P
+U -> V ++ : buka halaman Katalog
+V -> CC ++ : GET /categories
+CC -> K ++ : active()->withCount() (SELECT categories)
+K -->> CC -- : kategori aktif
+CC -->> V -- : 200 CategoryResource[]
+loop setiap kali filter di URL berubah
+  V -> PC ++ : GET /products ?search, category, sort, page
+  PC -> PC : validasi filter
+  PC -> P ++ : available() ->paginate(12) (SELECT products)
+  P -->> PC -- : satu halaman produk
+  PC -->> V -- : 200 ProductResource[] + meta
+  alt data kosong
+    V -->> U : "Produk tidak ditemukan"
+  else ada data
+    V -->> U : kartu produk + nomor halaman
+  end
+end
+deactivate V
+@enduml

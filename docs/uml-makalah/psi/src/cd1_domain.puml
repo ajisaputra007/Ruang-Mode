@@ -1,0 +1,97 @@
+@startuml cd1_domain
+!include cls.iuml
+class Category {
+  +id: int
+  +name: string
+  +slug: string
+  +description: ?string
+  +image: ?string
+  +is_active: bool
+  --
+  +products(): HasMany
+  +scopeActive(query): void
+  +imageUrl(): ?string
+  +replaceImage(file): void
+  +deleteUploadedImage(): void
+}
+class Product {
+  +id: int
+  +category_id: int
+  +name: string
+  +slug: string
+  +description: ?string
+  +sku: string
+  +price: int
+  +sale_price: ?int
+  +stock: int
+  +sizes: ?array
+  +colors: ?array
+  +material: ?string
+  +image: ?string
+  +is_active: bool
+  +is_featured: bool
+  --
+  +category(): BelongsTo
+  +orderItems(): HasMany
+  +scopeAvailable(query): void
+  +isOnSale(): bool
+  +effectivePrice(): int
+  +sizeOptions(): array
+  +colorOptions(): array
+  +imageUrl(): ?string
+  +replaceImage(file): void
+  +deleteUploadedImage(): void
+}
+class OrderItem {
+  +id: int
+  +order_id: int
+  +product_id: int
+  +product_name: string
+  +price: int
+  +quantity: int
+  +subtotal: int
+  +size: ?string
+  +color: ?string
+  --
+  +order(): BelongsTo
+  +product(): BelongsTo
+}
+class Order {
+  +id: int
+  +order_number: string
+  +user_id: int
+  +subtotal: int
+  +shipping_cost: int
+  +discount: int
+  +total: int
+  +status: OrderStatus
+  +payment_method: PaymentMethod
+  +payment_status: PaymentStatus
+  +payment_reference: ?string
+  +shipping_address: ?string
+  +notes: ?string
+  --
+  +user(): BelongsTo
+  +items(): HasMany
+  +allowedPaymentStatuses(): array
+}
+class User {
+  +id: int
+  +name: string
+  +email: string
+  +password: string {hidden}
+  +role: UserRole
+  +phone: ?string
+  +address: ?string
+  --
+  +orders(): HasMany
+  +isAdmin(): bool
+  +scopeCustomers(query): void
+  +createToken(name): NewAccessToken
+  +tokens(): MorphMany
+}
+Category "1" -- "0..*" Product : mengelompokkan >
+Product "1" -- "0..*" OrderItem : dipesan dalam >
+Order "1" *-- "1..*" OrderItem : berisi >
+User "1" -- "0..*" Order : membuat >
+@enduml

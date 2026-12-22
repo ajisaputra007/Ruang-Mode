@@ -1,0 +1,31 @@
+@startuml sd_P3a
+!include seq.iuml
+actor Pelanggan as U
+boundary ":Checkout\nView" as V
+control ":Order\nController" as C
+control ":Order\nService" as S
+entity ":Product" as P
+U -> V ++ : isi alamat, metode;\nklik "Buat pesanan"
+V -> C ++ : POST /account/orders
+C -> C : validasi\nCheckoutRequest
+break tidak valid
+  C -->> V : 422 errors
+  V -->> U : pesan per kolom
+end
+C -> S ++ : checkout(user, data)
+S -> S : status awal +\nreferensi VA-/TRX-\ndari metode
+S -> S : DB::transaction():\nquote(items,\nlockProducts: true)
+S -> P ++ : whereIn(id)\n->lockForUpdate()\n->get()
+P -->> S -- : produk terkunci
+S -> S : ensureOrderable():\ncek aktif, varian,\nstok
+break ada item tidak dapat dipesan
+  S -->> C : ValidationException\n(rollback)
+  C -->> V : 422 items.N
+  V -->> U : "Beberapa item\nperlu diperbaiki"
+end
+ref over S, P : Menyimpan pesanan (lanjutan)
+S -->> C -- : order
+C -->> V -- : 201 OrderResource
+V -> V : cart.clear()
+V -->> U -- : "Pesanan berhasil\ndibuat."
+@enduml

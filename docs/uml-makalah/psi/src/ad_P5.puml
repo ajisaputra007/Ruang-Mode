@@ -1,0 +1,35 @@
+@startuml ad_P5
+!include style.iuml
+' merge a: A
+|Pelanggan|
+start
+:Membuka halaman
+Profil;
+|Sistem|
+:Menampilkan form
+data diri (email
+tidak dapat diubah);
+|Pelanggan|
+(a)
+:Mengubah nama
+lengkap, No. HP,
+dan alamat;
+:Menekan "Simpan
+profil";
+|Sistem|
+if (Data valid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan per kolom
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Menyimpan data
+diri;
+:Memperbarui data
+pengguna di aplikasi;
+:Menampilkan "Profil
+diperbarui.";
+stop
+@enduml

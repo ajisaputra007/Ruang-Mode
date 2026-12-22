@@ -1,0 +1,22 @@
+@startuml sd_P6
+!include seq.iuml
+actor Pelanggan as U
+boundary ":Profile\nView" as V
+control ":Profile\nController" as C
+entity ":User" as E
+entity ":Personal\nAccessToken" as T
+U -> V ++ : isi password lama\ndan baru; klik\n"Ganti password"
+V -> C ++ : PUT /account/password
+C -> C : validasi\nPasswordRequest
+break tidak valid
+  C -->> V : 422 errors
+  V -->> U : pesan per kolom
+end
+C -> E ++ : update(password)
+E -->> C --
+C -> T ++ : tokens()\n->whereKeyNot(\ntoken aktif)\n->delete()
+T -->> C --
+C -->> V -- : 204 No Content
+V -> V : kosongkan form
+V -->> U -- : "Password diperbarui.\nSesi di perangkat lain\ntelah dikeluarkan."
+@enduml

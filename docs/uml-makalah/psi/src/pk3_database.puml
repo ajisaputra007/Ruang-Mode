@@ -1,0 +1,15 @@
+@startuml pk3_database
+!include pkg.iuml
+package "backend/database" {
+  package migrations
+  package factories
+  package seeders
+}
+package "app/Models"
+package "app/Enums"
+factories ..> "app/Models" : <<use>>
+seeders ..> "app/Models" : <<use>>
+factories ..> "app/Enums" : <<use>>
+seeders ..> "app/Enums" : <<use>>
+"app/Models" ..> "app/Enums" : <<use>>
+@enduml

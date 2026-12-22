@@ -1,0 +1,34 @@
+@startuml ad_A4a
+!include style.iuml
+' merge a: A
+|Admin|
+start
+:Membuka menu
+Kategori;
+|Sistem|
+:Menampilkan daftar
+kategori (cari, 10
+per halaman);
+|Admin|
+:Menekan "Tambah" atau
+"Edit" pada daftar;
+(a)
+:Mengisi nama, deskripsi,
+gambar, status aktif,
+lalu menekan "Simpan";
+|Sistem|
+if (Data valid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan per kolom
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Membuat slug unik,
+mengganti gambar bila
+ada file baru;
+:Menyimpan kategori,
+kembali ke daftar;
+stop
+@enduml

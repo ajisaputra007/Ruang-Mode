@@ -1,0 +1,27 @@
+@startuml pk2_backend
+!include pkg.iuml
+package "backend/app" {
+  package Exceptions
+  package Exports
+  package Services
+  package Providers
+  package Enums
+  package Http {
+    package Controllers
+    package Resources
+    package Requests
+    package Middleware
+  }
+  package Models
+}
+Controllers ..> Requests : <<use>>
+Controllers ..> Services : <<use>>
+Controllers ..> Models : <<use>>
+Services ..> Exceptions : <<use>>
+Models ..> Enums : <<use>>
+Controllers ..> Exports : <<use>>
+Exports ..> Services : <<use>>
+Controllers ..> Resources : <<use>>
+Resources ..> Models : <<use>>
+Services ..> Models : <<use>>
+@enduml

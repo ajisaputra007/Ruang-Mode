@@ -1,0 +1,18 @@
+@startuml uc_tamu
+!include uc.iuml
+actor Tamu
+rectangle "Ruang Mode" {
+  usecase "Melihat katalog\nproduk" as K
+  usecase "Mencari, memfilter,\ndan mengurutkan produk" as F
+  usecase "Melihat detail\nproduk" as D
+  usecase "Mengelola\nkeranjang" as C
+  usecase "Memeriksa harga\ndan stok" as Q
+  usecase "Mendaftar akun" as R
+}
+Tamu -- K
+Tamu -- D
+Tamu -- C
+Tamu -- R
+K <.. F : <<extend>>
+C ..> Q : <<include>>
+@enduml

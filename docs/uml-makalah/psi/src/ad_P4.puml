@@ -1,0 +1,45 @@
+@startuml ad_P4
+!include style.iuml
+' merge a: A
+|Pelanggan|
+start
+:Membuka "Pesanan
+Saya";
+|Sistem|
+(a)
+:Mengambil pesanan milik
+pelanggan (10 per
+halaman, terbaru dulu);
+if (Ada pesanan?) then ([ya])
+else ([tidak])
+  :Menampilkan "Belum
+  ada pesanan";
+  stop
+endif
+:Menampilkan nomor,
+tanggal, status,
+pembayaran, total;
+|Pelanggan|
+if (Pindah halaman?) then ([tidak])
+else ([ya])
+  :Memilih nomor
+  halaman;
+  (A)
+  detach
+endif
+:Memilih satu pesanan;
+|Sistem|
+:Mencari pesanan itu
+di antara pesanan
+milik pelanggan;
+if (Ditemukan?) then ([ya])
+  :Menampilkan status,
+  item, biaya,
+  pembayaran, alamat;
+else ([tidak])
+  :Menampilkan "Data
+  atau endpoint tidak
+  ditemukan.";
+endif
+stop
+@enduml

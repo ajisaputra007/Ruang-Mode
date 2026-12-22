@@ -1,0 +1,37 @@
+@startuml ad_A10
+!include style.iuml
+|Admin|
+start
+:Membuka detail
+pesanan;
+|Sistem|
+if (Status\nDibatalkan?) then ([ya])
+  :Menampilkan tombol
+  "Hapus pesanan";
+else ([tidak])
+  :Tidak menampilkan
+  tombol hapus;
+  stop
+endif
+|Admin|
+:Menekan "Hapus
+pesanan";
+if (Mengonfirmasi\n"Hapus pesanan ini\nsecara permanen?") then ([ya])
+else ([tidak])
+  stop
+endif
+|Sistem|
+if (Status masih\nDibatalkan?) then ([ya])
+else ([tidak])
+  :Menolak (HTTP 409)
+  "Batalkan pesanan
+  terlebih dahulu...";
+  stop
+endif
+:Menghapus pesanan
+beserta itemnya;
+:Menampilkan "Pesanan
+dihapus.", kembali ke
+daftar;
+stop
+@enduml

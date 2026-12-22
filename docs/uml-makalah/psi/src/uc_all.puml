@@ -1,0 +1,39 @@
+@startuml uc_all
+!include uc.iuml
+actor Tamu as T
+actor Pelanggan as P
+actor Admin as A
+rectangle "Ruang Mode" {
+  usecase "Melihat katalog\ndan detail produk" as K
+  usecase "Mengelola\nkeranjang" as C
+  usecase "Mendaftar\nakun" as R
+  usecase "Checkout\npesanan" as O
+  usecase "Melihat riwayat\npesanan" as H
+  usecase "Masuk dan\nkeluar" as L
+  usecase "Mengubah profil\ndan password" as W
+  usecase "Melihat\ndashboard" as B
+  usecase "Mengelola kategori,\nproduk, pelanggan" as M
+  usecase "Mengelola\npesanan" as G
+  usecase "Melihat laporan\npenjualan" as S
+}
+T -- K
+T -- C
+T -- R
+P -- O
+P -- H
+P -- L
+P -- W
+A -- L
+A -- W
+A -- B
+A -- M
+A -- G
+A -- S
+K -[hidden]-> C
+C -[hidden]-> R
+O -[hidden]-> H
+L -[hidden]-> W
+B -[hidden]-> M
+M -[hidden]-> G
+G -[hidden]-> S
+@enduml

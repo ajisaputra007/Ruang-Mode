@@ -1,0 +1,41 @@
+@startuml sd3_order_status
+!include seqstyle.iuml
+actor Admin as A
+boundary ":OrderDetailView" as V
+control ":OrderController" as C
+control ":OrderService" as S
+entity ":Order" as O
+entity ":Product" as P
+
+A -> V : pilih status baru
+activate V
+V -> C : PATCH /admin/\norders/{id}/status
+activate C
+C -> C : validasi status
+C -> S : changeStatus(order, next)
+activate S
+S -> O : kunci pesanan\n(FOR UPDATE)
+activate O
+O --> S : order
+alt melanggar aturan transisi
+  S --> C : BusinessRuleViolation
+  C --> V : 409 {message}
+else sesuai aturan
+  opt Dibatalkan
+    loop setiap item
+      S -> P : tambah stok
+    end
+  end
+  opt Selesai, COD belum lunas
+    S -> O : payment_status = Paid
+  end
+  S -> O : simpan status baru
+  S --> C : order
+  C --> V : 200 OrderResource
+end
+deactivate O
+deactivate S
+deactivate C
+V --> A : tampilkan hasil
+deactivate V
+@enduml

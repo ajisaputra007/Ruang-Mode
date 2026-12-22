@@ -1,0 +1,23 @@
+@startuml sd_A4b
+!include seq.iuml
+actor Admin as U
+boundary ":Category\nListView" as V
+control ":Category\nController" as C
+entity ":Category" as E
+U -> V ++ : klik "Hapus"
+V -> V : confirm("Hapus\nkategori ...?")
+opt dikonfirmasi
+  V -> C ++ : DELETE /admin/categories/{id}
+  C -> E ++ : products()->exists()
+  E -->> C -- : true / false
+  break masih memiliki produk
+    C -->> V : 409 "Kategori masih\nmemiliki produk..."
+    V -->> U : toast galat
+  end
+  C -> E ++ : deleteUploadedImage();\ndelete()
+  E -->> C --
+  C -->> V -- : 204
+  V -->> U : "Kategori dihapus.";\nmuat ulang daftar
+end
+deactivate V
+@enduml

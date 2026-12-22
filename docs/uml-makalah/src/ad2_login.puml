@@ -1,0 +1,33 @@
+@startuml ad2_login
+!include style.iuml
+|Pengguna|
+start
+:Membuka halaman Masuk;
+(A)
+:Mengisi email
+dan password;
+|Sistem|
+:Mencocokkan email
+dan hash password;
+if (Kredensial cocok?) then ([tidak])
+  :Menampilkan "Email
+  atau password salah.";
+  (A)
+  detach
+else ([ya])
+endif
+:Menerbitkan token akses
+dan menyimpannya
+di browser;
+if (Peran pengguna?) then ([admin])
+  :Menampilkan
+  Dashboard Admin;
+else ([pelanggan])
+  :Menampilkan
+  Beranda toko;
+endif
+|Pengguna|
+:Menggunakan fitur
+sesuai peran;
+stop
+@enduml

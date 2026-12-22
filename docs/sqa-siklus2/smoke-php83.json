@@ -1,0 +1,45 @@
+{
+  "label": "Smoke test · PHP 8.3",
+  "timestamp": "2026-12-16T11:22:55",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "request": "GET /categories",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 200, JSON valid; awal body: '{\"data\":[{\"id\":5,\"name\":\"Aksesoris\",\"slu'",
+      "status": "Lulus"
+    },
+    {
+      "request": "GET /products",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 200, JSON valid; awal body: '{\"data\":[{\"id\":1,\"name\":\"Blouse Floral P'",
+      "status": "Lulus"
+    },
+    {
+      "request": "GET /products/blouse-floral-premium",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 200, JSON valid; awal body: '{\"data\":{\"id\":1,\"name\":\"Blouse Floral Pr'",
+      "status": "Lulus"
+    },
+    {
+      "request": "POST /auth/login",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 200, JSON valid; awal body: '{\"data\":{\"id\":4,\"name\":\"Rina Wijaya\",\"em'",
+      "status": "Lulus"
+    },
+    {
+      "request": "GET /auth/me",
+      "expected": "HTTP 401, body JSON valid",
+      "actual": "HTTP 401, JSON valid; awal body: '{\"message\":\"Sesi tidak valid atau telah'",
+      "status": "Lulus"
+    },
+    {
+      "request": "POST /cart/quote",
+      "expected": "HTTP 200, body JSON valid",
+      "actual": "HTTP 200, JSON valid; awal body: '{\"data\":{\"lines\":[{\"product\":{\"id\":1,\"na'",
+      "status": "Lulus"
+    }
+  ]
+}

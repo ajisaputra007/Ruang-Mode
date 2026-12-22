@@ -1,0 +1,18 @@
+@startuml sm1_order
+!include st.iuml
+state c <<choice>>
+state Menunggu
+state Diproses
+state Dikirim
+state Selesai
+state Dibatalkan
+[*] --> c : pesanan dibuat
+c --> Diproses : [checkout dengan\nTransfer / E-Wallet]
+c --> Menunggu : [checkout COD atau\npesanan manual admin]
+Menunggu --> Diproses : ubahStatus(Diproses)
+Menunggu --> Dibatalkan : ubahStatus(Dibatalkan)\n/ kembalikan stok
+Diproses --> Dikirim : ubahStatus(Dikirim)
+Diproses --> Dibatalkan : ubahStatus(Dibatalkan)\n/ kembalikan stok
+Dikirim --> Selesai : ubahStatus(Selesai)\n[Sudah Bayar atau COD]\n/ COD: tandai Sudah Bayar
+Dibatalkan --> [*] : hapusPesanan()
+@enduml

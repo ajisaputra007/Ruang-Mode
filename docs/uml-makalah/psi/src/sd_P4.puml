@@ -1,0 +1,24 @@
+@startuml sd_P4
+!include seq.iuml
+actor Pelanggan as U
+boundary ":Orders\nView" as LV
+boundary ":OrderView" as DV
+control ":Order\nController" as C
+entity ":Order" as O
+U -> LV ++ : buka\n"Pesanan Saya"
+LV -> C ++ : GET /account/orders
+C -> O ++ : user->orders()\n->paginate(10)
+O -->> C --
+C -->> LV -- : 200 OrderResource[]
+LV -->> U -- : daftar pesanan /\n"Belum ada pesanan"
+U -> DV ++ : pilih pesanan
+DV -> C ++ : GET /account/orders/{id}
+C -> O ++ : user->orders()\n->findOrFail(id)
+O -->> C --
+break bukan milik pelanggan / tidak ada
+  C -->> DV : 404
+  DV -->> U : pesan galat
+end
+C -->> DV -- : 200 OrderResource
+DV -->> U -- : status, item, biaya,\npembayaran, alamat
+@enduml

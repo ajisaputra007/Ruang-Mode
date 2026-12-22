@@ -1,0 +1,42 @@
+@startuml ad_P3
+!include style.iuml
+' merge a: A
+|Pelanggan|
+start
+:Membuka halaman
+Checkout;
+|Sistem|
+:Menghitung ulang keranjang,
+menampilkan form;
+|Pelanggan|
+(a)
+:Mengisi alamat, catatan,
+memilih metode bayar,
+menekan "Buat pesanan";
+|Sistem|
+if (Format data valid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan per kolom
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Mengunci baris produk,
+lalu memeriksa produk,
+varian, dan stok;
+if (Semua item dapat\ndipesan?) then ([ya])
+else ([tidak])
+  :Membatalkan transaksi,
+  menampilkan kesalahan
+  per item (HTTP 422);
+  stop
+endif
+:Menyimpan pesanan dan
+item, lalu mengurangi
+stok;
+:Mengosongkan keranjang,
+menampilkan detail
+pesanan;
+stop
+@enduml

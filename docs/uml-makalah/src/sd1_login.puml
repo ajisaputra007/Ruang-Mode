@@ -1,0 +1,38 @@
+@startuml sd1_login
+!include seqstyle.iuml
+actor Pengguna as U
+boundary ":LoginView" as V
+control ":AuthStore" as S
+control ":AuthController" as C
+entity ":User" as M
+
+U -> V : isi email & password,\nklik "Masuk"
+activate V
+V -> S : login(credentials)
+activate S
+S -> C : POST /auth/login
+activate C
+C -> C : validasi LoginRequest
+C -> M : cari user\nberdasarkan email
+activate M
+M --> C : user
+deactivate M
+C -> C : Hash::check(password)
+alt user tidak ada / password salah
+  C --> S : 422 "Email atau\npassword salah."
+  S --> V : ApiError
+  V --> U : tampilkan pesan\nkesalahan
+else kredensial cocok
+  C -> M : createToken("spa")
+  activate M
+  M --> C : token
+  deactivate M
+  C --> S : 200 {data: user, token}
+  S -> S : simpan token\ndi browser
+  S --> V : sesi aktif
+  V --> U : buka Beranda /\nDashboard Admin
+end
+deactivate C
+deactivate S
+deactivate V
+@enduml

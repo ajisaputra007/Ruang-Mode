@@ -1,0 +1,36 @@
+@startuml ad_T2
+!include style.iuml
+|Tamu|
+start
+:Memilih produk di
+Beranda atau Katalog;
+|Sistem|
+:Mencari produk
+tersedia berdasarkan
+slug;
+if (Produk\nditemukan?) then ([tidak])
+  :Menampilkan "Data
+  atau endpoint tidak
+  ditemukan.";
+  stop
+else ([ya])
+endif
+:Mengambil maks. 4
+produk terkait dari
+kategori yang sama;
+if (Stok > 0?) then ([ya])
+  :Menampilkan pilihan
+  ukuran, warna, dan
+  jumlah;
+else ([tidak])
+  :Menampilkan "Produk
+  ini sedang habis.";
+endif
+:Menampilkan foto,
+harga, deskripsi, dan
+produk terkait;
+|Tamu|
+:Melihat detail
+produk;
+stop
+@enduml

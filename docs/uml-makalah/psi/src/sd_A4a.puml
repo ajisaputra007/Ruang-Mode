@@ -1,0 +1,24 @@
+@startuml sd_A4a
+!include seq.iuml
+actor Admin as U
+boundary ":Category\nFormView" as V
+control ":Category\nController" as C
+entity ":Category" as E
+U -> V ++ : isi nama, deskripsi,\ngambar, status;\nklik "Simpan"
+V -> C ++ : POST /admin/categories\natau PUT .../{id}\n(multipart)
+C -> C : validasi CategoryRequest
+break tidak valid
+  C -->> V : 422 errors
+  V -->> U : pesan per kolom
+end
+C -> E ++ : fill(data)
+E -->> C --
+opt ada file gambar baru
+  C -> E ++ : replaceImage(file)
+  E -->> C --
+end
+C -> E ++ : save() (slug unik\nHasUniqueSlug)
+E -->> C --
+C -->> V -- : 201 / 200\nCategoryResource
+V -->> U -- : "Kategori ditambahkan."\n/ "Kategori diperbarui.";\nbuka daftar kategori
+@enduml

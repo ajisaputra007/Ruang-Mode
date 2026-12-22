@@ -1,0 +1,34 @@
+@startuml ad_A5a
+!include style.iuml
+' merge a: A
+|Admin|
+start
+:Membuka menu
+Produk;
+|Sistem|
+:Menampilkan daftar
+produk (cari nama/SKU,
+kategori, status);
+|Admin|
+:Menekan "Tambah" atau
+"Edit" pada daftar;
+(a)
+:Mengisi data produk,
+varian, gambar, lalu
+menekan "Simpan";
+|Sistem|
+if (Data valid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan per kolom
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Membuat slug unik,
+mengganti gambar bila
+ada file baru;
+:Menyimpan produk,
+kembali ke daftar;
+stop
+@enduml

@@ -1,0 +1,41 @@
+@startuml ad_A11
+!include style.iuml
+' merge a: A
+|Admin|
+start
+:Membuka menu
+Laporan;
+|Sistem|
+(a)
+:Mengambil laporan
+periode terpilih
+(bawaan: Hari ini);
+:Menghitung pendapatan,
+jumlah, dan rata-rata
+pesanan lunas;
+:Menyusun produk dan
+kategori terlaris, pesanan
+lunas, stok menipis;
+:Menampilkan
+laporan;
+|Admin|
+if (Mengganti\nperiode?) then ([tidak])
+else ([ya])
+  :Memilih Hari ini,
+  Bulan ini, atau
+  Tahun ini;
+  (A)
+  detach
+endif
+if (Mengekspor?) then ([tidak])
+  stop
+else ([ya])
+endif
+:Menekan "Ekspor
+Excel";
+|Sistem|
+:Membuat dan
+mengunduh file
+laporan .xlsx;
+stop
+@enduml

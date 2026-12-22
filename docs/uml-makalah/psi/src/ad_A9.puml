@@ -1,0 +1,38 @@
+@startuml ad_A9
+!include style.iuml
+|Admin|
+start
+:Membuka detail
+pesanan;
+|Sistem|
+:Menampilkan tombol
+pembayaran yang
+diizinkan;
+|Admin|
+:Menekan tombol
+pembayaran lalu
+mengonfirmasi;
+|Sistem|
+:Mengunci baris
+pesanan;
+if (Status pembayaran\nbaru?) then ([Sudah Bayar])
+  if (Saat ini Belum Bayar\ndan pesanan tidak\nDibatalkan?) then ([ya])
+  else ([tidak])
+    :Menolak (HTTP 409)
+    dengan alasan;
+    stop
+  endif
+else ([Dikembalikan])
+  if (Saat ini Sudah Bayar\ndan pesanan\nDibatalkan?) then ([ya])
+  else ([tidak])
+    :Menolak (HTTP 409)
+    dengan alasan;
+    stop
+  endif
+endif
+:Menyimpan status
+pembayaran;
+:Menampilkan "Pesanan
+diperbarui.";
+stop
+@enduml

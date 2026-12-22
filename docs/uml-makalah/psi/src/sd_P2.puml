@@ -1,0 +1,20 @@
+@startuml sd_P2
+!include seq.iuml
+actor Pelanggan as U
+boundary ":Store\nLayout" as L
+control ":auth" as A
+control ":cart" as K
+control ":Auth\nController" as C
+entity ":Personal\nAccessToken" as T
+U -> L ++ : klik "Keluar"
+L -> A ++ : logout()
+A -> C ++ : POST /auth/logout (Bearer token)
+C -> T ++ : currentAccessToken() ->delete() (DELETE)
+T -->> C --
+C -->> A -- : 204 (galat diabaikan)
+A -> A : clearSession(): hapus token di localStorage
+A -> K ++ : clear()
+K -->> A --
+A -->> L --
+L -->> U -- : buka Beranda
+@enduml

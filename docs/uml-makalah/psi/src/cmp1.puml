@@ -1,0 +1,16 @@
+@startuml cmp1
+!include cmp.iuml
+component "Frontend SPA" <<Vue 3>> as FE
+component "Backend API" <<Laravel 13>> as BE
+component "Basis Data" <<PostgreSQL 16>> as DB
+component "Penyimpanan Berkas" <<disk public>> as FS
+interface "REST API /api/v1" as API
+interface "SQL" as SQL
+interface "Berkas Gambar" as IMG
+FE ..> API : <<use>>
+API -- BE
+BE ..> SQL : <<use>>
+SQL -- DB
+BE ..> IMG : <<use>>
+IMG -- FS
+@enduml

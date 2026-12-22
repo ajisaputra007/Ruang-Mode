@@ -1,0 +1,377 @@
+[
+ {
+  "name": "uc_all",
+  "num": "2.1",
+  "title": "Use Case Diagram Ruang Mode (ikhtisar)"
+ },
+ {
+  "name": "uc_tamu",
+  "num": "2.2",
+  "title": "Use Case Diagram Tamu"
+ },
+ {
+  "name": "uc_pelanggan",
+  "num": "2.3",
+  "title": "Use Case Diagram Pelanggan"
+ },
+ {
+  "name": "uc_admin_a",
+  "num": "2.4",
+  "title": "Use Case Diagram Admin (akun, dashboard, dan data master)"
+ },
+ {
+  "name": "uc_admin_b",
+  "num": "2.5",
+  "title": "Use Case Diagram Admin (pesanan dan laporan)"
+ },
+ {
+  "name": "ad_T1",
+  "num": "2.6",
+  "title": "Activity Diagram Melihat Katalog"
+ },
+ {
+  "name": "ad_T2",
+  "num": "2.7",
+  "title": "Activity Diagram Melihat Detail Produk"
+ },
+ {
+  "name": "ad_T3a",
+  "num": "2.8",
+  "title": "Activity Diagram Menambahkan Produk ke Keranjang"
+ },
+ {
+  "name": "ad_T3b",
+  "num": "2.9",
+  "title": "Activity Diagram Memeriksa dan Mengubah Keranjang"
+ },
+ {
+  "name": "ad_T4",
+  "num": "2.10",
+  "title": "Activity Diagram Registrasi"
+ },
+ {
+  "name": "ad_P1",
+  "num": "2.11",
+  "title": "Activity Diagram Masuk (Pelanggan)"
+ },
+ {
+  "name": "ad_P2",
+  "num": "2.12",
+  "title": "Activity Diagram Keluar (Pelanggan)"
+ },
+ {
+  "name": "ad_P3",
+  "num": "2.13",
+  "title": "Activity Diagram Checkout"
+ },
+ {
+  "name": "ad_P4",
+  "num": "2.14",
+  "title": "Activity Diagram Melihat Riwayat dan Detail Pesanan"
+ },
+ {
+  "name": "ad_P5",
+  "num": "2.15",
+  "title": "Activity Diagram Mengubah Profil"
+ },
+ {
+  "name": "ad_P6",
+  "num": "2.16",
+  "title": "Activity Diagram Mengubah Password"
+ },
+ {
+  "name": "ad_A1",
+  "num": "2.17",
+  "title": "Activity Diagram Masuk (Admin)"
+ },
+ {
+  "name": "ad_A2",
+  "num": "2.18",
+  "title": "Activity Diagram Keluar (Admin)"
+ },
+ {
+  "name": "ad_A3",
+  "num": "2.19",
+  "title": "Activity Diagram Melihat Dashboard"
+ },
+ {
+  "name": "ad_A4a",
+  "num": "2.20",
+  "title": "Activity Diagram Menambah atau Mengubah Kategori"
+ },
+ {
+  "name": "ad_A4b",
+  "num": "2.21",
+  "title": "Activity Diagram Menghapus Kategori"
+ },
+ {
+  "name": "ad_A5a",
+  "num": "2.22",
+  "title": "Activity Diagram Menambah atau Mengubah Produk"
+ },
+ {
+  "name": "ad_A5b",
+  "num": "2.23",
+  "title": "Activity Diagram Menghapus Produk"
+ },
+ {
+  "name": "ad_A6a",
+  "num": "2.24",
+  "title": "Activity Diagram Menambah atau Mengubah Pelanggan"
+ },
+ {
+  "name": "ad_A6b",
+  "num": "2.25",
+  "title": "Activity Diagram Menghapus Pelanggan"
+ },
+ {
+  "name": "ad_A7",
+  "num": "2.26",
+  "title": "Activity Diagram Membuat Pesanan Manual"
+ },
+ {
+  "name": "ad_A8",
+  "num": "2.27",
+  "title": "Activity Diagram Mengubah Status Pesanan"
+ },
+ {
+  "name": "ad_A9",
+  "num": "2.28",
+  "title": "Activity Diagram Mengubah Status Pembayaran"
+ },
+ {
+  "name": "ad_A10",
+  "num": "2.29",
+  "title": "Activity Diagram Menghapus Pesanan"
+ },
+ {
+  "name": "ad_A11",
+  "num": "2.30",
+  "title": "Activity Diagram Melihat dan Mengekspor Laporan"
+ },
+ {
+  "name": "sd_T1",
+  "num": "2.31",
+  "title": "Sequence Diagram Melihat Katalog"
+ },
+ {
+  "name": "sd_T2",
+  "num": "2.32",
+  "title": "Sequence Diagram Melihat Detail Produk"
+ },
+ {
+  "name": "sd_T3a",
+  "num": "2.33",
+  "title": "Sequence Diagram Menambahkan Produk ke Keranjang"
+ },
+ {
+  "name": "sd_T3b",
+  "num": "2.34",
+  "title": "Sequence Diagram Menghitung Ulang Keranjang"
+ },
+ {
+  "name": "sd_T4",
+  "num": "2.35",
+  "title": "Sequence Diagram Registrasi"
+ },
+ {
+  "name": "sd_P1",
+  "num": "2.36",
+  "title": "Sequence Diagram Masuk (Pelanggan)"
+ },
+ {
+  "name": "sd_P2",
+  "num": "2.37",
+  "title": "Sequence Diagram Keluar (Pelanggan)"
+ },
+ {
+  "name": "sd_P3a",
+  "num": "2.38",
+  "title": "Sequence Diagram Checkout (validasi dan penguncian)"
+ },
+ {
+  "name": "sd_P3b",
+  "num": "2.39",
+  "title": "Sequence Diagram Checkout (penyimpanan pesanan)"
+ },
+ {
+  "name": "sd_P4",
+  "num": "2.40",
+  "title": "Sequence Diagram Melihat Riwayat dan Detail Pesanan"
+ },
+ {
+  "name": "sd_P5",
+  "num": "2.41",
+  "title": "Sequence Diagram Mengubah Profil"
+ },
+ {
+  "name": "sd_P6",
+  "num": "2.42",
+  "title": "Sequence Diagram Mengubah Password"
+ },
+ {
+  "name": "sd_A1",
+  "num": "2.43",
+  "title": "Sequence Diagram Masuk (Admin)"
+ },
+ {
+  "name": "sd_A2",
+  "num": "2.44",
+  "title": "Sequence Diagram Keluar (Admin)"
+ },
+ {
+  "name": "sd_A3",
+  "num": "2.45",
+  "title": "Sequence Diagram Melihat Dashboard"
+ },
+ {
+  "name": "sd_A4a",
+  "num": "2.46",
+  "title": "Sequence Diagram Menyimpan Kategori"
+ },
+ {
+  "name": "sd_A4b",
+  "num": "2.47",
+  "title": "Sequence Diagram Menghapus Kategori"
+ },
+ {
+  "name": "sd_A5a",
+  "num": "2.48",
+  "title": "Sequence Diagram Menyimpan Produk"
+ },
+ {
+  "name": "sd_A5b",
+  "num": "2.49",
+  "title": "Sequence Diagram Menghapus Produk"
+ },
+ {
+  "name": "sd_A6a",
+  "num": "2.50",
+  "title": "Sequence Diagram Menyimpan Pelanggan"
+ },
+ {
+  "name": "sd_A6b",
+  "num": "2.51",
+  "title": "Sequence Diagram Menghapus Pelanggan"
+ },
+ {
+  "name": "sd_A7a",
+  "num": "2.52",
+  "title": "Sequence Diagram Pratinjau Pesanan Manual"
+ },
+ {
+  "name": "sd_A7b",
+  "num": "2.53",
+  "title": "Sequence Diagram Menyimpan Pesanan Manual"
+ },
+ {
+  "name": "sd_A8a",
+  "num": "2.54",
+  "title": "Sequence Diagram Mengubah Status Pesanan (pemeriksaan transisi)"
+ },
+ {
+  "name": "sd_A8b",
+  "num": "2.55",
+  "title": "Sequence Diagram Mengubah Status Pesanan (efek perubahan)"
+ },
+ {
+  "name": "sd_A9",
+  "num": "2.56",
+  "title": "Sequence Diagram Mengubah Status Pembayaran"
+ },
+ {
+  "name": "sd_A10",
+  "num": "2.57",
+  "title": "Sequence Diagram Menghapus Pesanan"
+ },
+ {
+  "name": "sd_A11",
+  "num": "2.58",
+  "title": "Sequence Diagram Melihat dan Mengekspor Laporan"
+ },
+ {
+  "name": "cd1_domain",
+  "num": "2.59",
+  "title": "Class Diagram Model Domain"
+ },
+ {
+  "name": "cd2_enum",
+  "num": "2.60",
+  "title": "Class Diagram Enumerasi"
+ },
+ {
+  "name": "cd3_service",
+  "num": "2.61",
+  "title": "Class Diagram OrderService"
+ },
+ {
+  "name": "cd4_report",
+  "num": "2.62",
+  "title": "Class Diagram Laporan"
+ },
+ {
+  "name": "cd5_ctrl_store",
+  "num": "2.63",
+  "title": "Class Diagram Controller Toko dan Akun"
+ },
+ {
+  "name": "cd6_ctrl_admin",
+  "num": "2.64",
+  "title": "Class Diagram Controller Admin dan Middleware"
+ },
+ {
+  "name": "erd1_domain",
+  "num": "2.65",
+  "title": "ERD Tabel Domain"
+ },
+ {
+  "name": "erd2_infra",
+  "num": "2.66",
+  "title": "ERD Tabel Pendukung Laravel"
+ },
+ {
+  "name": "sm1_order",
+  "num": "2.67",
+  "title": "State Machine Diagram Status Pesanan"
+ },
+ {
+  "name": "sm2_payment",
+  "num": "2.68",
+  "title": "State Machine Diagram Status Pembayaran"
+ },
+ {
+  "name": "cmp1",
+  "num": "2.69",
+  "title": "Component Diagram Sistem"
+ },
+ {
+  "name": "cmp2_frontend",
+  "num": "2.70",
+  "title": "Component Diagram Frontend"
+ },
+ {
+  "name": "cmp3_backend",
+  "num": "2.71",
+  "title": "Component Diagram Backend"
+ },
+ {
+  "name": "dp1",
+  "num": "2.72",
+  "title": "Deployment Diagram Lingkungan Pengembangan"
+ },
+ {
+  "name": "pk1_frontend",
+  "num": "2.73",
+  "title": "Package Diagram Frontend"
+ },
+ {
+  "name": "pk2_backend",
+  "num": "2.74",
+  "title": "Package Diagram Backend"
+ },
+ {
+  "name": "pk3_database",
+  "num": "2.75",
+  "title": "Package Diagram Database"
+ }
+]

@@ -1,0 +1,26 @@
+@startuml ad_P2
+!include style.iuml
+|Pelanggan|
+start
+:Menekan "Keluar";
+|Sistem|
+:Mengirim permintaan
+logout (POST
+/auth/logout);
+if (Server menerima\npermintaan?) then ([ya])
+  :Menghapus token
+  akses yang sedang
+  dipakai;
+else ([tidak])
+endif
+:Menghapus token dan
+data pengguna dari
+browser;
+:Mengosongkan
+keranjang;
+:Membuka Beranda;
+|Pelanggan|
+:Melihat Beranda
+sebagai tamu;
+stop
+@enduml

@@ -1,0 +1,82 @@
+@startuml erd1_domain
+!include erd.iuml
+entity users {
+  id : bigint <<PK>>
+  --
+  name : varchar
+  email : varchar <<UK>>
+  role : enum(admin, customer)
+  phone : varchar NULL
+  address : text NULL
+  email_verified_at : timestamp NULL
+  password : varchar
+  remember_token : varchar NULL
+  created_at, updated_at : timestamp
+}
+entity categories {
+  id : bigint <<PK>>
+  --
+  name : varchar
+  slug : varchar <<UK>>
+  description : text NULL
+  image : varchar NULL
+  is_active : boolean
+  created_at, updated_at : timestamp
+}
+entity products {
+  id : bigint <<PK>>
+  --
+  category_id : bigint <<FK>>
+  name : varchar
+  slug : varchar <<UK>>
+  description : text NULL
+  sku : varchar <<UK>>
+  price : bigint
+  sale_price : bigint NULL
+  stock : integer
+  sizes : json NULL
+  colors : json NULL
+  material : varchar NULL
+  image : varchar NULL
+  is_active : boolean
+  is_featured : boolean
+  created_at, updated_at : timestamp
+}
+entity orders {
+  id : bigint <<PK>>
+  --
+  order_number : varchar <<UK>>
+  user_id : bigint <<FK>>
+  subtotal : bigint
+  shipping_cost : bigint
+  discount : bigint
+  total : bigint
+  status : enum(pending, processing,
+    shipped, completed, cancelled)
+  payment_method : enum(transfer,
+    cod, e-wallet)
+  payment_status : enum(unpaid,
+    paid, refunded)
+  payment_reference : varchar NULL <<UK>>
+  shipping_address : text NULL
+  notes : text NULL
+  created_at, updated_at : timestamp
+}
+entity order_items {
+  id : bigint <<PK>>
+  --
+  order_id : bigint <<FK>>
+  product_id : bigint <<FK>>
+  product_name : varchar
+  price : bigint
+  quantity : integer
+  subtotal : bigint
+  size : varchar(30) NULL
+  color : varchar(30) NULL
+  created_at, updated_at : timestamp
+}
+users ||--o{ orders
+categories ||--o{ products
+orders ||--|{ order_items
+products ||--o{ order_items
+@enduml

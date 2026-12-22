@@ -1,0 +1,26 @@
+@startuml pk1_frontend
+!include pkg.iuml
+package "frontend/src" {
+  package utils
+  package api
+  package stores
+  package views {
+    package store
+    package account
+    package admin
+  }
+  package composables
+  package layouts
+  package components
+}
+views ..> composables : <<use>>
+views ..> utils : <<use>>
+stores ..> api : <<use>>
+views ..> api : <<use>>
+composables ..> stores : <<use>>
+layouts ..> stores : <<use>>
+composables ..> api : <<use>>
+views ..> stores : <<use>>
+views ..> components : <<use>>
+layouts ..> components : <<use>>
+@enduml

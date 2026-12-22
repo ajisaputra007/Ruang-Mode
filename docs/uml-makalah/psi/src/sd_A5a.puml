@@ -1,0 +1,24 @@
+@startuml sd_A5a
+!include seq.iuml
+actor Admin as U
+boundary ":Product\nFormView" as V
+control ":Product\nController" as C
+entity ":Product" as E
+U -> V ++ : isi data produk;\nklik "Simpan"
+V -> C ++ : POST /admin/products\n/ PUT ...(multipart)
+C -> C : validasi\nProductRequest (SKU\nunik, harga diskon <\nharga normal, gambar)
+break tidak valid
+  C -->> V : 422 errors
+  V -->> U : pesan per kolom
+end
+C -> E ++ : fill(data)
+E -->> C --
+opt ada file gambar baru
+  C -> E ++ : replaceImage(file)
+  E -->> C --
+end
+C -> E ++ : save() (slug unik\nHasUniqueSlug)
+E -->> C --
+C -->> V -- : 201 / 200\nProductResource
+V -->> U -- : "Produk ditambahkan." /\n"Produk diperbarui.";\nbuka daftar produk
+@enduml

@@ -1,0 +1,24 @@
+@startuml uc_pelanggan
+!include uc.iuml
+actor Pelanggan as A
+rectangle "Ruang Mode" {
+  usecase "Masuk (login)" as L
+  usecase "Keluar (logout)" as O
+  usecase "Checkout\npesanan" as C
+  usecase "Melihat riwayat\npesanan" as H
+  usecase "Mengubah\nprofil" as P
+  usecase "Mengubah\npassword" as W
+  usecase "Memeriksa harga\ndan stok" as Q
+  usecase "Melihat detail\npesanan" as D
+}
+A -- L
+A -- O
+A -- C
+A -- H
+A -- P
+A -- W
+L -[hidden]-> P
+O -[hidden]-> W
+C ..> Q : <<include>>
+H <.. D : <<extend>>
+@enduml

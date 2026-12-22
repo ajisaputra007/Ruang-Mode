@@ -1,0 +1,23 @@
+@startuml sd_A8b
+!include seq.iuml
+control ":Order\nService" as S
+entity ":Order" as O
+entity ":Product" as P
+[-> S ++ : transisi diizinkan\n(lanjutan changeStatus)
+opt next = Dibatalkan
+  loop setiap item pesanan
+    S -> P ++ : whereKey(product_id)\n->increment(stock, qty)
+    P -->> S --
+  end
+end
+opt next = Selesai dan\npembayaran belum Sudah Bayar
+  break metode bukan COD
+    [<<-- S : BusinessRuleViolation (409)\n"Konfirmasi pembayaran\nsebelum menyelesaikan pesanan."
+  end
+  S -> O ++ : payment_status =\nSudah Bayar
+  O -->> S --
+end
+S -> O ++ : status = next; save()
+O -->> S --
+[<<-- S -- : order
+@enduml

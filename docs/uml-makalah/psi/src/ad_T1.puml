@@ -1,0 +1,41 @@
+@startuml ad_T1
+!include style.iuml
+' merge a: A
+|Tamu|
+start
+:Membuka halaman
+Katalog;
+|Sistem|
+fork
+  :Mengambil
+  kategori aktif;
+fork again
+  :Mengambil produk
+  tersedia, 12 per
+  halaman;
+end fork
+(a)
+if (Ada produk yang\ncocok?) then ([ya])
+  :Menampilkan kartu
+  produk dan nomor
+  halaman;
+else ([tidak])
+  :Menampilkan
+  "Produk tidak
+  ditemukan";
+endif
+|Tamu|
+if (Mengubah filter?) then ([tidak])
+  stop
+else ([ya])
+endif
+:Mengetik kata kunci,
+memilih kategori,
+urutan, atau halaman;
+|Sistem|
+:Menyimpan filter di
+URL lalu mengambil
+ulang produk;
+(A)
+detach
+@enduml

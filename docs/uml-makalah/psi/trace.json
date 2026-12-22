@@ -1,0 +1,884 @@
+[
+ {
+  "diagram": "uc_all, uc_tamu",
+  "elemen": "Melihat katalog / detail produk (publik)",
+  "file": "backend/routes/api.php",
+  "baris": 20
+ },
+ {
+  "diagram": "uc_all, uc_tamu",
+  "elemen": "Mengelola keranjang (localStorage)",
+  "file": "frontend/src/stores/cart.js",
+  "baris": 3
+ },
+ {
+  "diagram": "uc_tamu",
+  "elemen": "«include» Memeriksa harga dan stok",
+  "file": "backend/routes/api.php",
+  "baris": 22
+ },
+ {
+  "diagram": "uc_tamu",
+  "elemen": "«extend» Mencari, memfilter, mengurutkan",
+  "file": "backend/app/Http/Controllers/Api/ProductController.php",
+  "baris": 15
+ },
+ {
+  "diagram": "uc_all, uc_tamu",
+  "elemen": "Mendaftar akun",
+  "file": "backend/routes/api.php",
+  "baris": 25
+ },
+ {
+  "diagram": "uc_all, uc_pelanggan, uc_admin_a",
+  "elemen": "Masuk (login)",
+  "file": "backend/routes/api.php",
+  "baris": 26
+ },
+ {
+  "diagram": "uc_all, uc_pelanggan, uc_admin_a",
+  "elemen": "Keluar (logout)",
+  "file": "backend/routes/api.php",
+  "baris": 33
+ },
+ {
+  "diagram": "uc_all, uc_pelanggan, uc_admin_a",
+  "elemen": "Mengubah profil (semua user login)",
+  "file": "backend/routes/api.php",
+  "baris": 34
+ },
+ {
+  "diagram": "uc_all, uc_pelanggan, uc_admin_a",
+  "elemen": "Mengubah password (semua user login)",
+  "file": "backend/routes/api.php",
+  "baris": 35
+ },
+ {
+  "diagram": "uc_admin_a",
+  "elemen": "Admin dapat membuka Profil dari tata letak toko",
+  "file": "frontend/src/layouts/StoreLayout.vue",
+  "baris": 57
+ },
+ {
+  "diagram": "uc_pelanggan",
+  "elemen": "Checkout pesanan (role:customer)",
+  "file": "backend/routes/api.php",
+  "baris": 40
+ },
+ {
+  "diagram": "uc_pelanggan",
+  "elemen": "Melihat riwayat pesanan",
+  "file": "backend/routes/api.php",
+  "baris": 39
+ },
+ {
+  "diagram": "uc_pelanggan",
+  "elemen": "«extend» Melihat detail pesanan",
+  "file": "backend/routes/api.php",
+  "baris": 41
+ },
+ {
+  "diagram": "uc_admin_a",
+  "elemen": "Melihat dashboard",
+  "file": "backend/routes/api.php",
+  "baris": 46
+ },
+ {
+  "diagram": "uc_admin_a",
+  "elemen": "Mengelola kategori / produk / pelanggan",
+  "file": "backend/routes/api.php",
+  "baris": 48
+ },
+ {
+  "diagram": "uc_admin_b",
+  "elemen": "Melihat daftar dan detail pesanan; Membuat pesanan manual",
+  "file": "backend/routes/api.php",
+  "baris": 52
+ },
+ {
+  "diagram": "uc_admin_b",
+  "elemen": "«extend» Mengubah status pesanan",
+  "file": "backend/routes/api.php",
+  "baris": 53
+ },
+ {
+  "diagram": "uc_admin_b",
+  "elemen": "«extend» Mengubah status pembayaran",
+  "file": "backend/routes/api.php",
+  "baris": 54
+ },
+ {
+  "diagram": "uc_admin_b",
+  "elemen": "«extend» Menghapus pesanan (hanya Dibatalkan)",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 171
+ },
+ {
+  "diagram": "uc_admin_b",
+  "elemen": "Melihat laporan penjualan",
+  "file": "backend/routes/api.php",
+  "baris": 56
+ },
+ {
+  "diagram": "uc_admin_b",
+  "elemen": "«extend» Mengekspor laporan Excel",
+  "file": "backend/routes/api.php",
+  "baris": 57
+ },
+ {
+  "diagram": "uc_admin_b",
+  "elemen": "«include» Memeriksa harga dan stok (pratinjau pesanan manual)",
+  "file": "frontend/src/views/admin/OrderCreateView.vue",
+  "baris": 45
+ },
+ {
+  "diagram": "ad_T1, sd_T1",
+  "elemen": "GET /categories -> kategori aktif + jumlah produk",
+  "file": "backend/app/Http/Controllers/Api/CategoryController.php",
+  "baris": 12
+ },
+ {
+  "diagram": "ad_T1, sd_T1",
+  "elemen": "GET /products (search, category, featured, sort, per_page<=48)",
+  "file": "backend/app/Http/Controllers/Api/ProductController.php",
+  "baris": 13
+ },
+ {
+  "diagram": "ad_T1, sd_T1",
+  "elemen": "Scope available(): produk & kategori aktif",
+  "file": "backend/app/Models/Product.php",
+  "baris": 46
+ },
+ {
+  "diagram": "ad_T1, sd_T1",
+  "elemen": "Urutkan Terbaru / Harga terendah / Harga tertinggi",
+  "file": "frontend/src/views/store/CatalogView.vue",
+  "baris": 11
+ },
+ {
+  "diagram": "ad_T1, sd_T1",
+  "elemen": "Pesan \"Produk tidak ditemukan\"",
+  "file": "frontend/src/views/store/CatalogView.vue",
+  "baris": 51
+ },
+ {
+  "diagram": "ad_T2, sd_T2",
+  "elemen": "GET /products/{slug} + maks. 4 produk terkait",
+  "file": "backend/app/Http/Controllers/Api/ProductController.php",
+  "baris": 43
+ },
+ {
+  "diagram": "ad_T2, sd_T2",
+  "elemen": "404 \"Data atau endpoint tidak ditemukan.\"",
+  "file": "backend/bootstrap/app.php",
+  "baris": 36
+ },
+ {
+  "diagram": "ad_T2",
+  "elemen": "\"Produk ini sedang habis...\"",
+  "file": "frontend/src/views/store/ProductView.vue",
+  "baris": 128
+ },
+ {
+  "diagram": "ad_T3a, sd_T3a",
+  "elemen": "Tambah ke keranjang / Beli sekarang",
+  "file": "frontend/src/views/store/ProductView.vue",
+  "baris": 52
+ },
+ {
+  "diagram": "ad_T3a, sd_T3a",
+  "elemen": "cart.add(): gabung jumlah bila varian sama",
+  "file": "frontend/src/stores/cart.js",
+  "baris": 28
+ },
+ {
+  "diagram": "ad_T3b, sd_T3b",
+  "elemen": "Hitung ulang keranjang setiap isi berubah",
+  "file": "frontend/src/composables/useCartQuote.js",
+  "baris": 27
+ },
+ {
+  "diagram": "ad_T3b, sd_T3b",
+  "elemen": "CartController::quote",
+  "file": "backend/app/Http/Controllers/Api/CartController.php",
+  "baris": 17
+ },
+ {
+  "diagram": "ad_T3b, sd_T3b, sd_P3a, sd_A7a",
+  "elemen": "OrderService::quote (cek aktif, varian, stok, ongkir)",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 25
+ },
+ {
+  "diagram": "ad_T3b",
+  "elemen": "\"Perbaiki item yang bermasalah sebelum checkout.\"",
+  "file": "frontend/src/views/store/CartView.vue",
+  "baris": 69
+ },
+ {
+  "diagram": "ad_T3b",
+  "elemen": "Tujuan checkout: login dulu bila belum masuk",
+  "file": "frontend/src/views/store/CartView.vue",
+  "baris": 27
+ },
+ {
+  "diagram": "ad_T4, sd_T4",
+  "elemen": "throttle:auth 10/menit -> 429",
+  "file": "backend/app/Providers/AppServiceProvider.php",
+  "baris": 21
+ },
+ {
+  "diagram": "ad_T4, sd_T4",
+  "elemen": "AuthController::register (role Customer, 201)",
+  "file": "backend/app/Http/Controllers/Api/AuthController.php",
+  "baris": 19
+ },
+ {
+  "diagram": "ad_T4",
+  "elemen": "Validasi No. HP 8-14 digit",
+  "file": "backend/app/Http/Requests/Auth/RegisterRequest.php",
+  "baris": 24
+ },
+ {
+  "diagram": "ad_T4, sd_T4, sd_P1, sd_A1",
+  "elemen": "createToken('spa')",
+  "file": "backend/app/Http/Controllers/Api/AuthController.php",
+  "baris": 55
+ },
+ {
+  "diagram": "ad_P1, sd_P1, ad_A1, sd_A1",
+  "elemen": "AuthController::login, 422 \"Email atau password salah.\"",
+  "file": "backend/app/Http/Controllers/Api/AuthController.php",
+  "baris": 33
+ },
+ {
+  "diagram": "ad_P1, sd_P1",
+  "elemen": "setSession(): token di localStorage",
+  "file": "frontend/src/stores/auth.js",
+  "baris": 17
+ },
+ {
+  "diagram": "ad_P1, sd_P1, ad_A1, sd_A1",
+  "elemen": "Tujuan setelah login (redirect / peran)",
+  "file": "frontend/src/views/store/LoginView.vue",
+  "baris": 13
+ },
+ {
+  "diagram": "ad_A1, sd_A1",
+  "elemen": "beforeEach: belum login -> /masuk?redirect",
+  "file": "frontend/src/router.js",
+  "baris": 67
+ },
+ {
+  "diagram": "ad_A1",
+  "elemen": "beforeEach: peran berbeda -> halaman sesuai peran",
+  "file": "frontend/src/router.js",
+  "baris": 68
+ },
+ {
+  "diagram": "ad_P2, sd_P2, ad_A2, sd_A2",
+  "elemen": "AuthController::logout (hapus token aktif, 204)",
+  "file": "backend/app/Http/Controllers/Api/AuthController.php",
+  "baris": 44
+ },
+ {
+  "diagram": "ad_P2, sd_P2, ad_A2, sd_A2",
+  "elemen": "logout(): galat API diabaikan, clearSession, cart.clear()",
+  "file": "frontend/src/stores/auth.js",
+  "baris": 47
+ },
+ {
+  "diagram": "ad_P2, sd_P2",
+  "elemen": "Pelanggan diarahkan ke Beranda",
+  "file": "frontend/src/layouts/StoreLayout.vue",
+  "baris": 24
+ },
+ {
+  "diagram": "ad_A2, sd_A2",
+  "elemen": "Admin diarahkan ke halaman Masuk",
+  "file": "frontend/src/layouts/AdminLayout.vue",
+  "baris": 34
+ },
+ {
+  "diagram": "ad_P3, sd_P3a",
+  "elemen": "POST /account/orders -> checkout (201)",
+  "file": "backend/app/Http/Controllers/Api/Account/OrderController.php",
+  "baris": 28
+ },
+ {
+  "diagram": "ad_P3, sd_P3a",
+  "elemen": "CheckoutRequest (alamat 10-500, metode)",
+  "file": "backend/app/Http/Requests/Account/CheckoutRequest.php",
+  "baris": 15
+ },
+ {
+  "diagram": "ad_P3, sd_P3a, sm1_order, sm2_payment",
+  "elemen": "Status awal: online -> Diproses/Sudah Bayar; COD -> Menunggu/Belum Bayar",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 98
+ },
+ {
+  "diagram": "ad_P3, sd_P3a",
+  "elemen": "Referensi VA-/TRX-",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 261
+ },
+ {
+  "diagram": "ad_P3, sd_P3a, sd_A7b",
+  "elemen": "Kunci baris produk dulu (lockForUpdate), baru cek stok",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 187
+ },
+ {
+  "diagram": "ad_P3, sd_P3a, sd_A7b",
+  "elemen": "ensureOrderable() -> 422 items.N",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 219
+ },
+ {
+  "diagram": "sd_P3b, sd_A7b",
+  "elemen": "Simpan pesanan, item, kurangi stok",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 212
+ },
+ {
+  "diagram": "sd_P3b",
+  "elemen": "Nomor pesanan ORD-Ymd-XXXXXX",
+  "file": "backend/app/Models/Order.php",
+  "baris": 36
+ },
+ {
+  "diagram": "ad_P3, sd_P3a",
+  "elemen": "cart.clear() dan \"Pesanan berhasil dibuat.\"",
+  "file": "frontend/src/views/store/CheckoutView.vue",
+  "baris": 40
+ },
+ {
+  "diagram": "ad_P4, sd_P4",
+  "elemen": "Riwayat: paginate(10)",
+  "file": "backend/app/Http/Controllers/Api/Account/OrderController.php",
+  "baris": 17
+ },
+ {
+  "diagram": "ad_P4, sd_P4",
+  "elemen": "Detail hanya pesanan milik sendiri (404)",
+  "file": "backend/app/Http/Controllers/Api/Account/OrderController.php",
+  "baris": 23
+ },
+ {
+  "diagram": "ad_P5, sd_P5",
+  "elemen": "ProfileController::update",
+  "file": "backend/app/Http/Controllers/Api/Account/ProfileController.php",
+  "baris": 13
+ },
+ {
+  "diagram": "ad_P5, sd_P5",
+  "elemen": "\"Profil diperbarui.\"",
+  "file": "frontend/src/views/account/ProfileView.vue",
+  "baris": 14
+ },
+ {
+  "diagram": "ad_P6, sd_P6",
+  "elemen": "ProfileController::updatePassword (keluarkan sesi lain)",
+  "file": "backend/app/Http/Controllers/Api/Account/ProfileController.php",
+  "baris": 27
+ },
+ {
+  "diagram": "ad_P6, sd_P6",
+  "elemen": "PasswordRequest (current_password, confirmed, different)",
+  "file": "backend/app/Http/Requests/Account/PasswordRequest.php",
+  "baris": 13
+ },
+ {
+  "diagram": "ad_P6, sd_P6",
+  "elemen": "Password min. 6, huruf + angka",
+  "file": "backend/app/Providers/AppServiceProvider.php",
+  "baris": 16
+ },
+ {
+  "diagram": "ad_A1..A11",
+  "elemen": "Middleware role:admin -> 403",
+  "file": "backend/app/Http/Middleware/EnsureUserHasRole.php",
+  "baris": 14
+ },
+ {
+  "diagram": "ad_A3, sd_A3",
+  "elemen": "DashboardController (statistik, 5 pesanan terbaru, stok menipis)",
+  "file": "backend/app/Http/Controllers/Api/Admin/DashboardController.php",
+  "baris": 18
+ },
+ {
+  "diagram": "ad_A3, sd_A3",
+  "elemen": "Ambang stok menipis = 10",
+  "file": "backend/config/shop.php",
+  "baris": 9
+ },
+ {
+  "diagram": "ad_A4a, sd_A4a",
+  "elemen": "Simpan kategori + gambar",
+  "file": "backend/app/Http/Controllers/Api/Admin/CategoryController.php",
+  "baris": 57
+ },
+ {
+  "diagram": "ad_A4a, sd_A5a",
+  "elemen": "replaceImage(): simpan file baru, hapus lama",
+  "file": "backend/app/Models/Concerns/HasImage.php",
+  "baris": 28
+ },
+ {
+  "diagram": "ad_A4a, sd_A4a, sd_A5a",
+  "elemen": "Slug unik (HasUniqueSlug)",
+  "file": "backend/app/Models/Concerns/HasUniqueSlug.php",
+  "baris": 15
+ },
+ {
+  "diagram": "ad_A4b, sd_A4b",
+  "elemen": "Hapus kategori ditolak 409 bila masih berisi produk",
+  "file": "backend/app/Http/Controllers/Api/Admin/CategoryController.php",
+  "baris": 48
+ },
+ {
+  "diagram": "ad_A4b, sd_A4b",
+  "elemen": "Konfirmasi \"Hapus kategori ...?\"",
+  "file": "frontend/src/views/admin/CategoryListView.vue",
+  "baris": 18
+ },
+ {
+  "diagram": "ad_A5a, sd_A5a",
+  "elemen": "ProductRequest: harga diskon < harga normal",
+  "file": "backend/app/Http/Requests/Admin/ProductRequest.php",
+  "baris": 34
+ },
+ {
+  "diagram": "ad_A5b, sd_A5b",
+  "elemen": "Hapus produk ditolak 409 bila pernah dipesan",
+  "file": "backend/app/Http/Controllers/Api/Admin/ProductController.php",
+  "baris": 60
+ },
+ {
+  "diagram": "ad_A6a, sd_A6a",
+  "elemen": "Tambah pelanggan (role Customer, 201)",
+  "file": "backend/app/Http/Controllers/Api/Admin/CustomerController.php",
+  "baris": 38
+ },
+ {
+  "diagram": "ad_A6a, sd_A6a",
+  "elemen": "Edit: password kosong tidak diubah",
+  "file": "backend/app/Http/Controllers/Api/Admin/CustomerController.php",
+  "baris": 55
+ },
+ {
+  "diagram": "ad_A6b, sd_A6b",
+  "elemen": "Hapus pelanggan ditolak 409 bila punya pesanan",
+  "file": "backend/app/Http/Controllers/Api/Admin/CustomerController.php",
+  "baris": 67
+ },
+ {
+  "diagram": "ad_A6b",
+  "elemen": "Tombol Hapus nonaktif bila orders_count > 0",
+  "file": "frontend/src/views/admin/CustomerListView.vue",
+  "baris": 49
+ },
+ {
+  "diagram": "ad_A7, sd_A7a",
+  "elemen": "Pratinjau harga lewat /cart/quote",
+  "file": "frontend/src/views/admin/OrderCreateView.vue",
+  "baris": 45
+ },
+ {
+  "diagram": "ad_A7, sd_A7b",
+  "elemen": "Admin OrderController::store (201)",
+  "file": "backend/app/Http/Controllers/Api/Admin/OrderController.php",
+  "baris": 48
+ },
+ {
+  "diagram": "ad_A7, sd_A7b",
+  "elemen": "createManual(): Menunggu / Belum Bayar, tanpa referensi",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 109
+ },
+ {
+  "diagram": "ad_A7, sd_A7b",
+  "elemen": "Diskon <= subtotal + ongkir",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 192
+ },
+ {
+  "diagram": "ad_A7",
+  "elemen": "\"Pesanan dibuat dan stok dikurangi.\"",
+  "file": "frontend/src/views/admin/OrderCreateView.vue",
+  "baris": 61
+ },
+ {
+  "diagram": "ad_A8, sd_A8a, sm1_order",
+  "elemen": "changeStatus(): kunci pesanan, cek transisi -> 409",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 123
+ },
+ {
+  "diagram": "ad_A8, sd_A8b, sm1_order",
+  "elemen": "Dibatalkan -> kembalikan stok",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 233
+ },
+ {
+  "diagram": "ad_A8, sd_A8b, sm1_order, sm2_payment",
+  "elemen": "Selesai: non-COD belum lunas ditolak; COD ditandai Sudah Bayar",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 139
+ },
+ {
+  "diagram": "ad_A8, sm1_order, cd2_enum",
+  "elemen": "Transisi status pesanan (nextStatuses)",
+  "file": "backend/app/Enums/OrderStatus.php",
+  "baris": 29
+ },
+ {
+  "diagram": "ad_A8, ad_A9",
+  "elemen": "Konfirmasi ubah status/pembayaran; \"Pesanan diperbarui.\"",
+  "file": "frontend/src/views/admin/OrderDetailView.vue",
+  "baris": 21
+ },
+ {
+  "diagram": "ad_A9, sd_A9, sm2_payment",
+  "elemen": "changePaymentStatus() + pesan 409",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 152
+ },
+ {
+  "diagram": "ad_A9, sd_A9, sm2_payment",
+  "elemen": "allowedPaymentStatuses(): lunas jika tidak batal, refund jika batal",
+  "file": "backend/app/Models/Order.php",
+  "baris": 56
+ },
+ {
+  "diagram": "sm2_payment, cd2_enum",
+  "elemen": "Transisi pembayaran (nextStatuses)",
+  "file": "backend/app/Enums/PaymentStatus.php",
+  "baris": 21
+ },
+ {
+  "diagram": "ad_A10, sd_A10, sm1_order, sm2_payment",
+  "elemen": "Hapus hanya pesanan Dibatalkan -> 409",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 174
+ },
+ {
+  "diagram": "ad_A10, sd_A10",
+  "elemen": "Tombol hapus hanya tampil saat Dibatalkan",
+  "file": "frontend/src/views/admin/OrderDetailView.vue",
+  "baris": 122
+ },
+ {
+  "diagram": "ad_A10, sd_A10, erd1_domain",
+  "elemen": "order_items ikut terhapus (cascade)",
+  "file": "backend/database/migrations/2026_06_10_000005_create_order_items_table.php",
+  "baris": 17
+ },
+ {
+  "diagram": "ad_A11, sd_A11",
+  "elemen": "ReportController::index (default Hari ini)",
+  "file": "backend/app/Http/Controllers/Api/Admin/ReportController.php",
+  "baris": 38
+ },
+ {
+  "diagram": "ad_A11, sd_A11, cd4_report",
+  "elemen": "Hanya pesanan Sudah Bayar dalam periode",
+  "file": "backend/app/Services/SalesReport.php",
+  "baris": 86
+ },
+ {
+  "diagram": "ad_A11, sd_A11",
+  "elemen": "Ekspor: Laporan_Penjualan_{periode}_{tanggal}.xlsx",
+  "file": "backend/app/Exports/SalesReportSpreadsheet.php",
+  "baris": 22
+ },
+ {
+  "diagram": "ad_A11",
+  "elemen": "Pilihan periode Hari ini / Bulan ini / Tahun ini",
+  "file": "frontend/src/views/admin/ReportView.vue",
+  "baris": 15
+ },
+ {
+  "diagram": "cd1_domain",
+  "elemen": "Category 1 - 0..* Product",
+  "file": "backend/app/Models/Category.php",
+  "baris": 23
+ },
+ {
+  "diagram": "cd1_domain",
+  "elemen": "Product 1 - 0..* OrderItem",
+  "file": "backend/app/Models/Product.php",
+  "baris": 40
+ },
+ {
+  "diagram": "cd1_domain",
+  "elemen": "Order 1 ◆- 1..* OrderItem",
+  "file": "backend/app/Models/Order.php",
+  "baris": 45
+ },
+ {
+  "diagram": "cd1_domain",
+  "elemen": "User 1 - 0..* Order",
+  "file": "backend/app/Models/User.php",
+  "baris": 37
+ },
+ {
+  "diagram": "cd1_domain",
+  "elemen": "User: password tersembunyi (Hidden)",
+  "file": "backend/app/Models/User.php",
+  "baris": 20
+ },
+ {
+  "diagram": "cd1_domain, cd2_enum",
+  "elemen": "Atribut enum pada Order (casts)",
+  "file": "backend/app/Models/Order.php",
+  "baris": 27
+ },
+ {
+  "diagram": "cd2_enum",
+  "elemen": "PaymentMethod: isOnline, referencePrefix",
+  "file": "backend/app/Enums/PaymentMethod.php",
+  "baris": 27
+ },
+ {
+  "diagram": "cd2_enum, cd4_report",
+  "elemen": "ReportPeriod: range()",
+  "file": "backend/app/Enums/ReportPeriod.php",
+  "baris": 25
+ },
+ {
+  "diagram": "cd2_enum",
+  "elemen": "UserRole admin / customer",
+  "file": "backend/app/Enums/UserRole.php",
+  "baris": 8
+ },
+ {
+  "diagram": "cd3_service",
+  "elemen": "Admin\\OrderController -orders: OrderService",
+  "file": "backend/app/Http/Controllers/Api/Admin/OrderController.php",
+  "baris": 21
+ },
+ {
+  "diagram": "cd3_service",
+  "elemen": "BusinessRuleViolation -> HTTP 409",
+  "file": "backend/bootstrap/app.php",
+  "baris": 39
+ },
+ {
+  "diagram": "cd4_report",
+  "elemen": "SalesReportSpreadsheet -report: SalesReport",
+  "file": "backend/app/Exports/SalesReportSpreadsheet.php",
+  "baris": 15
+ },
+ {
+  "diagram": "cd4_report",
+  "elemen": "SalesReport::lowStockProducts (static) dipakai Dashboard",
+  "file": "backend/app/Http/Controllers/Api/Admin/DashboardController.php",
+  "baris": 38
+ },
+ {
+  "diagram": "cd5_ctrl_store",
+  "elemen": "Controller publik & akun",
+  "file": "backend/routes/api.php",
+  "baris": 18
+ },
+ {
+  "diagram": "cd6_ctrl_admin",
+  "elemen": "EnsureUserHasRole::handle",
+  "file": "backend/app/Http/Middleware/EnsureUserHasRole.php",
+  "baris": 12
+ },
+ {
+  "diagram": "cd6_ctrl_admin",
+  "elemen": "Alias middleware role",
+  "file": "backend/bootstrap/app.php",
+  "baris": 20
+ },
+ {
+  "diagram": "erd1_domain",
+  "elemen": "users (email UK)",
+  "file": "backend/database/migrations/0001_01_01_000000_create_users_table.php",
+  "baris": 17
+ },
+ {
+  "diagram": "erd1_domain",
+  "elemen": "users.role, phone, address",
+  "file": "backend/database/migrations/2026_06_13_100000_add_role_to_users_table.php",
+  "baris": 12
+ },
+ {
+  "diagram": "erd1_domain",
+  "elemen": "categories (slug UK) + image",
+  "file": "backend/database/migrations/2026_06_10_000001_create_categories_table.php",
+  "baris": 14
+ },
+ {
+  "diagram": "erd1_domain",
+  "elemen": "products.category_id FK restrict",
+  "file": "backend/database/migrations/2026_06_10_000002_create_products_table.php",
+  "baris": 17
+ },
+ {
+  "diagram": "erd1_domain",
+  "elemen": "orders.user_id FK restrict",
+  "file": "backend/database/migrations/2026_06_10_000004_create_orders_table.php",
+  "baris": 17
+ },
+ {
+  "diagram": "erd1_domain",
+  "elemen": "orders.payment_reference UK",
+  "file": "backend/database/migrations/2026_06_18_162102_add_payment_reference_to_orders_table.php",
+  "baris": 20
+ },
+ {
+  "diagram": "erd1_domain",
+  "elemen": "order_items.product_id FK restrict",
+  "file": "backend/database/migrations/2026_06_10_000005_create_order_items_table.php",
+  "baris": 18
+ },
+ {
+  "diagram": "erd1_domain, cd1_domain",
+  "elemen": "Order minimal 1 item (validasi items min:1)",
+  "file": "backend/app/Http/Requests/QuoteRequest.php",
+  "baris": 13
+ },
+ {
+  "diagram": "erd2_infra",
+  "elemen": "personal_access_tokens (morphs tokenable, token UK)",
+  "file": "backend/database/migrations/2026_12_11_125913_create_personal_access_tokens_table.php",
+  "baris": 16
+ },
+ {
+  "diagram": "erd2_infra",
+  "elemen": "sessions.user_id tanpa FK",
+  "file": "backend/database/migrations/0001_01_01_000000_create_users_table.php",
+  "baris": 32
+ },
+ {
+  "diagram": "erd2_infra",
+  "elemen": "cache, cache_locks",
+  "file": "backend/database/migrations/0001_01_01_000001_create_cache_table.php",
+  "baris": 20
+ },
+ {
+  "diagram": "erd2_infra",
+  "elemen": "jobs, job_batches, failed_jobs",
+  "file": "backend/database/migrations/0001_01_01_000002_create_jobs_table.php",
+  "baris": 37
+ },
+ {
+  "diagram": "cmp1, cmp3_backend",
+  "elemen": "REST API /api/v1",
+  "file": "backend/routes/api.php",
+  "baris": 16
+ },
+ {
+  "diagram": "cmp1, cmp2_frontend",
+  "elemen": "API Client: BASE_URL & Bearer token",
+  "file": "frontend/src/api/http.js",
+  "baris": 1
+ },
+ {
+  "diagram": "cmp2_frontend",
+  "elemen": "Router + guard",
+  "file": "frontend/src/router.js",
+  "baris": 61
+ },
+ {
+  "diagram": "cmp2_frontend",
+  "elemen": "Store auth: token di localStorage",
+  "file": "frontend/src/stores/auth.js",
+  "baris": 5
+ },
+ {
+  "diagram": "cmp1, cmp3_backend",
+  "elemen": "Berkas gambar di disk public",
+  "file": "backend/app/Models/Concerns/HasImage.php",
+  "baris": 24
+ },
+ {
+  "diagram": "cmp3_backend",
+  "elemen": "Middleware auth:sanctum, throttle, role",
+  "file": "backend/routes/api.php",
+  "baris": 29
+ },
+ {
+  "diagram": "dp1",
+  "elemen": "postgres:16, port 55432:5432, volume pgdata",
+  "file": "compose.yaml",
+  "baris": 5
+ },
+ {
+  "diagram": "dp1",
+  "elemen": "Port host 55432",
+  "file": "compose.yaml",
+  "baris": 11
+ },
+ {
+  "diagram": "dp1",
+  "elemen": "PHP ^8.3, Laravel ^13.8, Sanctum ^4.5",
+  "file": "backend/composer.json",
+  "baris": 9
+ },
+ {
+  "diagram": "dp1",
+  "elemen": "Vue ^3.5, Vite ^8.4, Tailwind ^4.3",
+  "file": "frontend/package.json",
+  "baris": 11
+ },
+ {
+  "diagram": "dp1",
+  "elemen": "php artisan serve :8000, storage:link",
+  "file": "README.md",
+  "baris": 88
+ },
+ {
+  "diagram": "dp1",
+  "elemen": "Vite dev server :5173",
+  "file": "README.md",
+  "baris": 94
+ },
+ {
+  "diagram": "dp1",
+  "elemen": "VITE_API_URL ke :8000/api/v1",
+  "file": "frontend/.env.example",
+  "baris": 2
+ },
+ {
+  "diagram": "pk1_frontend",
+  "elemen": "views -> api, composables -> api/stores",
+  "file": "frontend/src/composables/useCartQuote.js",
+  "baris": 2
+ },
+ {
+  "diagram": "pk1_frontend",
+  "elemen": "stores -> api",
+  "file": "frontend/src/stores/auth.js",
+  "baris": 2
+ },
+ {
+  "diagram": "pk2_backend",
+  "elemen": "Exports -> Services",
+  "file": "backend/app/Exports/SalesReportSpreadsheet.php",
+  "baris": 5
+ },
+ {
+  "diagram": "pk2_backend",
+  "elemen": "Services -> Models, Exceptions",
+  "file": "backend/app/Services/OrderService.php",
+  "baris": 8
+ },
+ {
+  "diagram": "pk3_database",
+  "elemen": "seeders -> Models",
+  "file": "backend/database/seeders/DatabaseSeeder.php",
+  "baris": 9
+ },
+ {
+  "diagram": "pk3_database",
+  "elemen": "factories -> Enums",
+  "file": "backend/database/factories/UserFactory.php",
+  "baris": 5
+ }
+]

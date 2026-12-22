@@ -1,0 +1,19 @@
+@startuml sm2_payment
+!include st.iuml
+state c <<choice>>
+state e1 <<end>>
+state e2 <<end>>
+state e3 <<end>>
+state "Belum Bayar" as U
+state "Sudah Bayar" as P
+state "Dikembalikan" as R
+[*] --> c : pesanan dibuat
+c --> P : [checkout dengan\nTransfer / E-Wallet]
+c --> U : [checkout COD atau\npesanan manual admin]
+U --> P : ubahPembayaran(Sudah Bayar)\n[status pesanan bukan Dibatalkan]
+U --> P : ubahStatus(Selesai)\n[metode COD]
+P --> R : ubahPembayaran(Dikembalikan)\n[status pesanan Dibatalkan]
+U --> e1 : hapusPesanan()\n[status Dibatalkan]
+P --> e2 : hapusPesanan()\n[status Dibatalkan]
+R --> e3 : hapusPesanan()\n[status Dibatalkan]
+@enduml

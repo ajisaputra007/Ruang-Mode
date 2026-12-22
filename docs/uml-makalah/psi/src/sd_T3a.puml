@@ -1,0 +1,23 @@
+@startuml sd_T3a
+!include seq.iuml
+actor Tamu as U
+boundary ":Product\nView" as PV
+control ":cart" as K
+U -> PV ++ : pilih ukuran, warna, jumlah
+PV -> PV : cek ukuran/warna wajib sudah dipilih
+alt belum lengkap
+  PV -->> U : tombol nonaktif, "Pilih ... terlebih dahulu."
+else lengkap
+  U -> PV : klik "Tambah ke keranjang"
+  PV -> K ++ : add(product, {size, color, quantity})
+  alt varian sama sudah ada
+    K -> K : tambah quantity item itu
+  else varian baru
+    K -> K : push item baru
+  end
+  K -> K : watch: simpan ke localStorage
+  K -->> PV --
+  PV -->> U : "... ditambahkan ke keranjang."
+end
+deactivate PV
+@enduml

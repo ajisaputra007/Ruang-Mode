@@ -1,0 +1,35 @@
+@startuml ad7_report
+!include style.iuml
+|Admin|
+start
+:Membuka menu Laporan;
+:Memilih periode
+(Hari Ini / Bulan Ini /
+Tahun Ini);
+|Sistem|
+:Mengambil pesanan
+"Sudah Bayar"
+dalam periode;
+fork
+  :Menghitung
+  pendapatan dan
+  jumlah pesanan;
+fork again
+  :Menyusun produk
+  dan kategori
+  terlaris;
+fork again
+  :Mengambil produk
+  stok menipis;
+end fork
+:Menampilkan laporan;
+|Admin|
+if (Ekspor ke\nExcel?) then ([ya])
+  |Sistem|
+  :Membuat berkas .xlsx;
+  |Admin|
+  :Mengunduh berkas;
+else ([tidak])
+endif
+stop
+@enduml

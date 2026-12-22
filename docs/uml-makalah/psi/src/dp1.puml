@@ -1,0 +1,21 @@
+@startuml dp1
+!include cmp.iuml
+node "Komputer Pengembang (localhost)" <<device>> as PC {
+  node "Peramban Web" <<executionEnvironment>> as BR {
+    artifact "SPA Ruang Mode\n(HTML, JS, CSS)" <<artifact>> as SPA
+  }
+  node "Node.js — Vite\ndev server :5173" <<executionEnvironment>> as VT {
+    artifact "frontend/ — kode sumber\nVue 3, Vite 8, Tailwind 4" <<artifact>> as FEA
+  }
+  node "PHP ^8.3 —\nphp artisan serve :8000" <<executionEnvironment>> as PHP {
+    artifact "backend/\n(Laravel 13, Sanctum)" <<artifact>> as BEA
+    artifact "storage/app/public\n(gambar unggahan)" <<artifact>> as ST
+  }
+  node "Docker — postgres:16\n(port 55432 → 5432)" <<executionEnvironment>> as DK {
+    artifact "basis data ruang_mode\n(volume pgdata)" <<artifact>> as DBA
+  }
+}
+BR -- VT : HTTP :5173
+BR -- PHP : HTTP/JSON :8000\n/api/v1 (Bearer)
+PHP -- DK : TCP 55432\n(pdo_pgsql)
+@enduml

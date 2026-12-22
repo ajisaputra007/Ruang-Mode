@@ -1,0 +1,26 @@
+@startuml sd_A6a
+!include seq.iuml
+actor Admin as U
+boundary ":Customer\nFormView" as V
+control ":Customer\nController" as C
+entity ":User" as E
+U -> V ++ : isi nama, email,\nNo. HP, alamat,\npassword; klik "Simpan"
+V -> C ++ : POST /admin/customers\natau PUT .../{id}
+C -> C : validasi CustomerRequest
+break tidak valid
+  C -->> V : 422 errors
+  V -->> U : pesan per kolom
+end
+alt tambah
+  C -> E ++ : new User(data);\nrole = Customer; save()
+  E -->> C --
+  C -->> V : 201 UserResource
+else edit
+  C -> C : password kosong\ntidak diubah
+  C -> E ++ : update(data)
+  E -->> C --
+  C -->> V : 200 UserResource
+end
+deactivate C
+V -->> U -- : "Pelanggan ditambahkan."\n/ "Data pelanggan\ndiperbarui."
+@enduml

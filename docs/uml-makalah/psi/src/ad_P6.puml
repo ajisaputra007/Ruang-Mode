@@ -1,0 +1,31 @@
+@startuml ad_P6
+!include style.iuml
+' merge a: A
+|Pelanggan|
+start
+:Membuka halaman
+Profil;
+(a)
+:Mengisi password saat
+ini, password baru, dan
+ulangi password baru;
+:Menekan "Ganti
+password";
+|Sistem|
+if (Password saat ini\nbenar dan password\nbaru valid?) then ([ya])
+else ([tidak])
+  :Menampilkan
+  kesalahan per kolom
+  (HTTP 422);
+  (A)
+  detach
+endif
+:Menyimpan password
+baru (di-hash);
+:Menghapus token di
+perangkat lain;
+:Mengosongkan form,
+menampilkan "Password
+diperbarui...";
+stop
+@enduml

@@ -1,0 +1,25 @@
+@startuml sd_A10
+!include seq.iuml
+actor Admin as U
+boundary ":OrderDetail\nView" as V
+control ":Admin\\Order\nController" as C
+control ":Order\nService" as S
+entity ":Order" as O
+U -> V ++ : klik "Hapus pesanan"\n(hanya tampil bila\nDibatalkan)
+V -> V : confirm("Hapus\npesanan ini ...?")
+opt dikonfirmasi
+  V -> C ++ : DELETE\n/admin/orders/{id}
+  C -> S ++ : delete(order)
+  break status bukan Dibatalkan
+    S -->> C : BusinessRule\nViolation
+    C -->> V : 409 "Batalkan\npesanan terlebih\ndahulu ..."
+    V -->> U : toast galat
+  end
+  S -> O ++ : delete() (item\nikut terhapus:\ncascade)
+  O -->> S --
+  S -->> C --
+  C -->> V -- : 204
+  V -->> U : "Pesanan dihapus.";\nbuka daftar pesanan
+end
+deactivate V
+@enduml

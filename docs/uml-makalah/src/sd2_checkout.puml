@@ -1,0 +1,40 @@
+@startuml sd2_checkout
+!include seqstyle.iuml
+actor Pelanggan as U
+boundary ":CheckoutView" as V
+control ":OrderController" as C
+control ":OrderService" as S
+entity ":Product" as P
+entity ":Order" as O
+
+U -> V : isi alamat & metode\nbayar, klik "Buat\npesanan"
+activate V
+V -> C : POST\n/account/orders
+activate C
+C -> C : validasi CheckoutRequest
+C -> S : checkout(user, data)
+activate S
+S -> S : mulai transaksi
+S -> P : kunci produk\n(FOR UPDATE)
+S -> S : quote(): cek\nvarian & stok
+alt ada item tidak valid
+  S -> S : rollback
+  S --> C : ValidationException
+  C --> V : 422 errors\nper item
+  V --> U : tampilkan\nkesalahan
+else semua item valid
+  S -> O : create(total,\nstatus, pembayaran)
+  loop setiap item
+    S -> O : tambah item\npesanan
+    S -> P : kurangi stok
+  end
+  S -> S : commit
+  S --> C : order
+  C --> V : 201 OrderResource
+  V -> V : cart.clear()
+  V --> U : tampilkan detail\npesanan
+end
+deactivate S
+deactivate C
+deactivate V
+@enduml
