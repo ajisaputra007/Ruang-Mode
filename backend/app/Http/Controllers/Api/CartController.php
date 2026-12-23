@@ -16,7 +16,7 @@ class CartController extends Controller
 {
     public function quote(QuoteRequest $request, OrderService $orders): JsonResponse
     {
-        $quote = $orders->quote($request->validated('items'));
+        $quote = $orders->quote($request->validated('items'), false, $request->shippingContext());
 
         $quote['lines'] = array_map(fn (array $line) => [
             ...$line,

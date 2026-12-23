@@ -16,7 +16,11 @@ class Product extends Model
 
     protected $fillable = [
         'category_id', 'name', 'description', 'sku', 'price', 'sale_price',
-        'stock', 'sizes', 'colors', 'material', 'is_active', 'is_featured',
+        'stock', 'weight', 'sizes', 'colors', 'material', 'is_active', 'is_featured',
+    ];
+
+    protected $attributes = [
+        'weight' => 500,
     ];
 
     protected function casts(): array
@@ -25,6 +29,7 @@ class Product extends Model
             'price' => 'integer',
             'sale_price' => 'integer',
             'stock' => 'integer',
+            'weight' => 'integer',
             'sizes' => 'array',
             'colors' => 'array',
             'is_active' => 'boolean',

@@ -22,6 +22,7 @@ class ProductResource extends JsonResource
             'effective_price' => $this->effectivePrice(),
             'is_on_sale' => $this->isOnSale(),
             'stock' => $this->stock,
+            'weight' => (int) ($this->weight ?? 500),
             'sizes' => $this->sizeOptions(),
             'colors' => $this->colorOptions(),
             'material' => $this->material,

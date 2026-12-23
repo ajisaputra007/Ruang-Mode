@@ -5,7 +5,7 @@ import { adminApi } from '@/api'
 import { useAsync } from '@/composables/useAsync'
 import { toast } from '@/stores/toast'
 import { confirmAndRun } from '@/utils/actions'
-import { formatDateTime } from '@/utils/format'
+import { formatDateTime, formatEtd, formatGram } from '@/utils/format'
 import LoadingState from '@/components/LoadingState.vue'
 import OrderItemsTable from '@/components/OrderItemsTable.vue'
 import OrderSummary from '@/components/OrderSummary.vue'
@@ -72,11 +72,21 @@ async function remove() {
             <div>
               <p class="text-stone-500">Alamat pengiriman</p>
               <p class="whitespace-pre-line">{{ order.data.value.shipping_address || '-' }}</p>
+              <div v-if="order.data.value.shipping_courier" class="mt-2">
+                <p class="font-medium">{{ order.data.value.shipping_courier.toUpperCase() }} · {{ order.data.value.shipping_service }}</p>
+                <p v-if="order.data.value.shipping_etd" class="text-xs text-stone-500">Estimasi {{ formatEtd(order.data.value.shipping_etd) }}</p>
+                <p v-if="order.data.value.shipping_destination_label" class="text-xs text-stone-500">Tujuan: {{ order.data.value.shipping_destination_label }}</p>
+                <p v-if="order.data.value.shipping_weight" class="text-xs text-stone-500">Berat paket {{ formatGram(order.data.value.shipping_weight) }}</p>
+              </div>
             </div>
             <div>
               <p class="text-stone-500">Pembayaran</p>
               <p class="font-medium">{{ order.data.value.payment_method_label }}</p>
               <p v-if="order.data.value.payment_reference" class="font-mono text-xs">{{ order.data.value.payment_reference }}</p>
+              <p v-if="order.data.value.midtrans_payment_type_label" class="text-xs text-stone-500">Metode: {{ order.data.value.midtrans_payment_type_label }}</p>
+              <p v-if="order.data.value.midtrans_transaction_status_label" class="text-xs text-stone-500">Status Midtrans: {{ order.data.value.midtrans_transaction_status_label }}</p>
+              <p v-if="order.data.value.midtrans_transaction_id" class="font-mono text-xs text-stone-500">ID Transaksi: {{ order.data.value.midtrans_transaction_id }}</p>
+              <p v-if="order.data.value.paid_at" class="text-xs text-stone-500">Dibayar: {{ formatDateTime(order.data.value.paid_at) }}</p>
             </div>
             <div v-if="order.data.value.notes">
               <p class="text-stone-500">Catatan</p>

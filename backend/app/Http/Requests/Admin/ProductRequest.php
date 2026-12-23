@@ -17,6 +17,7 @@ class ProductRequest extends FormRequest
             'price' => ['required', 'integer', 'min:0', 'max:1000000000'],
             'sale_price' => ['nullable', 'integer', 'min:0', 'lt:price'],
             'stock' => ['required', 'integer', 'min:0', 'max:1000000'],
+            'weight' => ['sometimes', 'required', 'integer', 'min:1', 'max:100000'],
             'sizes' => ['nullable', 'array', 'max:10'],
             'sizes.*' => ['required', 'string', 'max:30', 'distinct:ignore_case'],
             'colors' => ['nullable', 'array', 'max:10'],

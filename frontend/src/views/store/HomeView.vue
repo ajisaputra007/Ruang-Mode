@@ -19,7 +19,7 @@ const steps = [
   ['Pilih produk', 'Jelajahi katalog tanpa perlu membuat akun.'],
   ['Atur keranjang', 'Pilih ukuran, warna, dan jumlah.'],
   ['Checkout', 'Masuk atau daftar, lalu isi alamat pengiriman.'],
-  ['Bayar', 'Transfer bank, e-wallet, atau bayar di tempat (COD).'],
+  ['Bayar', 'Midtrans (VA, e-wallet, kartu, QRIS) atau bayar di tempat (COD).'],
 ]
 </script>
 

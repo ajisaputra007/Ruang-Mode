@@ -14,7 +14,11 @@ class Order extends Model
 {
     protected $fillable = [
         'user_id', 'subtotal', 'shipping_cost', 'discount', 'total', 'status',
-        'payment_method', 'payment_status', 'payment_reference', 'shipping_address', 'notes',
+        'payment_method', 'payment_status', 'payment_reference', 'shipping_address',
+        'shipping_destination_id', 'shipping_destination_label', 'shipping_courier',
+        'shipping_service', 'shipping_etd', 'shipping_weight', 'notes',
+        'midtrans_order_id', 'midtrans_snap_token', 'midtrans_redirect_url',
+        'midtrans_transaction_id', 'midtrans_payment_type', 'midtrans_transaction_status', 'paid_at',
     ];
 
     protected function casts(): array
@@ -24,9 +28,11 @@ class Order extends Model
             'shipping_cost' => 'integer',
             'discount' => 'integer',
             'total' => 'integer',
+            'shipping_weight' => 'integer',
             'status' => OrderStatus::class,
             'payment_method' => PaymentMethod::class,
             'payment_status' => PaymentStatus::class,
+            'paid_at' => 'datetime',
         ];
     }
 

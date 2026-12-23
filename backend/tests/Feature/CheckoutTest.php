@@ -6,6 +6,8 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -13,7 +15,7 @@ class CheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function checkout(array $items, string $method = 'transfer')
+    private function checkout(array $items, string $method = 'cod')
     {
         return $this->postJson('/api/v1/account/orders', [
             'items' => $items,
@@ -22,21 +24,83 @@ class CheckoutTest extends TestCase
         ]);
     }
 
-    public function test_online_checkout_uses_current_price_decrements_stock_and_is_paid(): void
+    private function configureMidtrans(): void
     {
-        Sanctum::actingAs(User::factory()->create());
-        $product = Product::factory()->create(['price' => 200000, 'sale_price' => 150000, 'stock' => 5]);
+        config([
+            'services.midtrans.server_key' => 'SB-Mid-server-test',
+            'services.midtrans.client_key' => 'SB-Mid-client-test',
+            'services.midtrans.signature_secret_key' => 'sig-secret-test',
+            'services.midtrans.is_production' => false,
+        ]);
+    }
 
-        $this->checkout([['product_id' => $product->id, 'quantity' => 2, 'size' => 'M', 'color' => 'Hitam']])
+    public function test_midtrans_checkout_uses_current_price_decrements_stock_and_starts_unpaid(): void
+    {
+        $this->configureMidtrans();
+        Http::fake([
+            'https://app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
+                'token' => 'snap-token-test',
+                'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/snap-token-test',
+            ], 201),
+        ]);
+
+        Sanctum::actingAs($user = User::factory()->create());
+        $product = Product::factory()->create(['name' => 'Blouse Floral Premium', 'price' => 200000, 'sale_price' => 150000, 'stock' => 5]);
+
+        $response = $this->checkout([['product_id' => $product->id, 'quantity' => 2, 'size' => 'M', 'color' => 'Hitam']], 'midtrans')
             ->assertCreated()
             ->assertJsonPath('data.subtotal', 300000)
             ->assertJsonPath('data.total', 315000)
-            ->assertJsonPath('data.status', 'processing')
-            ->assertJsonPath('data.payment_status', 'paid')
+            ->assertJsonPath('data.status', 'pending')
+            ->assertJsonPath('data.payment_status', 'unpaid')
+            ->assertJsonPath('data.payment_method', 'midtrans')
+            ->assertJsonPath('data.midtrans_snap_token', 'snap-token-test')
             ->assertJsonPath('data.items.0.price', 150000);
 
+        $order = Order::firstOrFail();
+        $this->assertSame('MTR-'.$order->order_number, $order->midtrans_order_id);
+        $this->assertSame($order->midtrans_order_id, $order->payment_reference);
+        $this->assertSame($order->midtrans_order_id, $response->json('data.midtrans_order_id'));
         $this->assertSame(3, $product->fresh()->stock);
-        $this->assertStringStartsWith('VA-', Order::first()->payment_reference);
+
+        Http::assertSent(function (Request $request) use ($order, $user) {
+            $data = $request->data();
+
+            return $request->url() === 'https://app.sandbox.midtrans.com/snap/v1/transactions'
+                && $request->hasHeader('Authorization', 'Basic '.base64_encode('SB-Mid-server-test:'))
+                && ($data['transaction_details']['order_id'] ?? null) === $order->midtrans_order_id
+                && ($data['transaction_details']['gross_amount'] ?? null) === 315000
+                && ($data['credit_card']['secure'] ?? null) === true
+                && collect($data['item_details'])->sum(fn ($item) => $item['price'] * $item['quantity']) === 315000
+                && ($data['customer_details']['email'] ?? null) === $user->email;
+        });
+    }
+
+    public function test_midtrans_checkout_is_rejected_when_not_configured(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+        $product = Product::factory()->create(['stock' => 4]);
+
+        $this->checkout([['product_id' => $product->id, 'quantity' => 1, 'size' => 'S', 'color' => 'Hitam']], 'midtrans')
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('payment_method');
+
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertSame(4, $product->fresh()->stock);
+    }
+
+    public function test_checkout_rejects_legacy_simulated_payment_methods(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+        $product = Product::factory()->create();
+
+        foreach (['transfer', 'e-wallet'] as $method) {
+            $this->checkout([['product_id' => $product->id, 'quantity' => 1, 'size' => 'S', 'color' => 'Hitam']], $method)
+                ->assertUnprocessable()
+                ->assertJsonValidationErrors('payment_method');
+        }
+
+        $this->assertDatabaseCount('orders', 0);
     }
 
     public function test_quote_and_checkout_charge_the_same_shipping_for_a_free_product(): void

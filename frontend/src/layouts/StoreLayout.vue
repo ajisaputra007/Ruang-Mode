@@ -94,7 +94,7 @@ const activeLink = '!text-brand-600'
       <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-stone-600 sm:grid-cols-3 sm:px-6">
         <div>
           <BrandLogo />
-          <p class="mt-2 max-w-xs">Koleksi fashion pilihan untuk keseharian. Bayar via transfer, e-wallet, atau COD.</p>
+          <p class="mt-2 max-w-xs">Koleksi fashion pilihan untuk keseharian. Bayar via Midtrans (VA, e-wallet, kartu, QRIS) atau COD.</p>
         </div>
         <div>
           <p class="font-semibold text-stone-900">Belanja</p>

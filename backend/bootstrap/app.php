@@ -1,6 +1,8 @@
 <?php
 
 use App\Exceptions\BusinessRuleViolation;
+use App\Exceptions\MidtransException;
+use App\Exceptions\RajaOngkirException;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -37,4 +39,13 @@ return Application::configure(basePath: dirname(__DIR__))
             : null);
 
         $exceptions->render(fn (BusinessRuleViolation $e) => response()->json(['message' => $e->getMessage()], 409));
+
+        // Kegagalan layanan eksternal (RajaOngkir / Midtrans): 502, atau 503 bila belum dikonfigurasi.
+        $exceptions->render(fn (RajaOngkirException $e, Request $request) => $isApi($request)
+            ? response()->json(['message' => $e->getMessage()], $e->status)
+            : null);
+
+        $exceptions->render(fn (MidtransException $e, Request $request) => $isApi($request)
+            ? response()->json(['message' => $e->getMessage()], $e->status)
+            : null);
     })->create();

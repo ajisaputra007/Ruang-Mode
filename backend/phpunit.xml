@@ -32,5 +32,13 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- Tes tidak boleh memakai API key/asal RajaOngkir dari .env lokal. -->
+        <env name="RAJAONGKIR_API_KEY" value=""/>
+        <env name="RAJAONGKIR_ORIGIN_ID" value=""/>
+        <!-- Tes tidak boleh memakai kredensial Midtrans dari .env lokal. -->
+        <env name="MIDTRANS_SERVER_KEY" value=""/>
+        <env name="MIDTRANS_CLIENT_KEY" value=""/>
+        <env name="MIDTRANS_SIGNATURE_SECRET_KEY" value=""/>
+        <env name="MIDTRANS_IS_PRODUCTION" value="false"/>
     </php>
 </phpunit>

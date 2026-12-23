@@ -6,7 +6,9 @@ use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ShippingController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +22,13 @@ Route::prefix('v1')->group(function () {
     Route::get('products', [ProductController::class, 'index']);
     Route::get('products/{slug}', [ProductController::class, 'show']);
     Route::post('cart/quote', [CartController::class, 'quote']);
+    Route::get('shipping/meta', [ShippingController::class, 'meta']);
+    Route::get('shipping/provinces', [ShippingController::class, 'provinces']);
+    Route::get('shipping/cities', [ShippingController::class, 'cities']);
+    Route::get('shipping/districts', [ShippingController::class, 'districts']);
+    Route::post('shipping/cost', [ShippingController::class, 'cost']);
+    Route::get('payments/midtrans/config', [PaymentController::class, 'config']);
+    Route::post('payments/midtrans/notification', [PaymentController::class, 'notification']);
 
     Route::middleware('throttle:auth')->prefix('auth')->group(function () {
         Route::post('register', [AuthController::class, 'register']);
@@ -39,6 +48,8 @@ Route::prefix('v1')->group(function () {
             Route::get('orders', [AccountOrderController::class, 'index']);
             Route::post('orders', [AccountOrderController::class, 'store']);
             Route::get('orders/{order}', [AccountOrderController::class, 'show'])->whereNumber('order');
+            Route::post('orders/{order}/payment', [AccountOrderController::class, 'payment'])->whereNumber('order');
+            Route::post('orders/{order}/payment/sync', [AccountOrderController::class, 'syncPayment'])->whereNumber('order');
         });
 
         // ---------- Admin ----------

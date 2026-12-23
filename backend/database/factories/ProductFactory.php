@@ -20,6 +20,7 @@ class ProductFactory extends Factory
             'price' => 100000,
             'sale_price' => null,
             'stock' => 10,
+            'weight' => 500,
             'sizes' => ['S', 'M', 'L'],
             'colors' => ['Hitam'],
             'is_active' => true,

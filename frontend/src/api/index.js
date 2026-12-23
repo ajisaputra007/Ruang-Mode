@@ -22,7 +22,19 @@ export const catalogApi = {
   categories: () => http.get('/categories'),
   products: (query) => http.get('/products', query),
   product: (slug) => http.get(`/products/${encodeURIComponent(slug)}`),
-  quote: (items) => http.post('/cart/quote', { items }),
+  quote: (items, shipping = {}) => http.post('/cart/quote', { items, ...shipping }),
+}
+
+export const shippingApi = {
+  meta: () => http.get('/shipping/meta'),
+  provinces: () => http.get('/shipping/provinces'),
+  cities: (provinceId) => http.get('/shipping/cities', { province_id: provinceId }),
+  districts: (cityId) => http.get('/shipping/districts', { city_id: cityId }),
+  cost: (data) => http.post('/shipping/cost', data),
+}
+
+export const paymentApi = {
+  config: () => http.get('/payments/midtrans/config'),
 }
 
 export const authApi = {
@@ -38,6 +50,8 @@ export const accountApi = {
   orders: (query) => http.get('/account/orders', query),
   order: (id) => http.get(`/account/orders/${id}`),
   checkout: (data) => http.post('/account/orders', data),
+  createPayment: (id) => http.post(`/account/orders/${id}/payment`),
+  syncPayment: (id) => http.post(`/account/orders/${id}/payment/sync`),
 }
 
 /** CRUD generik untuk resource admin; update memakai POST + _method=PUT agar file ikut terkirim. */

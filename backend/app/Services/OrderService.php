@@ -10,19 +10,22 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class OrderService
 {
+    public function __construct(private readonly RajaOngkirService $rajaOngkir) {}
+
     /**
-     * Hitung ulang keranjang dari data produk terkini (harga, stok, varian).
+     * Hitung ulang keranjang dari data produk terkini (harga, stok, varian, berat)
+     * dan ongkos kirim (RajaOngkir bila aktif, atau ongkir flat).
      * Setiap baris membawa `error` bila item tidak bisa dipesan.
      *
      * @param  list<array{product_id: int, quantity: int, size?: ?string, color?: ?string}>  $items
-     * @return array{lines: list<array<string, mixed>>, subtotal: int, shipping_cost: int, total: int, valid: bool}
+     * @param  array{destination_id?: ?int, destination_label?: ?string, courier?: ?string, shipping_service?: ?string}  $shipping
+     * @return array{lines: list<array<string, mixed>>, subtotal: int, weight: int, shipping_cost: int, total: int, valid: bool, shipping: array<string, mixed>}
      */
-    public function quote(array $items, bool $lockProducts = false): array
+    public function quote(array $items, bool $lockProducts = false, array $shipping = []): array
     {
         $products = Product::query()
             ->with('category')
@@ -69,19 +72,99 @@ class OrderService
 
         $subtotal = array_sum(array_column($lines, 'subtotal'));
         $hasOrderableItem = in_array(null, array_column($lines, 'error'), true);
-        $shipping = $hasOrderableItem ? (int) config('shop.shipping_cost') : 0;
+
+        $weight = 0;
+        foreach ($lines as $line) {
+            if ($line['product'] && $line['error'] === null) {
+                $weight += max(1, (int) ($line['product']->weight ?? 500)) * $line['quantity'];
+            }
+        }
+
+        $resolved = $this->resolveShipping($hasOrderableItem, $weight, $shipping);
 
         return [
             'lines' => $lines,
             'subtotal' => $subtotal,
-            'shipping_cost' => $shipping,
-            'total' => $subtotal + $shipping,
+            'weight' => $weight,
+            'shipping_cost' => $resolved['cost'],
+            'total' => $subtotal + $resolved['cost'],
             'valid' => $lines !== [] && collect($lines)->every(fn ($line) => $line['error'] === null),
+            'shipping' => $resolved['shipping'],
         ];
     }
 
     /**
-     * Checkout pelanggan. Pembayaran online disimulasikan langsung lunas.
+     * Tentukan ongkir dari RajaOngkir (bila aktif & tujuan/ekspedisi dipilih)
+     * atau pakai tarif flat sebagai fallback.
+     *
+     * @param  array{destination_id?: ?int, destination_label?: ?string, courier?: ?string, shipping_service?: ?string}  $context
+     * @return array{cost: int, shipping: array<string, mixed>}
+     */
+    private function resolveShipping(bool $hasOrderableItem, int $weight, array $context): array
+    {
+        $enabled = $this->rajaOngkir->isConfigured();
+        $destinationId = $context['destination_id'] ?? null;
+        $destinationLabel = $this->normalizeOption($context['destination_label'] ?? null);
+        $courier = $this->normalizeOption($context['courier'] ?? null);
+        $requestedService = $this->normalizeOption($context['shipping_service'] ?? null);
+
+        $shipping = [
+            'configured' => $enabled,
+            'source' => $enabled ? 'pending' : 'flat',
+            'origin' => $enabled
+                ? ['id' => (int) $this->rajaOngkir->originId(), 'label' => $this->rajaOngkir->originLabel()]
+                : null,
+            'destination' => $destinationId
+                ? ['id' => (int) $destinationId, 'label' => $destinationLabel]
+                : null,
+            'courier' => $courier,
+            'weight' => $weight,
+            'options' => [],
+            'selected' => null,
+            'message' => null,
+        ];
+
+        if (! $enabled) {
+            $cost = $hasOrderableItem ? (int) config('shop.shipping_cost') : 0;
+            $shipping['message'] = 'Integrasi RajaOngkir belum aktif; menggunakan ongkos kirim flat.';
+
+            return ['cost' => $cost, 'shipping' => $shipping];
+        }
+
+        if (! $hasOrderableItem) {
+            $shipping['message'] = 'Belum ada item yang dapat dikirim.';
+
+            return ['cost' => 0, 'shipping' => $shipping];
+        }
+
+        if (! $destinationId || ! $courier) {
+            $shipping['message'] = 'Pilih tujuan pengiriman dan ekspedisi untuk menghitung ongkos kirim.';
+
+            return ['cost' => 0, 'shipping' => $shipping];
+        }
+
+        $options = $this->rajaOngkir->cost((int) $destinationId, $weight, $courier);
+        $shipping['source'] = 'rajaongkir';
+        $shipping['options'] = $options;
+
+        if ($options === []) {
+            $shipping['message'] = 'Tidak ada layanan pengiriman yang tersedia untuk tujuan tersebut.';
+
+            return ['cost' => 0, 'shipping' => $shipping];
+        }
+
+        $selected = collect($options)->first(
+            fn (array $option) => $requestedService !== null && strcasecmp($option['service'], $requestedService) === 0
+        ) ?? collect($options)->sortBy('cost')->first();
+
+        $shipping['selected'] = $selected;
+
+        return ['cost' => (int) $selected['cost'], 'shipping' => $shipping];
+    }
+
+    /**
+     * Checkout pelanggan. Semua pesanan mulai dari Menunggu / Belum Bayar;
+     * Midtrans Snap dibuat oleh PaymentService setelah pesanan tersimpan.
      *
      * @param  array{items: list<array>, shipping_address: string, payment_method: string, notes?: ?string}  $data
      */
@@ -89,16 +172,36 @@ class OrderService
     {
         $method = PaymentMethod::from($data['payment_method']);
 
+        $shipping = [
+            'destination_id' => $data['destination_id'] ?? null,
+            'destination_label' => $data['destination_label'] ?? null,
+            'courier' => $data['courier'] ?? null,
+            'shipping_service' => $data['shipping_service'] ?? null,
+        ];
+
         return $this->create($customer, $data['items'], [
             'shipping_address' => $data['shipping_address'],
             'notes' => $data['notes'] ?? null,
             'payment_method' => $method,
-            'shipping_cost' => (int) config('shop.shipping_cost'),
             'discount' => 0,
-            'status' => $method->isOnline() ? OrderStatus::Processing : OrderStatus::Pending,
-            'payment_status' => $method->isOnline() ? PaymentStatus::Paid : PaymentStatus::Unpaid,
-            'payment_reference' => $this->paymentReference($method),
-        ]);
+            'status' => OrderStatus::Pending,
+            'payment_status' => PaymentStatus::Unpaid,
+            'payment_reference' => null,
+        ], $shipping, quotedShipping: true);
+    }
+
+    /** Batalkan pesanan baru yang gagal mendapat token Midtrans: kembalikan stok lalu hapus. */
+    public function discardUnpaid(Order $order): void
+    {
+        DB::transaction(function () use ($order) {
+            $locked = Order::lockForUpdate()->find($order->id);
+            if (! $locked || $locked->payment_status !== PaymentStatus::Unpaid) {
+                return;
+            }
+
+            $this->restoreStock($locked);
+            $locked->delete();
+        });
     }
 
     /**
@@ -180,12 +283,30 @@ class OrderService
     /**
      * @param  list<array>  $items
      * @param  array<string, mixed>  $attributes
+     * @param  array{destination_id?: ?int, destination_label?: ?string, courier?: ?string, shipping_service?: ?string}  $shipping
      */
-    private function create(User $customer, array $items, array $attributes): Order
+    private function create(User $customer, array $items, array $attributes, array $shipping = [], bool $quotedShipping = false): Order
     {
-        return DB::transaction(function () use ($customer, $items, $attributes) {
-            $quote = $this->quote($items, lockProducts: true);
+        return DB::transaction(function () use ($customer, $items, $attributes, $shipping, $quotedShipping) {
+            $quote = $this->quote($items, lockProducts: true, shipping: $shipping);
             $this->ensureOrderable($quote);
+
+            if ($quotedShipping) {
+                $this->ensureShippingReady($quote, $shipping);
+
+                // Ongkir selalu dari hasil kalkulasi server, bukan angka dari klien.
+                $attributes['shipping_cost'] = $quote['shipping_cost'];
+
+                if ($quote['shipping']['source'] === 'rajaongkir') {
+                    $selected = $quote['shipping']['selected'];
+                    $attributes['shipping_destination_id'] = (string) $quote['shipping']['destination']['id'];
+                    $attributes['shipping_destination_label'] = $quote['shipping']['destination']['label'];
+                    $attributes['shipping_courier'] = $quote['shipping']['courier'];
+                    $attributes['shipping_service'] = $selected['service'];
+                    $attributes['shipping_etd'] = $selected['etd'];
+                    $attributes['shipping_weight'] = $quote['weight'];
+                }
+            }
 
             $gross = $quote['subtotal'] + $attributes['shipping_cost'];
             if ($attributes['discount'] > $gross) {
@@ -230,7 +351,36 @@ class OrderService
         }
     }
 
-    private function restoreStock(Order $order): void
+    /**
+     * Saat RajaOngkir aktif, pastikan layanan yang dipilih klien benar-benar
+     * tersedia dan ongkirnya sudah dihitung server.
+     *
+     * @param  array<string, mixed>  $quote
+     * @param  array{destination_id?: ?int, destination_label?: ?string, courier?: ?string, shipping_service?: ?string}  $shipping
+     */
+    private function ensureShippingReady(array $quote, array $shipping): void
+    {
+        if (! $this->rajaOngkir->isConfigured()) {
+            return;
+        }
+
+        $info = $quote['shipping'];
+        if (($info['source'] ?? null) !== 'rajaongkir' || ! $info['selected']) {
+            throw ValidationException::withMessages([
+                'shipping_service' => $info['message'] ?? 'Ongkos kirim belum dapat dihitung.',
+            ]);
+        }
+
+        $requested = $this->normalizeOption($shipping['shipping_service'] ?? null);
+        if ($requested === null || strcasecmp($requested, (string) $info['selected']['service']) !== 0) {
+            throw ValidationException::withMessages([
+                'shipping_service' => 'Layanan pengiriman yang dipilih tidak tersedia untuk rute ini.',
+            ]);
+        }
+    }
+
+    /** Kembalikan stok produk dari pesanan yang dibatalkan/gagal dibayar. */
+    public function restoreStock(Order $order): void
     {
         foreach ($order->items()->orderBy('product_id')->get() as $item) {
             Product::whereKey($item->product_id)->increment('stock', $item->quantity);
@@ -256,12 +406,5 @@ class OrderService
         $value = trim((string) $value);
 
         return $value === '' ? null : $value;
-    }
-
-    private function paymentReference(PaymentMethod $method): ?string
-    {
-        $prefix = $method->referencePrefix();
-
-        return $prefix ? $prefix.'-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)) : null;
     }
 }

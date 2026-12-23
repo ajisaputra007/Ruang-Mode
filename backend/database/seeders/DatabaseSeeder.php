@@ -45,26 +45,27 @@ class DatabaseSeeder extends Seeder
             return $category;
         });
 
-        // [kategori, nama, sku, harga, harga diskon, stok, ukuran, warna, bahan, unggulan]
+        // [kategori, nama, sku, harga, harga diskon, stok, berat(gram), ukuran, warna, bahan, unggulan]
         $products = collect([
-            [0, 'Blouse Floral Premium', 'BW-001', 285000, 228000, 25, ['S', 'M', 'L'], ['Floral Pink'], 'Katun Premium', true],
-            [0, 'Kemeja Wanita Casual', 'BW-002', 195000, null, 40, ['S', 'M', 'L', 'XL'], ['Putih'], 'Katun', false],
-            [0, 'Rok Plisket Premium', 'BW-003', 175000, null, 4, ['S', 'M', 'L'], ['Navy'], 'Polyester', false],
-            [0, 'Atasan Crop Knit', 'BW-004', 155000, null, 30, ['M', 'L'], ['Coklat'], 'Knit', false],
-            [1, 'Kemeja Batik Pria', 'BP-001', 350000, null, 5, ['M', 'L', 'XL'], ['Coklat Batik'], 'Katun Sutra', true],
-            [1, 'Kaos Polos Premium', 'BP-002', 125000, null, 80, ['S', 'M', 'L', 'XL'], ['Hitam', 'Putih', 'Abu'], 'Cotton Combed 30s', false],
-            [1, 'Kemeja Lengan Pendek', 'BP-003', 225000, null, 35, ['M', 'L', 'XL'], ['Biru Muda'], 'Katun Linen', false],
-            [2, 'Dress Casual Wanita', 'DR-001', 425000, null, 2, ['S', 'M'], ['Merah Maroon'], 'Chiffon', true],
-            [2, 'Maxi Dress Elegant', 'DR-002', 520000, 450000, 15, ['S', 'M', 'L'], ['Hijau Sage'], 'Satin', false],
-            [3, 'Jaket Denim Classic', 'JO-001', 520000, null, 18, ['M', 'L', 'XL'], ['Biru Denim'], 'Denim', true],
-            [3, 'Cardigan Rajut', 'JO-002', 275000, null, 22, ['M', 'L'], ['Krem'], 'Rajut', false],
-            [4, 'Scarf Sutra Premium', 'AK-001', 165000, null, 50, null, ['Motif Abstrak'], 'Sutra', false],
-            [4, 'Topi Bucket Hat', 'AK-002', 95000, null, 60, null, ['Khaki'], 'Katun', false],
+            [0, 'Blouse Floral Premium', 'BW-001', 285000, 228000, 25, 300, ['S', 'M', 'L'], ['Floral Pink'], 'Katun Premium', true],
+            [0, 'Kemeja Wanita Casual', 'BW-002', 195000, null, 40, 250, ['S', 'M', 'L', 'XL'], ['Putih'], 'Katun', false],
+            [0, 'Rok Plisket Premium', 'BW-003', 175000, null, 4, 350, ['S', 'M', 'L'], ['Navy'], 'Polyester', false],
+            [0, 'Atasan Crop Knit', 'BW-004', 155000, null, 30, 200, ['M', 'L'], ['Coklat'], 'Knit', false],
+            [1, 'Kemeja Batik Pria', 'BP-001', 350000, null, 5, 300, ['M', 'L', 'XL'], ['Coklat Batik'], 'Katun Sutra', true],
+            [1, 'Kaos Polos Premium', 'BP-002', 125000, null, 80, 200, ['S', 'M', 'L', 'XL'], ['Hitam', 'Putih', 'Abu'], 'Cotton Combed 30s', false],
+            [1, 'Kemeja Lengan Pendek', 'BP-003', 225000, null, 35, 250, ['M', 'L', 'XL'], ['Biru Muda'], 'Katun Linen', false],
+            [2, 'Dress Casual Wanita', 'DR-001', 425000, null, 2, 400, ['S', 'M'], ['Merah Maroon'], 'Chiffon', true],
+            [2, 'Maxi Dress Elegant', 'DR-002', 520000, 450000, 15, 450, ['S', 'M', 'L'], ['Hijau Sage'], 'Satin', false],
+            [3, 'Jaket Denim Classic', 'JO-001', 520000, null, 18, 900, ['M', 'L', 'XL'], ['Biru Denim'], 'Denim', true],
+            [3, 'Cardigan Rajut', 'JO-002', 275000, null, 22, 500, ['M', 'L'], ['Krem'], 'Rajut', false],
+            [4, 'Scarf Sutra Premium', 'AK-001', 165000, null, 50, 150, null, ['Motif Abstrak'], 'Sutra', false],
+            [4, 'Topi Bucket Hat', 'AK-002', 95000, null, 60, 150, null, ['Khaki'], 'Katun', false],
         ])->map(function ($p) use ($categories) {
             $product = new Product([
                 'category_id' => $categories[$p[0]]->id, 'name' => $p[1], 'sku' => $p[2],
-                'price' => $p[3], 'sale_price' => $p[4], 'stock' => $p[5], 'sizes' => $p[6],
-                'colors' => $p[7], 'material' => $p[8], 'is_active' => true, 'is_featured' => $p[9],
+                'price' => $p[3], 'sale_price' => $p[4], 'stock' => $p[5], 'weight' => $p[6],
+                'sizes' => $p[7], 'colors' => $p[8], 'material' => $p[9], 'is_active' => true,
+                'is_featured' => $p[10],
             ]);
             $product->image = 'images/products/'.Str::slug($p[1]).'.jpg';
             $product->save();

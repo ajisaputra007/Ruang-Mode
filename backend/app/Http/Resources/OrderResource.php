@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
+use App\Services\MidtransService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -23,11 +24,26 @@ class OrderResource extends JsonResource
             'payment_status' => $this->payment_status->value,
             'payment_status_label' => $this->payment_status->label(),
             'payment_reference' => $this->payment_reference,
+            'midtrans_order_id' => $this->midtrans_order_id,
+            'midtrans_snap_token' => $this->midtrans_snap_token,
+            'midtrans_redirect_url' => $this->midtrans_redirect_url,
+            'midtrans_transaction_id' => $this->midtrans_transaction_id,
+            'midtrans_payment_type' => $this->midtrans_payment_type,
+            'midtrans_payment_type_label' => MidtransService::paymentTypeLabel($this->midtrans_payment_type),
+            'midtrans_transaction_status' => $this->midtrans_transaction_status,
+            'midtrans_transaction_status_label' => MidtransService::transactionStatusLabel($this->midtrans_transaction_status),
+            'paid_at' => $this->paid_at?->toIso8601String(),
             'subtotal' => $this->subtotal,
             'shipping_cost' => $this->shipping_cost,
             'discount' => $this->discount,
             'total' => $this->total,
             'shipping_address' => $this->shipping_address,
+            'shipping_destination_id' => $this->shipping_destination_id,
+            'shipping_destination_label' => $this->shipping_destination_label,
+            'shipping_courier' => $this->shipping_courier,
+            'shipping_service' => $this->shipping_service,
+            'shipping_etd' => $this->shipping_etd,
+            'shipping_weight' => $this->shipping_weight,
             'notes' => $this->notes,
             'items_count' => $this->whenCounted('items'),
             'items' => OrderItemResource::collection($this->whenLoaded('items')),

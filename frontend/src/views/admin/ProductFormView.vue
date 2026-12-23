@@ -13,7 +13,7 @@ const props = defineProps({ id: { type: Number, default: null } })
 const router = useRouter()
 
 const form = useForm({
-  name: '', category_id: '', sku: '', description: '', price: '', sale_price: '', stock: 0,
+  name: '', category_id: '', sku: '', description: '', price: '', sale_price: '', stock: 0, weight: 500,
   sizes: '', colors: '', material: '', is_active: true, is_featured: false, image: null,
 })
 
@@ -72,6 +72,9 @@ const err = (key) => form.errors.value[key] ?? Object.entries(form.errors.value)
         </FormField>
         <FormField id="stock" label="Stok" required :error="err('stock')">
           <input id="stock" :aria-describedby="err('stock') ? 'stock-error' : undefined" v-model.number="form.fields.stock" type="number" min="0" step="1" class="input" :aria-invalid="!!err('stock')" />
+        </FormField>
+        <FormField id="weight" label="Berat (gram)" required :error="err('weight')" hint="Dipakai untuk menghitung ongkos kirim.">
+          <input id="weight" :aria-describedby="err('weight') ? 'weight-error' : 'weight-hint'" v-model.number="form.fields.weight" type="number" min="1" step="1" class="input" :aria-invalid="!!err('weight')" />
         </FormField>
         <FormField id="price" label="Harga normal (Rp)" required :error="err('price')">
           <input id="price" :aria-describedby="err('price') ? 'price-error' : undefined" v-model.number="form.fields.price" type="number" min="0" step="1" class="input" :aria-invalid="!!err('price')" />

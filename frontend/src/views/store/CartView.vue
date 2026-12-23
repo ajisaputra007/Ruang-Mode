@@ -63,8 +63,18 @@ const checkoutTarget = computed(() => (auth.isLoggedIn.value ? { name: 'checkout
         <AlertMessage v-if="error" class="mb-4">
           {{ error.message }} <button type="button" class="underline" @click="refresh">Muat ulang</button>
         </AlertMessage>
-        <OrderSummary v-if="quote" :subtotal="quote.subtotal" :shipping="quote.shipping_cost" :total="quote.total" :class="loading && 'opacity-60'" />
+        <OrderSummary
+          v-if="quote"
+          :subtotal="quote.subtotal"
+          :shipping="quote.shipping_cost"
+          :total="quote.total"
+          :shipping-pending="quote.shipping?.source === 'pending'"
+          :class="loading && 'opacity-60'"
+        />
         <p v-else-if="loading" role="status" class="text-sm text-stone-500">Menghitung total…</p>
+        <p v-if="quote?.shipping?.source === 'pending'" class="mt-3 text-xs text-stone-500">
+          Ongkos kirim dihitung dari tujuan & ekspedisi pilihan Anda saat checkout.
+        </p>
 
         <p v-if="quote && !quote.valid" class="mt-4 text-sm text-red-600">Perbaiki item yang bermasalah sebelum checkout.</p>
         <p v-if="auth.isAdmin.value" class="mt-4 text-sm text-stone-500">Akun admin tidak dapat checkout. Gunakan menu "Buat Pesanan" di panel admin.</p>

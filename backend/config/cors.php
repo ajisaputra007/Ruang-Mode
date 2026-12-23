@@ -1,5 +1,20 @@
 <?php
 
+$allowedOrigins = array_values(array_filter(array_map(
+    fn (string $origin) => trim($origin),
+    explode(',', (string) env('FRONTEND_URL', 'http://localhost:5173')),
+)));
+
+// Vite dev server dapat dibuka lewat localhost maupun 127.0.0.1. Di luar production,
+// izinkan keduanya agar CORS tidak memblokir request dari alamat dev yang berbeda.
+if (env('APP_ENV', 'production') !== 'production') {
+    $allowedOrigins = array_values(array_unique([
+        ...$allowedOrigins,
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+    ]));
+}
+
 return [
 
     /*
@@ -19,7 +34,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => explode(',', env('FRONTEND_URL', 'http://localhost:5173')),
+    'allowed_origins' => $allowedOrigins,
 
     'allowed_origins_patterns' => [],
 
